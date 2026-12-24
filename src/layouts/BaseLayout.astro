@@ -1,0 +1,124 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '../styles/global.css';
+
+import { ClientRouter, fade } from 'astro:transitions';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SectionProgress from '../components/layout/SectionProgress';
+import { siteConfig } from '../data/site';
+import { buildCanonicalUrl, buildOrganizationSchema, buildWebSiteSchema } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  headerTone?: 'light' | 'dark';
+  extraSchema?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  noindex = false,
+  headerTone = 'light',
+  extraSchema = [],
+} = Astro.props;
+
+const canonicalUrl = buildCanonicalUrl(canonicalPath);
+const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="APVR Infotech" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-body selection:bg-primary/15 selection:text-navy">
+    <SectionProgress client:load transition:persist initialPath={Astro.url.pathname} />
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <Header currentPath={Astro.url.pathname} tone={headerTone} />
+
+    <main id="main-content" data-header-tone={headerTone} class="flex-1" transition:animate={fade({ duration: '0.5s' })}>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script is:inline>
+      (() => {
+        if (window.__apvrHeaderInitialized) return;
+        window.__apvrHeaderInitialized = true;
+
+        let rafId = null;
+
+        const updateHeaderScroll = () => {
+          const header = document.getElementById('site-header');
+          if (!header) return;
+          const main = document.getElementById('main-content');
+          const tone = main?.getAttribute('data-header-tone') || 'light';
+          header.setAttribute('data-header-tone', tone);
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          if (scrollTop > 20) header.setAttribute('data-scrolled', 'true');
+          else header.removeAttribute('data-scrolled');
+        };
+
+        const scheduleHeaderUpdate = () => {
+          if (rafId !== null) return;
+          rafId = window.requestAnimationFrame(() => {
+            rafId = null;
+            updateHeaderScroll();
+          });
+        };
+
+        window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
+        window.addEventListener('resize', scheduleHeaderUpdate, { passive: true });
+        document.addEventListener('astro:page-load', updateHeaderScroll);
+
+        updateHeaderScroll();
+      })();
+    </script>
+  </body>
+</html>

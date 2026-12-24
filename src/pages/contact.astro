@@ -1,0 +1,108 @@
+---
+import {
+  HiOutlineChatBubbleOvalLeftEllipsis,
+  HiOutlineEnvelope,
+  HiOutlineMapPin,
+  HiOutlinePhone,
+} from 'react-icons/hi2';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/forms/ContactForm';
+import AmbientBackground from '../components/motion/AmbientBackground.astro';
+import AnimatedContent from '../components/ui/AnimatedContent';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact APVR Infotech | Discuss Your Data, AI or Digital Product Project"
+  description="Start a project conversation with APVR Infotech for Data Engineering, Analytics & BI, Generative AI, AI/ML, or Website, Mobile & Custom Software Engineering."
+  canonicalPath="/contact"
+>
+  <section class="bg-gradient-soft-tech relative overflow-x-clip border-b border-border-token pt-[calc(var(--header-height)+3.5rem)] pb-16 sm:pt-[calc(var(--header-height)+4.5rem)] sm:pb-20 lg:pt-[calc(var(--header-height)+5.5rem)] lg:pb-24">
+    <AmbientBackground tone="light" />
+    <div class="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
+      <AnimatedContent
+        client:idle={{ timeout: 500 }}
+        distance={44}
+        direction="vertical"
+        duration={0.75}
+        ease="power3.out"
+        initialOpacity={0}
+        animateOpacity={true}
+        trigger="mount"
+      >
+        <div class="max-w-2xl space-y-4">
+          <h1 class="font-[var(--font-heading)] text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-navy sm:text-5xl">
+            Discuss Your Project With APVR Infotech
+          </h1>
+          <p class="text-base leading-relaxed text-body">
+            Share what you&rsquo;re building or modernizing across data platforms, analytics, AI workflows, or web and mobile applications.
+          </p>
+        </div>
+      </AnimatedContent>
+
+      <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-7">
+          <ContactForm client:load />
+        </div>
+
+        <!-- Open hairline-divided direct contact ledger (no enclosing card box) -->
+        <AnimatedContent
+          client:idle={{ timeout: 500 }}
+          distance={48}
+          direction="vertical"
+          duration={0.8}
+          delay={0.1}
+          ease="power3.out"
+          initialOpacity={0}
+          animateOpacity={true}
+          trigger="mount"
+          className="lg:col-span-5"
+        >
+        <aside id="about-enquiry" class="lg:border-l lg:border-navy/15 lg:pl-12 space-y-6">
+          <h2 class="font-[var(--font-heading)] text-xl font-bold tracking-[-0.015em] text-navy">
+            Direct Contact Details
+          </h2>
+
+          <ul class="divide-y divide-navy/12 border-y border-navy/12 text-sm text-body">
+            <li class="flex items-start gap-3 py-5">
+              <HiOutlineMapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary-accessible" aria-hidden="true" />
+              <div>
+                <p class="font-semibold text-navy">Office Address</p>
+                <p class="mt-0.5">{siteConfig.contact.address}</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 py-5">
+              <HiOutlinePhone className="mt-0.5 h-5 w-5 shrink-0 text-primary-accessible" aria-hidden="true" />
+              <div>
+                <p class="font-semibold text-navy">Phone</p>
+                <a href={siteConfig.contact.phoneHref} class="mt-0.5 inline-block text-primary-accessible underline hover:text-primary-hover">
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 py-5">
+              <HiOutlineEnvelope className="mt-0.5 h-5 w-5 shrink-0 text-primary-accessible" aria-hidden="true" />
+              <div>
+                <p class="font-semibold text-navy">Email</p>
+                <a href={siteConfig.contact.emailHref} class="mt-0.5 inline-block text-primary-accessible underline hover:text-primary-hover">
+                  {siteConfig.contact.email}
+                </a>
+              </div>
+            </li>
+          </ul>
+
+          <a
+            href={siteConfig.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="animated-btn inline-flex w-full items-center justify-center gap-2 rounded-lg border border-primary-accessible bg-white px-4 py-3 text-sm font-semibold text-primary-accessible hover:bg-surface-soft"
+          >
+            <HiOutlineChatBubbleOvalLeftEllipsis className="h-4 w-4" aria-hidden="true" />
+            <span>Chat Directly on WhatsApp</span>
+          </a>
+        </aside>
+        </AnimatedContent>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,86 @@
+.pixel-card {
+  --pixel-card-surface: linear-gradient(180deg, #0f2342 0%, #0b1f3a 100%);
+  --pixel-card-edge: rgba(147, 197, 253, 0.22);
+  --pixel-card-edge-active: rgba(56, 189, 248, 0.48);
+  --pixel-card-highlight: rgba(255, 255, 255, 0.1);
+  --pixel-card-shadow:
+    0 20px 44px -22px rgba(11, 31, 58, 0.55),
+    0 8px 18px -10px rgba(11, 31, 58, 0.35);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--pixel-card-radius, 24px);
+  background: var(--pixel-card-surface);
+  box-shadow: var(--pixel-card-shadow);
+  isolation: isolate;
+  outline: none;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pixel-card--centered {
+  display: grid;
+  place-items: center;
+}
+
+.pixel-card[data-theme='light'] {
+  --pixel-card-surface: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  --pixel-card-edge: rgba(37, 99, 235, 0.14);
+  --pixel-card-edge-active: rgba(37, 99, 235, 0.32);
+  --pixel-card-highlight: rgba(255, 255, 255, 1);
+  --pixel-card-shadow:
+    0 20px 42px -24px rgba(11, 31, 58, 0.2),
+    0 8px 18px -12px rgba(37, 99, 235, 0.14);
+}
+
+.pixel-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--pixel-card-edge),
+    inset 0 1px 0 var(--pixel-card-highlight);
+  pointer-events: none;
+  transition: box-shadow 260ms ease;
+}
+
+.pixel-card[data-active]::after {
+  box-shadow:
+    inset 0 0 0 1px var(--pixel-card-edge-active),
+    inset 0 1px 0 var(--pixel-card-highlight);
+}
+
+.pixel-card:focus-visible {
+  box-shadow:
+    var(--pixel-card-shadow),
+    0 0 0 3px rgba(56, 189, 248, 0.55);
+}
+
+.pixel-card-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pixel-card > :not(.pixel-card-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-card::after {
+    transition: none;
+  }
+}

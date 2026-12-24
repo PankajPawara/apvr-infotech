@@ -1,0 +1,51 @@
+---
+import AnimatedContent from './AnimatedContent';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  supportingCopy?: string;
+  align?: 'left' | 'center';
+  animate?: boolean;
+}
+
+const { heading, supportingCopy, align = 'left', animate = true } = Astro.props;
+const alignClasses =
+  align === 'center' ? 'mx-auto text-center items-center' : 'text-left items-start';
+---
+
+{animate ? (
+  <AnimatedContent
+    client:visible={{ rootMargin: '250px' }}
+    distance={48}
+    direction="vertical"
+    duration={0.8}
+    ease="power3.out"
+    initialOpacity={0}
+    animateOpacity={true}
+    threshold={0.12}
+    once={true}
+  >
+    <div class={`flex max-w-3xl flex-col gap-3.5 ${alignClasses}`}>
+      <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-heading sm:text-4xl lg:text-[2.5rem] [overflow-wrap:break-word]">
+        {heading}
+      </h2>
+      {supportingCopy && (
+        <p class="max-w-2xl text-base leading-relaxed text-body sm:text-[1.0625rem]">
+          {supportingCopy}
+        </p>
+      )}
+    </div>
+  </AnimatedContent>
+) : (
+  <div class={`flex max-w-3xl flex-col gap-3.5 ${alignClasses}`}>
+    <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-heading sm:text-4xl lg:text-[2.5rem] [overflow-wrap:break-word]">
+      {heading}
+    </h2>
+    {supportingCopy && (
+      <p class="max-w-2xl text-base leading-relaxed text-body sm:text-[1.0625rem]">
+        {supportingCopy}
+      </p>
+    )}
+  </div>
+)}

@@ -1,0 +1,17 @@
+---
+import { selectedWorkData } from '../../data/home';
+import SectionHeading from '../ui/SectionHeading.astro';
+import SelectedWorkCarousel from './SelectedWorkCarousel';
+---
+
+<section id="work" class="overflow-x-clip border-y border-border-token bg-surface-soft/45 py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-10">
+    <SectionHeading
+      eyebrow={selectedWorkData.eyebrow}
+      heading={selectedWorkData.heading}
+      supportingCopy={selectedWorkData.supportingCopy}
+    />
+
+    <SelectedWorkCarousel client:visible={{ rootMargin: '250px' }} />
+  </div>
+</section>

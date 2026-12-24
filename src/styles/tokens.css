@@ -1,0 +1,109 @@
+:root {
+  /* APVR-INFOTECH — Modern Premium Blue Technology Design System */
+  --color-navy: #0B1F3A;            /* Deep Navy — primary dark, footer, dark bands */
+  --color-navy-deep: #0B1F3A;       /* Unified Deep Navy anchor */
+  --color-navy-mid: #0B2545;        /* Dark technology gradient midpoint */
+  --color-blue-900: #1E40AF;        /* Dark technology gradient highlight */
+  --color-primary: #2563EB;         /* Royal Blue — main brand, buttons, icons */
+  --color-primary-accessible: #2563EB; /* 5.17:1 contrast with white */
+  --color-primary-hover: #1D4ED8;   /* Blue 700 — button hover */
+  --color-blue-500: #3B82F6;        /* Supporting Blue 500 */
+  --color-accent: #38BDF8;          /* Sky Cyan — accent, dark highlights, footer links */
+  --color-blue-soft: #93C5FD;       /* Blue 300 — card hover border, soft dark ink */
+  --color-surface-soft: #DBEAFE;    /* Blue 100 — soft tint surface */
+  --color-surface-subtle: #F5F9FF;  /* Ice White — bright secondary surface */
+  --color-bg: #FFFFFF;              /* Pure White */
+
+  /* Neutral & Text Tokens */
+  --color-heading: #0F172A;         /* Primary headings on light (17.9:1 on white) */
+  --color-text-body: #475569;       /* Body copy on light (7.6:1 on white) */
+  --color-text-muted: #64748B;      /* Slate secondary text (4.76:1 on white, AA) */
+  --color-footer-text: #E2E8F0;     /* Crisp light text on Deep Navy */
+  --color-footer-muted: #94A3B8;    /* Muted text for dark surfaces only (6.3:1 on #0B1F3A) */
+  --color-border: #E8EEF6;          /* Light Grey hairlines */
+  --color-border-strong: #CBD5E1;   /* Defined light borders */
+  --color-star: #F59E0B;
+
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-success-text: #14532D;
+  --color-error: #B91C1C;
+  --color-error-bg: #FEE2E2;
+  --color-error-text: #7F1D1D;
+
+  /* Official Gradient System */
+  --gradient-brand: linear-gradient(135deg, #0B1F3A 0%, #1D4ED8 55%, #38BDF8 100%);
+  --gradient-soft: linear-gradient(180deg, #DBEAFE 0%, #F5F9FF 52%, #FFFFFF 100%);
+  --gradient-dark-tech: linear-gradient(135deg, #0F172A 0%, #0B2545 55%, #1E40AF 100%);
+
+  /* Atmospheric Wash & Edge Fade Tokens */
+  --wash-light: radial-gradient(circle at 16% 12%, rgba(37, 99, 235, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.12) 0%, transparent 42%);
+  --wash-navy: radial-gradient(circle at 84% 16%, rgba(56, 189, 248, 0.18) 0%, transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(37, 99, 235, 0.28) 0%, transparent 46%);
+
+  /* True Frosted Glass Tokens (visible refraction + crisp specular rims) */
+  --glass-light-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(219, 234, 254, 0.44) 100%);
+  --glass-pillar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(245, 249, 255, 0.56) 52%, rgba(219, 234, 254, 0.34) 100%);
+  --glass-dark-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(56, 189, 248, 0.06) 55%, rgba(37, 99, 235, 0.08) 100%);
+  --glass-border-light: rgba(255, 255, 255, 0.85);
+  --glass-border-blue: rgba(255, 255, 255, 0.75);
+  --glass-border-dark: rgba(147, 197, 253, 0.32);
+  --glass-pill-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(56, 189, 248, 0.10) 55%, rgba(255, 255, 255, 0.10) 100%);
+  --glass-pill-border: rgba(255, 255, 255, 0.32);
+
+  /* Luminous Mesh Backdrops (placed behind frosted glass so refraction reads clearly) */
+  --hero-glass-mesh:
+    radial-gradient(circle at 68% 36%, rgba(56, 189, 248, 0.48) 0%, transparent 32%),
+    radial-gradient(circle at 86% 68%, rgba(37, 99, 235, 0.42) 0%, transparent 34%),
+    radial-gradient(circle at 52% 78%, rgba(29, 78, 216, 0.28) 0%, transparent 30%),
+    radial-gradient(circle at 12% 16%, rgba(147, 197, 253, 0.36) 0%, transparent 38%);
+  --about-glass-mesh:
+    radial-gradient(circle at 18% 82%, rgba(37, 99, 235, 0.42) 0%, transparent 34%),
+    radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.46) 0%, transparent 36%),
+    radial-gradient(circle at 84% 78%, rgba(29, 78, 216, 0.40) 0%, transparent 34%),
+    linear-gradient(180deg, #F5F9FF 0%, #DBEAFE 58%, #BFDBFE 100%);
+  --dark-glass-mesh:
+    radial-gradient(circle at 15% 40%, rgba(56, 189, 248, 0.30) 0%, transparent 34%),
+    radial-gradient(circle at 55% 78%, rgba(37, 99, 235, 0.36) 0%, transparent 36%),
+    radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.26) 0%, transparent 32%);
+
+  /* Typography */
+  --font-heading: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shadows & Radii */
+  --shadow-card: 0 4px 20px -4px rgba(11, 31, 58, 0.06);
+  --shadow-card-hover: 0 14px 32px -8px rgba(37, 99, 235, 0.14);
+  --shadow-glass:
+    0 20px 50px -16px rgba(11, 31, 58, 0.20),
+    0 4px 16px -4px rgba(37, 99, 235, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.68),
+    inset 0 -1px 0 0 rgba(147, 197, 253, 0.45);
+  --shadow-glass-dark:
+    0 18px 40px -16px rgba(7, 21, 43, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 0 rgba(56, 189, 248, 0.18);
+  --shadow-nav: 0 8px 28px -8px rgba(11, 31, 58, 0.10);
+
+  --radius-btn: 0.5rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+
+  /* Spacing & Layout */
+  --header-height: 4.5rem;
+  --container-max: 75rem;
+
+  /* Unified Motion Tokens (slow, smooth, zero bounce) */
+  --m-out-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --m-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --m-in: 280ms;
+  --m-out: 340ms;
+  --m-press: 160ms;
+  --m-state: 380ms;
+  --m-close: 300ms;
+  --m-reveal: 1250ms;
+  --m-faq-open: 620ms;
+  --m-faq-close: 480ms;
+}

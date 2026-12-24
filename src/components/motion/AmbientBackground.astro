@@ -1,0 +1,11 @@
+---
+interface Props {
+  tone?: 'light' | 'navy';
+}
+
+const { tone = 'light' } = Astro.props;
+const washClass = tone === 'navy' ? 'wash-navy' : 'wash-light';
+---
+
+<!-- Static layered atmospheric gradient via CSS tokens (zero blur filters, zero inline color literals) -->
+<div class={`pointer-events-none absolute inset-0 ${washClass}`} aria-hidden="true"></div>

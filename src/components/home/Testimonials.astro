@@ -1,0 +1,70 @@
+---
+import { HiOutlineStar } from 'react-icons/hi2';
+import { testimonialsData } from '../../data/home';
+import AnimatedContent from '../ui/AnimatedContent';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section id="testimonials" class="overflow-x-clip border-b border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-12">
+    <SectionHeading
+      eyebrow={testimonialsData.eyebrow}
+      heading={testimonialsData.heading}
+    />
+
+    <!-- Side-by-side open editorial quotes (no enclosing card boxes) -->
+    <AnimatedContent
+      client:visible={{ rootMargin: '250px' }}
+      distance={52}
+      direction="vertical"
+      duration={0.8}
+      stagger={0.12}
+      ease="power3.out"
+      initialOpacity={0}
+      animateOpacity={true}
+      threshold={0.1}
+      once={true}
+    >
+      <div class="grid gap-10 md:grid-cols-2 md:gap-14">
+        {testimonialsData.items.map((item) => (
+          <figure class="flex flex-col justify-between border-t-2 border-navy/20 pt-7">
+            <div class="space-y-5">
+              <div class="flex items-center gap-0.5" role="img" aria-label={`${item.rating} out of 5 rating`}>
+                {Array.from({ length: item.rating }).map(() => (
+                  <HiOutlineStar className="h-4 w-4 fill-star text-star" aria-hidden="true" />
+                ))}
+              </div>
+
+              <blockquote class="font-[var(--font-heading)] text-lg font-medium leading-relaxed text-navy sm:text-xl">
+                &ldquo;{item.quote}&rdquo;
+              </blockquote>
+            </div>
+
+            <figcaption class="mt-7 flex items-center gap-3.5 border-t border-navy/10 pt-5">
+              {item.avatar && (
+                <img
+                  src={item.avatar}
+                  alt={`${item.name}, ${item.role}`}
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-12 w-12 shrink-0 rounded-full border border-border-token object-cover object-top"
+                />
+              )}
+              <div>
+                <p class="font-[var(--font-heading)] text-sm font-bold text-navy">
+                  {item.name}
+                </p>
+                <p class="text-xs text-muted">
+                  {item.role}, {item.company}
+                  {item.needsConsent && ' (Preview)'}
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </AnimatedContent>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+import { HiOutlineArrowUpRight } from 'react-icons/hi2';
+import { problemsData } from '../../data/home';
+import AnimatedContent from '../ui/AnimatedContent';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section id="problems" class="border-y border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-12">
+    <SectionHeading
+      eyebrow={problemsData.eyebrow}
+      heading={problemsData.heading}
+      supportingCopy={problemsData.supportingCopy}
+    />
+
+    <!-- Precision hairline-divided specification matrix (zero boxed cards) -->
+    <AnimatedContent
+      client:visible={{ rootMargin: '250px' }}
+      distance={56}
+      direction="vertical"
+      duration={0.8}
+      stagger={0.07}
+      ease="power3.out"
+      initialOpacity={0}
+      animateOpacity={true}
+      threshold={0.1}
+      once={true}
+    >
+      <div class="grid border-t border-l border-navy/15 bg-white md:grid-cols-2 lg:grid-cols-6">
+        {problemsData.items.map((item, index) => {
+          const colSpan = index < 2 ? 'lg:col-span-3' : 'lg:col-span-2';
+          return (
+            <a
+              href={item.href}
+              class={`group flex flex-col justify-between border-r border-b border-border-token p-7 transition-colors duration-300 hover:bg-surface-soft/50 sm:p-8 ${colSpan}`}
+            >
+              <div>
+                <div class="mb-5 flex items-center justify-between gap-4">
+                  <span class="tabular-figures text-xs font-semibold text-muted">
+                    0{index + 1}
+                  </span>
+                  <HiOutlineArrowUpRight
+                    className="h-4 w-4 text-muted transition-colors duration-200 group-hover:text-primary-accessible"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <h3 class="font-[var(--font-heading)] text-xl font-bold tracking-[-0.015em] text-navy transition-colors duration-200 group-hover:text-primary-accessible">
+                  {item.title}
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-body">
+                  {item.description}
+                </p>
+              </div>
+
+              <p class="mt-6 text-xs font-semibold text-primary-accessible">
+                {item.solutionLabel}
+              </p>
+            </a>
+          );
+        })}
+      </div>
+    </AnimatedContent>
+  </div>
+</section>

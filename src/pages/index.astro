@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import ProofStrip from '../components/home/ProofStrip.astro';
+import TechMarquee from '../components/home/TechMarquee';
+import AboutPreview from '../components/home/AboutPreview.astro';
+import ServicesGrid from '../components/home/ServicesGrid.astro';
+import ProblemsSection from '../components/home/ProblemsSection.astro';
+import WhyAPVR from '../components/home/WhyAPVR.astro';
+import SelectedWork from '../components/home/SelectedWork.astro';
+import DeliveryProcess from '../components/home/DeliveryProcess.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import InsightsPreview from '../components/home/InsightsPreview.astro';
+import FAQ from '../components/home/FAQ';
+import FinalCTA from '../components/home/FinalCTA.astro';
+import AnimatedContent from '../components/ui/AnimatedContent';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+
+import { faqData } from '../data/home';
+import { buildFaqSchema } from '../lib/seo';
+
+const pageTitle = 'APVR Infotech | Data, AI & Digital Engineering Partner';
+const pageDescription =
+  'APVR Infotech helps businesses build reliable data platforms, gain actionable BI insights, apply practical Generative AI, and create scalable web, mobile, and SaaS products.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/"
+  headerTone="dark"
+  extraSchema={[buildFaqSchema(faqData.items)]}
+>
+  <!-- 2. Hero -->
+  <Hero />
+
+  <!-- 3. About Preview (inner split + staggered 3-pillar cards) -->
+  <AboutPreview />
+
+  <!-- 5. Services (SectionHeading handles reveal cleanly; no double-nesting) -->
+  <ServicesGrid />
+
+  <!-- 6. Business Problems We Solve (SectionHeading + capped card stagger) -->
+  <ProblemsSection />
+
+  <!-- 7. Why APVR (SectionHeading + row-based card stagger) -->
+  <WhyAPVR />
+
+  <!-- 8. Selected Work (SectionHeading handles reveal cleanly; no double-nesting) -->
+  <SelectedWork />
+
+  <!-- 9. Delivery Process (SectionHeading + SVG dash pipeline) -->
+  <DeliveryProcess />
+
+  <!-- 9b. Proof Strip / Analytics Counters (React Bits CountUp with hover replay) -->
+  <ProofStrip />
+
+  <!-- 9c. Technology Logo Showcase (React Bits LogoLoop — full engineering stack) -->
+  <TechMarquee client:visible={{ rootMargin: '250px' }} />
+
+  <!-- 10. Testimonials (SectionHeading + calm card stagger) -->
+  <Testimonials />
+
+  <!-- 12. Insights Preview (SectionHeading handles reveal cleanly; no double-nesting) -->
+  <InsightsPreview />
+
+  <!-- 13. FAQ (SectionHeading + smooth 400ms/280ms accordion) -->
+  <section id="faq" class="border-t border-border-token bg-white py-16 sm:py-20 lg:py-24">
+    <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-12">
+      <SectionHeading
+        eyebrow={faqData.eyebrow}
+        heading={faqData.heading}
+        supportingCopy={faqData.supportingCopy}
+      />
+      <FAQ client:idle={{ timeout: 500 }} />
+    </div>
+  </section>
+
+  <!-- 14. Final CTA -->
+  <AnimatedContent
+    client:visible={{ rootMargin: '250px' }}
+    distance={56}
+    direction="vertical"
+    duration={0.8}
+    ease="power3.out"
+    initialOpacity={0}
+    animateOpacity={true}
+    threshold={0.1}
+    once={true}
+  >
+    <FinalCTA />
+  </AnimatedContent>
+</BaseLayout>

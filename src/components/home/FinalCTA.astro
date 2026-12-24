@@ -1,0 +1,62 @@
+---
+import {
+  HiOutlineArrowRight,
+  HiOutlineChatBubbleOvalLeftEllipsis,
+  HiOutlineSparkles,
+} from 'react-icons/hi2';
+import { finalCtaData } from '../../data/home';
+import { siteConfig } from '../../data/site';
+---
+
+<section class="bg-gradient-dark-tech relative overflow-x-clip border-t border-white/10 py-16 text-white sm:py-20 lg:py-24">
+  <div class="glass-mesh-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="engineering-grid-dark pointer-events-none absolute inset-0 opacity-85" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-10">
+    <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+      <div class="max-w-2xl space-y-4">
+        <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.5rem]">
+          {finalCtaData.heading}
+        </h2>
+        <p class="text-base leading-relaxed text-footer-text sm:text-lg">
+          {finalCtaData.body}
+        </p>
+      </div>
+
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row shrink-0">
+        <a
+          href={finalCtaData.ctaHref}
+          class="animated-btn inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-white hover:bg-primary-hover"
+        >
+          <span>{finalCtaData.ctaLabel}</span>
+          <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+
+        <a
+          href={siteConfig.contact.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="animated-btn inline-flex items-center justify-center gap-2 rounded-lg border border-blue-soft/45 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/20"
+        >
+          <HiOutlineChatBubbleOvalLeftEllipsis className="h-4 w-4 text-accent" aria-hidden="true" />
+          <span>Chat on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Frosted full-pill anchor strip with docked icon badge (Pin 2 inspired) -->
+    <div class="glass-pill-bar flex flex-col items-start gap-3 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-5 sm:py-3">
+      <div class="flex items-center gap-3">
+        <span class="dark-icon-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
+          <HiOutlineSparkles className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <p class="text-sm font-medium text-white">
+          Trusted data platforms, practical AI, and scalable digital products built under one engineering partner.
+        </p>
+      </div>
+      <span class="shrink-0 pl-12 text-xs font-semibold text-accent sm:pl-0">
+        Build, scale, and evolve
+      </span>
+    </div>
+  </div>
+</section>
