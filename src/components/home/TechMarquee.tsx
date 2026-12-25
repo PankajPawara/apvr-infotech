@@ -37,7 +37,7 @@ export default function TechMarquee() {
         </p>
       </div>
 
-      <div className="mx-auto max-w-[var(--container-max)] md:pl-14 md:pr-5 lg:pl-16 xl:px-8">
+      <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
         <LogoLoop
           logos={logoItems}
           speed={100}

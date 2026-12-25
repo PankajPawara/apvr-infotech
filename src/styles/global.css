@@ -383,16 +383,307 @@
   color: #FFFFFF;
 }
 
-/* Crystalline orb CSS fallback when WebGL2 is unavailable */
+/* Crystalline orb CSS fallback when WebGL2 is unavailable (matches size={0.84} & lets neon AI core shine through) */
 .crystal-orb-fallback {
   background:
-    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.72) 0%, rgba(147, 197, 253, 0.42) 18%, rgba(56, 189, 248, 0.22) 38%, rgba(37, 99, 235, 0.26) 62%, rgba(11, 31, 58, 0.85) 100%);
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.34) 0%, rgba(147, 197, 253, 0.20) 20%, rgba(56, 189, 248, 0.12) 42%, rgba(37, 99, 235, 0.20) 68%, rgba(11, 31, 58, 0.42) 100%);
   border: 1.5px solid rgba(147, 197, 253, 0.62);
   box-shadow:
     0 0 42px -6px rgba(56, 189, 248, 0.45),
     0 0 80px -16px rgba(37, 99, 235, 0.55),
-    inset 0 0 36px rgba(56, 189, 248, 0.38),
-    inset -18px -22px 44px rgba(11, 31, 58, 0.75);
+    inset 0 0 36px rgba(56, 189, 248, 0.32),
+    inset -18px -22px 44px rgba(11, 31, 58, 0.45);
+}
+
+/* Electrically charged plain "AI" core with gradient glow, arcs, slow sparkles & distance-fading shockwave */
+@keyframes aiAuraBreath {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes aiAuraSurge {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.26);
+  }
+  100% {
+    opacity: 0.62;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes aiGlowBreath {
+  0%, 100% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes aiTextSurge {
+  0% {
+    fill: #F0F9FF;
+  }
+  22% {
+    fill: #FFFFFF;
+  }
+  100% {
+    fill: #F0F9FF;
+  }
+}
+
+@keyframes aiCoreSurge {
+  0% {
+    filter: brightness(1);
+  }
+  20% {
+    filter: brightness(1.65);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes aiElectricArc {
+  0%, 58%, 100% {
+    opacity: 0;
+    stroke-dasharray: 6 26;
+    stroke-dashoffset: 0;
+  }
+  64% {
+    opacity: 0.95;
+    stroke-dasharray: 10 18;
+    stroke-dashoffset: -4;
+  }
+  70% {
+    opacity: 0.25;
+    stroke-dashoffset: -12;
+  }
+  76% {
+    opacity: 0.9;
+    stroke-dasharray: 8 22;
+    stroke-dashoffset: -18;
+  }
+  84% {
+    opacity: 0;
+    stroke-dashoffset: -30;
+  }
+}
+
+@keyframes aiSparkDrift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  18% {
+    opacity: 0.95;
+    transform: translate(calc(var(--spark-tx, 0px) * 0.2), calc(var(--spark-ty, 0px) * 0.2)) scale(1.15);
+  }
+  62% {
+    opacity: 0.55;
+    transform: translate(calc(var(--spark-tx, 0px) * 0.7), calc(var(--spark-ty, 0px) * 0.7)) scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--spark-tx, 0px), var(--spark-ty, 0px)) scale(0.2);
+  }
+}
+
+/* Shockwave rings progressively lose glow intensity, bloom radius, and opacity as distance increases */
+@keyframes aiShockwavePrimary {
+  0% {
+    opacity: 0;
+    border-color: rgba(255, 255, 255, 1);
+    box-shadow:
+      0 0 28px 6px rgba(186, 230, 253, 1),
+      0 0 60px 14px rgba(56, 189, 248, 0.95),
+      0 0 96px 20px rgba(37, 99, 235, 0.78),
+      inset 0 0 32px 6px rgba(255, 255, 255, 0.85);
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  8% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.74;
+    border-color: rgba(186, 230, 253, 0.78);
+    box-shadow:
+      0 0 18px 2px rgba(56, 189, 248, 0.68),
+      0 0 36px 4px rgba(37, 99, 235, 0.48),
+      0 0 56px 6px rgba(29, 78, 216, 0.28),
+      inset 0 0 16px 2px rgba(186, 230, 253, 0.36);
+  }
+  72% {
+    opacity: 0.28;
+    border-color: rgba(56, 189, 248, 0.32);
+    box-shadow:
+      0 0 8px 0 rgba(56, 189, 248, 0.24),
+      0 0 16px 0 rgba(37, 99, 235, 0.14),
+      0 0 24px 0 rgba(29, 78, 216, 0.06),
+      inset 0 0 4px 0 rgba(56, 189, 248, 0.1);
+  }
+  100% {
+    opacity: 0;
+    border-color: rgba(37, 99, 235, 0);
+    box-shadow:
+      0 0 0 0 rgba(56, 189, 248, 0),
+      0 0 0 0 rgba(37, 99, 235, 0),
+      0 0 0 0 rgba(29, 78, 216, 0),
+      inset 0 0 0 0 rgba(56, 189, 248, 0);
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+}
+
+@keyframes aiShockwaveSecondary {
+  0% {
+    opacity: 0;
+    border-color: rgba(125, 211, 252, 0.95);
+    box-shadow:
+      0 0 26px 4px rgba(56, 189, 248, 0.92),
+      0 0 54px 10px rgba(37, 99, 235, 0.72);
+    transform: translate(-50%, -50%) scale(0.28);
+  }
+  12% {
+    opacity: 0.88;
+  }
+  46% {
+    opacity: 0.56;
+    border-color: rgba(56, 189, 248, 0.56);
+    box-shadow:
+      0 0 14px 1px rgba(56, 189, 248, 0.48),
+      0 0 28px 3px rgba(37, 99, 235, 0.3);
+  }
+  78% {
+    opacity: 0.18;
+    border-color: rgba(37, 99, 235, 0.22);
+    box-shadow:
+      0 0 5px 0 rgba(37, 99, 235, 0.14),
+      0 0 10px 0 rgba(29, 78, 216, 0.06);
+  }
+  100% {
+    opacity: 0;
+    border-color: rgba(29, 78, 216, 0);
+    box-shadow:
+      0 0 0 0 rgba(56, 189, 248, 0),
+      0 0 0 0 rgba(37, 99, 235, 0);
+    transform: translate(-50%, -50%) scale(2.65);
+  }
+}
+
+@keyframes aiShockwaveFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.32);
+  }
+  14% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.75);
+  }
+}
+
+.ai-gradient-aura {
+  background: radial-gradient(
+    circle at 46% 42%,
+    rgba(186, 230, 253, 0.46) 0%,
+    rgba(56, 189, 248, 0.36) 28%,
+    rgba(37, 99, 235, 0.28) 54%,
+    rgba(29, 78, 216, 0) 76%
+  );
+  animation: aiAuraBreath 4.2s ease-in-out infinite;
+}
+
+.ai-gradient-aura--surge {
+  animation:
+    aiAuraSurge 750ms var(--m-out-ease) 1,
+    aiAuraBreath 4.2s ease-in-out 750ms infinite;
+}
+
+.ai-electric-core {
+  animation: aiGlowBreath 4.2s ease-in-out infinite;
+}
+
+.ai-electric-core--surge {
+  animation:
+    aiCoreSurge 720ms var(--m-out-ease) 1,
+    aiGlowBreath 4.2s ease-in-out 720ms infinite;
+}
+
+.ai-solid-text--surge {
+  animation: aiTextSurge 720ms var(--m-out-ease) 1;
+}
+
+.ai-electric-arc {
+  animation-name: aiElectricArc;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.ai-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: aiSparkDrift;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
+.ai-shockwave-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84%;
+  height: 84%;
+  border-radius: 9999px;
+  border: 3px solid rgba(255, 255, 255, 1);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: aiShockwavePrimary 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ai-shockwave-ring--outer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84%;
+  height: 84%;
+  border-radius: 9999px;
+  border: 2px solid rgba(125, 211, 252, 0.95);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.28);
+  animation: aiShockwaveSecondary 1550ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.ai-shockwave-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84%;
+  height: 84%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(125, 211, 252, 0.56) 26%,
+    rgba(56, 189, 248, 0.28) 50%,
+    rgba(37, 99, 235, 0.08) 68%,
+    rgba(11, 31, 58, 0) 78%
+  );
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.32);
+  animation: aiShockwaveFlash 760ms var(--m-out-ease) both;
 }
 
 /* Gooey Nav SSR & CSS-fallback states (WebGL canvas renders pill/hover when active) */
@@ -568,7 +859,21 @@
   .hero-enter-body,
   .hero-enter-cta,
   .hero-enter-media,
-  .animate-rise-in {
+  .animate-rise-in,
+  .ai-electric-arc,
+  .ai-spark,
+  .ai-shockwave-ring,
+  .ai-shockwave-ring--outer,
+  .ai-shockwave-flash {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .ai-gradient-aura,
+  .ai-gradient-aura--surge,
+  .ai-electric-core,
+  .ai-electric-core--surge,
+  .ai-solid-text--surge {
     animation: none !important;
   }
 

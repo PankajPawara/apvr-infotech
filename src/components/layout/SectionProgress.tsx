@@ -79,7 +79,7 @@ export default function SectionProgress({ initialPath = '/' }: SectionProgressPr
       aria-label="Page section progress"
       data-hydrated={hydrated ? 'true' : 'false'}
       data-tone={tone}
-      className="section-progress-rail hidden md:flex fixed left-1.5 xl:left-5 2xl:left-9 top-1/2 z-30 -translate-y-1/2 flex-col items-center rounded-full px-1 py-2.5 xl:px-1.5 xl:py-3"
+      className="section-progress-rail hidden xl:flex fixed xl:left-1.5 min-[1360px]:left-4 2xl:left-8 top-1/2 z-30 -translate-y-1/2 flex-col items-center rounded-full px-0.5 py-2.5 min-[1360px]:px-1.5 min-[1360px]:py-3"
     >
       <div className="relative flex flex-col items-center">
         {/* Background vertical track & section-driven fill line */}
@@ -107,7 +107,7 @@ export default function SectionProgress({ initialPath = '/' }: SectionProgressPr
                   aria-current={isActive ? 'location' : undefined}
                   data-state={state}
                   onClick={(event) => handleClick(event, section.id)}
-                  className="section-progress-link relative flex h-[22px] w-[22px] items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="section-progress-link relative flex h-[20px] w-[20px] min-[1360px]:h-[22px] min-[1360px]:w-[22px] items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="section-progress-dot block rounded-full" aria-hidden="true" />
                 </a>

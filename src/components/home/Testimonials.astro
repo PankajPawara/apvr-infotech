@@ -6,13 +6,13 @@ import SectionHeading from '../ui/SectionHeading.astro';
 ---
 
 <section id="testimonials" class="overflow-x-clip border-b border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-12">
+  <div class="mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
     <SectionHeading
       eyebrow={testimonialsData.eyebrow}
       heading={testimonialsData.heading}
     />
 
-    <!-- Side-by-side open editorial quotes (no enclosing card boxes) -->
+    <!-- Figma-Inspired Rounded Testimonial Cards (avatar + stars header above quote) -->
     <AnimatedContent
       client:visible={{ rootMargin: '250px' }}
       distance={52}
@@ -25,45 +25,49 @@ import SectionHeading from '../ui/SectionHeading.astro';
       threshold={0.1}
       once={true}
     >
-      <div class="grid gap-10 md:grid-cols-2 md:gap-14">
-        {testimonialsData.items.map((item) => (
-          <figure class="flex flex-col justify-between border-t-2 border-navy/20 pt-7">
-            <div class="space-y-5">
-              <div class="flex items-center gap-0.5" role="img" aria-label={`${item.rating} out of 5 rating`}>
-                {Array.from({ length: item.rating }).map(() => (
-                  <HiOutlineStar className="h-4 w-4 fill-star text-star" aria-hidden="true" />
-                ))}
-              </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
+        {testimonialsData.items.map((item) => {
+          const companyLabel =
+            item.needsConsent && !item.company.includes('(Preview)')
+              ? `${item.company} (Preview)`
+              : item.company;
+          return (
+            <figure class="flex h-full flex-col justify-between rounded-3xl border border-border-token bg-white p-7 shadow-[0_12px_30px_-18px_rgba(11,31,58,0.14)] sm:p-8">
+              <div class="space-y-5">
+                <figcaption class="flex items-center gap-4 border-b border-border-token pb-5">
+                  {item.avatar && (
+                    <img
+                      src={item.avatar}
+                      alt={`${item.name}, ${item.role}`}
+                      width="56"
+                      height="56"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-14 w-14 shrink-0 rounded-2xl border border-blue-soft/45 object-cover object-top"
+                    />
+                  )}
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <p class="font-[var(--font-heading)] text-base font-bold text-navy">
+                      {item.name}
+                    </p>
+                    <p class="text-xs text-muted">
+                      {item.role}, {companyLabel}
+                    </p>
+                    <div class="flex items-center gap-0.5 pt-0.5" role="img" aria-label={`${item.rating} out of 5 rating`}>
+                      {Array.from({ length: item.rating }).map(() => (
+                        <HiOutlineStar className="h-4 w-4 fill-star text-star" aria-hidden="true" />
+                      ))}
+                    </div>
+                  </div>
+                </figcaption>
 
-              <blockquote class="font-[var(--font-heading)] text-lg font-medium leading-relaxed text-navy sm:text-xl">
-                &ldquo;{item.quote}&rdquo;
-              </blockquote>
-            </div>
-
-            <figcaption class="mt-7 flex items-center gap-3.5 border-t border-navy/10 pt-5">
-              {item.avatar && (
-                <img
-                  src={item.avatar}
-                  alt={`${item.name}, ${item.role}`}
-                  width="48"
-                  height="48"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-12 w-12 shrink-0 rounded-full border border-border-token object-cover object-top"
-                />
-              )}
-              <div>
-                <p class="font-[var(--font-heading)] text-sm font-bold text-navy">
-                  {item.name}
-                </p>
-                <p class="text-xs text-muted">
-                  {item.role}, {item.company}
-                  {item.needsConsent && ' (Preview)'}
-                </p>
+                <blockquote class="font-[var(--font-heading)] text-base font-medium leading-relaxed text-body sm:text-lg">
+                  &ldquo;{item.quote}&rdquo;
+                </blockquote>
               </div>
-            </figcaption>
-          </figure>
-        ))}
+            </figure>
+          );
+        })}
       </div>
     </AnimatedContent>
   </div>

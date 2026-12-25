@@ -1,29 +1,45 @@
 ---
 import {
   HiOutlineArrowDown,
+  HiOutlineArrowRight,
   HiOutlineCheck,
-  HiOutlineCodeBracket,
-  HiOutlineMap,
-  HiOutlineRocketLaunch,
-  HiOutlineViewfinderCircle,
 } from 'react-icons/hi2';
 import { deliveryProcessData } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
 
-const iconMap = {
-  target: HiOutlineViewfinderCircle,
-  'drafting-compass': HiOutlineMap,
-  'code-2': HiOutlineCodeBracket,
-  rocket: HiOutlineRocketLaunch,
+const processIllustrations: Record<string, { src: string; width: number; height: number; alt: string }> = {
+  '01': {
+    src: '/images/illustrations/process-understand.webp',
+    width: 520,
+    height: 486,
+    alt: 'Team discussing business objectives and system constraints',
+  },
+  '02': {
+    src: '/images/illustrations/process-design.webp',
+    width: 520,
+    height: 520,
+    alt: 'Architects planning scope, structure, and success measures',
+  },
+  '03': {
+    src: '/images/illustrations/process-build.webp',
+    width: 520,
+    height: 496,
+    alt: 'Engineers building, integrating, and validating software',
+  },
+  '04': {
+    src: '/images/illustrations/process-launch.webp',
+    width: 520,
+    height: 521,
+    alt: 'Product team launching, monitoring, and improving the release',
+  },
 };
 ---
 
-<!-- Dark Technology Gradient Band with engineering grid & borderless 4-column stage strip -->
-<section id="process" class="bg-gradient-dark-tech relative overflow-x-clip py-20 text-white sm:py-24">
-  <div class="glass-mesh-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="engineering-grid-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+<!-- Light Ice-Blue Process Band matching Figma die-cut blue/navy illustrations -->
+<section id="process" class="bg-gradient-soft-tech relative overflow-x-clip border-y border-border-token py-20 sm:py-24">
+  <div class="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" aria-hidden="true"></div>
 
-  <div class="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-14">
+  <div class="relative mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8 lg:gap-14">
     <AnimatedContent
       client:visible={{ rootMargin: '250px' }}
       distance={44}
@@ -35,22 +51,25 @@ const iconMap = {
       threshold={0.12}
       once={true}
     >
-      <div class="flex flex-col justify-between gap-4 border-b border-white/15 pb-8 lg:flex-row lg:items-end">
-        <div class="max-w-2xl space-y-3">
-          <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.5rem]">
-            {deliveryProcessData.heading}
+      <div class="flex flex-col justify-between gap-4 border-b border-navy/10 pb-8 lg:flex-row lg:items-end">
+        <div class="flex max-w-2xl flex-col items-start gap-3">
+          <p class="inline-flex rounded-full bg-surface-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-primary-hover">
+            {deliveryProcessData.eyebrow}
+          </p>
+          <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-heading sm:text-4xl lg:text-[2.5rem]">
+            Our Delivery <span class="text-primary-accessible">Process</span>
           </h2>
-          <p class="text-base leading-relaxed text-footer-text sm:text-[1.0625rem]">
+          <p class="text-base leading-relaxed text-body sm:text-[1.0625rem]">
             {deliveryProcessData.supportingCopy}
           </p>
         </div>
-        <p class="shrink-0 text-xs font-semibold text-accent">
+        <p class="shrink-0 text-xs font-semibold text-primary-accessible">
           End-to-End Delivery Workflow
         </p>
       </div>
     </AnimatedContent>
 
-    <!-- Borderless 4-column stages floating directly on the dark luminous canvas -->
+    <!-- 4 Illustrated Stages Connected with Flow Arrows -->
     <AnimatedContent
       client:visible={{ rootMargin: '250px' }}
       distance={56}
@@ -63,50 +82,61 @@ const iconMap = {
       threshold={0.1}
       once={true}
     >
-      <div class="grid gap-8 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] lg:items-stretch lg:gap-4">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-7">
         {deliveryProcessData.steps.map((item, idx) => {
-          const Icon = iconMap[item.icon];
+          const art = processIllustrations[item.step];
           const isLast = idx === deliveryProcessData.steps.length - 1;
           return (
-            <>
-              <div class="glass-card-dark flex flex-col justify-between rounded-2xl p-6">
+            <div class="relative flex flex-col">
+              <div class="group flex h-full flex-col justify-between rounded-3xl border border-border-token bg-white/85 p-6 text-center shadow-[0_12px_30px_-18px_rgba(11,31,58,0.18)] transition-colors duration-300 hover:border-blue-soft">
                 <div>
-                  <div class="mb-5 flex items-center gap-3.5">
-                    <div class="dark-icon-ring flex h-12 w-12 shrink-0 items-center justify-center rounded-full">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <span class="tabular-figures font-[var(--font-heading)] text-xs font-semibold text-accent">
-                      Stage {item.step}
-                    </span>
+                  <div class="mx-auto mb-4 flex h-44 w-full max-w-[190px] items-center justify-center sm:h-48">
+                    {art && (
+                      <img
+                        src={art.src}
+                        alt={art.alt}
+                        width={art.width}
+                        height={art.height}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:-translate-y-1"
+                      />
+                    )}
                   </div>
 
-                  <h3 class="font-[var(--font-heading)] text-xl font-bold tracking-[-0.015em] text-white">
+                  <span class="tabular-figures inline-flex rounded-full bg-surface-soft px-3 py-0.5 font-[var(--font-heading)] text-[11px] font-semibold text-primary-hover">
+                    Stage {item.step}
+                  </span>
+
+                  <h3 class="mt-3 font-[var(--font-heading)] text-lg font-bold tracking-[-0.015em] text-navy">
                     {item.title}
                   </h3>
 
-                  <p class="mt-2.5 text-sm leading-relaxed text-footer-text">
+                  <p class="mt-2 text-sm leading-relaxed text-body">
                     {item.description}
                   </p>
                 </div>
 
-                <div class="mt-6 flex items-center gap-2 border-t border-white/15 pt-4 text-xs font-medium text-white">
-                  <HiOutlineCheck className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <div class="mt-5 flex items-center justify-center gap-2 border-t border-border-token pt-4 text-xs font-medium text-navy">
+                  <HiOutlineCheck className="h-4 w-4 shrink-0 text-primary-accessible" aria-hidden="true" />
                   <span>{item.deliverable}</span>
                 </div>
               </div>
 
               {!isLast && (
-                <div class="flex items-center justify-center py-1 lg:py-0" aria-hidden="true">
-                  <HiOutlineArrowDown className="h-4 w-4 text-blue-soft lg:hidden" />
-                  <div class="hidden lg:flex items-center">
-                    <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
-                      <line x1="0" y1="8" x2="18" y2="8" stroke="var(--color-accent)" stroke-width="1.5" class="animate-flow-dash" />
-                      <path d="M15 4L20 8L15 12" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                <>
+                  <div class="flex items-center justify-center pt-4 md:hidden" aria-hidden="true">
+                    <HiOutlineArrowDown className="h-5 w-5 text-primary-accessible" />
                   </div>
-                </div>
+                  <div
+                    class="pointer-events-none absolute top-1/2 -right-3.5 z-10 hidden h-8 w-8 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-blue-soft/70 bg-white text-primary-accessible shadow-sm lg:flex"
+                    aria-hidden="true"
+                  >
+                    <HiOutlineArrowRight className="h-4 w-4" />
+                  </div>
+                </>
               )}
-            </>
+            </div>
           );
         })}
       </div>

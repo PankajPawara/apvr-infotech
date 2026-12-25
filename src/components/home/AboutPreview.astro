@@ -34,8 +34,8 @@ const pillars = [
 <section id="about" class="glass-mesh-about relative overflow-x-clip border-b border-border-token py-16 sm:py-20 lg:py-24">
   <div class="bg-grid-pattern pointer-events-none absolute inset-0 opacity-65" aria-hidden="true"></div>
 
-  <div class="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-12">
-    <!-- Top Editorial Split -->
+  <div class="relative mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
+    <!-- Top Figma-Inspired Frosted Glass Editorial Card + Illustration -->
     <AnimatedContent
       client:visible={{ rootMargin: '250px' }}
       distance={48}
@@ -47,17 +47,19 @@ const pillars = [
       threshold={0.12}
       once={true}
     >
-      <div class="grid items-end gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7 space-y-4">
-          <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-heading sm:text-4xl lg:text-[2.5rem]">
-            {aboutPreviewData.heading}
+      <div class="glass-card-pillar relative grid items-center gap-8 overflow-hidden rounded-3xl p-7 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-12">
+        <div class="relative z-10 flex flex-col items-start gap-5 lg:col-span-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary-accessible">
+            {aboutPreviewData.eyebrow}
+          </p>
+          <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.14] tracking-[-0.025em] text-heading sm:text-4xl lg:text-[2.35rem]">
+            Engineering the Foundations Behind{' '}
+            <span class="text-primary-accessible">Better Business Decisions.</span>
           </h2>
-          <p class="max-w-2xl text-base leading-relaxed text-body">
+          <p class="max-w-xl text-base leading-relaxed text-body">
             {aboutPreviewData.body}
           </p>
-        </div>
 
-        <div class="lg:col-span-5 space-y-4">
           <ul class="space-y-2.5 text-sm leading-relaxed text-body">
             {aboutPreviewData.highlights.map((line) => (
               <li class="flex items-start gap-2.5">
@@ -66,15 +68,28 @@ const pillars = [
               </li>
             ))}
           </ul>
-          <div class="pt-1">
+
+          <div class="pt-2">
             <a
               href={aboutPreviewData.cta.href}
-              class="animated-btn inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-primary-hover"
+              class="animated-btn inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-hover"
             >
               <span>{aboutPreviewData.cta.label}</span>
               <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-center p-1 sm:p-2 lg:col-span-6">
+          <img
+            src="/images/illustrations/about-partner.webp"
+            alt="Engineers collaborating across data, AI, and digital product workflows"
+            width="885"
+            height="843"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full max-w-[420px] object-contain drop-shadow-[0_16px_28px_rgba(11,31,58,0.10)] lg:max-w-[470px]"
+          />
         </div>
       </div>
     </AnimatedContent>
@@ -96,9 +111,9 @@ const pillars = [
         {pillars.map((pillar) => {
           const Icon = pillar.icon;
           return (
-            <div class="glass-card-pillar flex min-h-[270px] flex-col justify-between rounded-2xl p-7 sm:p-8">
+            <div class="glass-card-pillar flex min-h-[250px] flex-col justify-between rounded-2xl p-7 sm:p-8">
               <div>
-                <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-accent shadow-sm">
+                <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-accent shadow-sm">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </div>
 

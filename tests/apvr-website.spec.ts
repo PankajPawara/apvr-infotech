@@ -204,15 +204,22 @@ test.describe('APVR Infotech Website QA', () => {
       });
       if (path === '/') {
         await expect(page.locator('#faq [data-hydrated="true"]')).toBeVisible({ timeout: 10000 });
+        await page
+          .getByRole('region', { name: 'Core engineering technology ecosystem' })
+          .scrollIntoViewIfNeeded();
         await expect
           .poll(
             () =>
-              page.evaluate(() =>
-                Array.from(document.querySelectorAll('main article, main h2')).filter(
+              page.evaluate(() => {
+                const hiddenText = Array.from(document.querySelectorAll('main article, main h2')).filter(
                   (el) => Number(getComputedStyle(el).opacity) < 0.98
-                ).length
-              ),
-            { timeout: 4000 }
+                ).length;
+                const hiddenLoop = Array.from(
+                  document.querySelectorAll('.logoloop__list:not([aria-hidden="true"]) .logoloop__item')
+                ).filter((el) => Number(getComputedStyle(el).opacity) < 0.98).length;
+                return hiddenText + hiddenLoop;
+              }),
+            { timeout: 5000 }
           )
           .toBe(0);
       }
@@ -330,10 +337,27 @@ test.describe('APVR Infotech Website QA', () => {
     // Old HeroArchitectureDiagram must be completely removed
     await expect(page.getByText('Connected engineering flow')).toHaveCount(0);
 
-    // Crystalized Ball container and both hero CTAs preserved
-    await expect(
-      hero.getByRole('img', { name: /crystalline blue sphere/i })
-    ).toBeVisible();
+    // Crystalized Ball container, centered neon AI core (15% smaller than orb), shockwave trigger, and both hero CTAs preserved
+    const orbContainer = hero.getByRole('img', { name: /crystalline blue sphere/i });
+    await expect(orbContainer).toBeVisible();
+    const aiCoreButton = hero.getByRole('button', { name: /AI core/i });
+    await expect(aiCoreButton).toBeVisible();
+    const alignment = await page.evaluate(() => {
+      const orb = document.querySelector('#home [role="img"]')?.getBoundingClientRect();
+      const btn = document.querySelector('#home button[aria-label^="AI core"]')?.getBoundingClientRect();
+      if (!orb || !btn) return null;
+      return {
+        dx: Math.abs(btn.left + btn.width / 2 - (orb.left + orb.width / 2)),
+        dy: Math.abs(btn.top + btn.height / 2 - (orb.top + orb.height / 2)),
+        ratio: btn.width / (Math.min(orb.width, orb.height) * 0.84),
+      };
+    });
+    expect(alignment).not.toBeNull();
+    expect(alignment!.dx).toBeLessThan(1);
+    expect(alignment!.dy).toBeLessThan(1);
+    expect(alignment!.ratio).toBeCloseTo(0.85, 2);
+    await aiCoreButton.click();
+    await expect(hero.locator('.ai-shockwave-ring')).toHaveCount(1);
     const discussLink = hero.getByRole('link', { name: 'Discuss Your Project' });
     await expect(discussLink).toBeVisible();
     await expect(discussLink).toHaveAttribute('href', '/contact');

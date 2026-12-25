@@ -1611,7 +1611,7 @@ const CrystalizedBall = ({
       {!webglReady && (
         <div
           aria-hidden="true"
-          className="crystal-orb-fallback pointer-events-none absolute inset-[12%] rounded-full"
+          className="crystal-orb-fallback pointer-events-none absolute inset-[8%] rounded-full"
         />
       )}
     </div>

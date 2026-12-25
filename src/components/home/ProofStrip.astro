@@ -1,9 +1,17 @@
 ---
 import { HiOutlineCheck } from 'react-icons/hi2';
 import { proofCommitments, proofMetrics } from '../../data/home';
+import AnimatedContent from '../ui/AnimatedContent';
 import CountUp from '../ui/CountUp';
 
 const cleanCommitment = (text: string) => text.replace(/\s*•\s*/g, ', ');
+
+const metricSvgMap: Record<string, { src: string; width: number; height: number }> = {
+  briefcase: { src: '/images/illustrations/metric-projects.svg', width: 67, height: 54 },
+  calendar: { src: '/images/illustrations/metric-experience.svg', width: 67, height: 67 },
+  award: { src: '/images/illustrations/metric-team.svg', width: 67, height: 67 },
+  users: { src: '/images/illustrations/metric-clients.svg', width: 67, height: 67 },
+};
 
 function parseMetricValue(raw: string) {
   const match = raw.trim().match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
@@ -17,21 +25,50 @@ function parseMetricValue(raw: string) {
 }
 ---
 
-<section aria-label="Company overview and proof points" class="border-b border-border-token bg-white">
-  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
-    <!-- Open Horizontal Metric Ledger (zero boxes, zero icon squares) -->
-    <div class="grid grid-cols-2 sm:grid-cols-4">
+<section aria-label="Company overview and proof points" class="border-b border-border-token bg-white py-16 sm:py-20">
+  <div class="mx-auto flex max-w-[var(--container-max)] flex-col gap-10 px-5 sm:px-8">
+    <!-- Figma Achievements Heading Banner -->
+    <AnimatedContent
+      client:visible={{ rootMargin: '250px' }}
+      distance={32}
+      direction="vertical"
+      duration={0.7}
+      ease="power3.out"
+      initialOpacity={0}
+      animateOpacity={true}
+      threshold={0.15}
+      once={true}
+    >
+      <div class="mx-auto max-w-2xl rounded-2xl border border-blue-soft/35 bg-surface-subtle/90 px-6 py-5 text-center">
+        <h2 class="font-[var(--font-heading)] text-2xl font-bold leading-tight tracking-[-0.02em] text-navy sm:text-[2rem]">
+          Delivering Excellence Through{' '}
+          <span class="text-primary-accessible">Technology</span>
+        </h2>
+      </div>
+    </AnimatedContent>
+
+    <!-- 4 Figma-Inspired Rounded Metric Cards with Bold Blue SVG Icons + CountUp Hover Replay -->
+    <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
       {proofMetrics.map((metric, idx) => {
         const parsed = parseMetricValue(metric.value);
-        const borderClasses = [
-          idx < 2 ? 'border-b border-border-token sm:border-b-0' : '',
-          idx % 2 === 0 ? 'border-r border-border-token sm:border-r-0' : '',
-          idx > 0 ? 'sm:border-l sm:border-border-token' : '',
-        ]
-          .filter(Boolean)
-          .join(' ');
+        const iconAsset = metricSvgMap[metric.icon];
         return (
-          <div class={`px-4 py-8 sm:px-6 sm:py-10 lg:px-8 ${borderClasses}`}>
+          <div class="group flex flex-col items-center justify-center rounded-3xl border border-border-token bg-surface-subtle px-5 py-8 text-center transition-colors duration-300 hover:border-blue-soft hover:bg-surface-soft/55 sm:px-6 sm:py-10">
+            {iconAsset && (
+              <div class="mb-5 flex h-16 items-center justify-center">
+                <img
+                  src={iconAsset.src}
+                  alt=""
+                  width={iconAsset.width}
+                  height={iconAsset.height}
+                  loading="lazy"
+                  decoding="async"
+                  aria-hidden="true"
+                  class="max-h-14 w-auto object-contain transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
+                />
+              </div>
+            )}
+
             <p class="tabular-figures font-[var(--font-heading)] text-3xl font-bold tracking-[-0.03em] text-navy sm:text-4xl lg:text-[2.75rem]">
               {parsed ? (
                 <CountUp
@@ -51,7 +88,7 @@ function parseMetricValue(raw: string) {
                 metric.value
               )}
             </p>
-            <p class="mt-1.5 text-sm font-medium text-muted">
+            <p class="mt-2 text-xs font-semibold uppercase tracking-[0.06em] text-body sm:text-sm">
               {metric.label}
             </p>
           </div>
@@ -60,7 +97,7 @@ function parseMetricValue(raw: string) {
     </div>
 
     <!-- Unboxed Positioning Commitments Row -->
-    <div class="grid gap-3 border-t border-border-token py-5 text-sm text-navy sm:grid-cols-3 sm:gap-6">
+    <div class="grid gap-3 border-t border-border-token pt-6 text-sm text-navy sm:grid-cols-3 sm:gap-6">
       {proofCommitments.map((item) => (
         <div class="flex items-start gap-2.5">
           <HiOutlineCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary-accessible" aria-hidden="true" />
