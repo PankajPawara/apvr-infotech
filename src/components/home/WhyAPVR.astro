@@ -1,18 +1,69 @@
 ---
-import { whyApvrData } from '../../data/home';
-import SectionHeading from '../ui/SectionHeading.astro';
-import WhyApvrBento from './WhyApvrBento';
+import {
+  HiOutlineArrowTrendingUp,
+  HiOutlineChatBubbleLeftRight,
+  HiOutlineMap,
+  HiOutlineShieldCheck,
+  HiOutlineSquares2X2,
+  HiOutlineUserCircle,
+} from 'react-icons/hi2';
+import { whyApvrData, type WhyApvrItem } from '../../data/home';
+
+const iconMap: Record<WhyApvrItem['icon'], typeof HiOutlineMap> = {
+  compass: HiOutlineMap,
+  'user-check': HiOutlineUserCircle,
+  network: HiOutlineSquares2X2,
+  'message-square': HiOutlineChatBubbleLeftRight,
+  'shield-check': HiOutlineShieldCheck,
+  'trending-up': HiOutlineArrowTrendingUp,
+};
 ---
 
-<section id="why-apvr" class="apvr-section border-b border-white/10 bg-navy text-white">
-  <div class="apvr-container flex flex-col gap-10 lg:gap-12">
-    <SectionHeading
-      eyebrow={whyApvrData.eyebrow}
-      heading={whyApvrData.heading}
-      supportingCopy={whyApvrData.supportingCopy}
-      tone="dark"
-    />
+<!-- SEC-07 Why APVR: Clean Deep Navy (#0B1E3A) hairline-divided strip matching reference aesthetic (all 6 approved principles kept) -->
+<section id="why-apvr" class="border-y border-white/10 bg-navy py-12 text-white sm:py-14 lg:py-16">
+  <div class="apvr-container">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-0">
+      <!-- Left: Eyebrow + 2-line Heading + Concise copy -->
+      <div class="flex flex-col items-start gap-3 lg:col-span-4 lg:pr-10">
+        <p class="type-label text-accent">
+          {whyApvrData.eyebrow}
+        </p>
 
-    <WhyApvrBento client:visible={{ rootMargin: '200px' }} />
+        <h2 class="font-[var(--font-heading)] text-[1.75rem] font-bold leading-[1.16] tracking-[-0.02em] text-white sm:text-[2rem]">
+          One Technology Partner. Connected{' '}
+          <span class="text-accent">Capabilities.</span>
+        </h2>
+
+        <p class="max-w-[34ch] text-sm leading-relaxed text-[#CBD5E1]">
+          {whyApvrData.supportingCopy}
+        </p>
+      </div>
+
+      <!-- Right: Borderless hairline-divided 6 principles (no bulky card boxes) -->
+      <div class="border-t border-white/15 pt-8 lg:col-span-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+        <div class="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-0 lg:gap-y-0">
+          {whyApvrData.items.map((item, idx) => {
+            const Icon = iconMap[item.icon];
+            const isTopRow = idx < 3;
+            const isColStart = idx % 3 === 0;
+            return (
+              <div
+                class={`flex flex-col items-start gap-2.5 text-left lg:items-center lg:px-6 lg:text-center ${
+                  isTopRow ? 'lg:pb-7 lg:border-b lg:border-white/15' : 'lg:pt-7'
+                } ${!isColStart ? 'lg:border-l lg:border-white/15' : ''}`}
+              >
+                <Icon className="h-7 w-7 shrink-0 text-accent" aria-hidden="true" />
+                <h3 class="font-[var(--font-heading)] text-[15px] font-semibold leading-snug text-white">
+                  {item.title}
+                </h3>
+                <p class="text-xs leading-relaxed text-[#CBD5E1]">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
   </div>
 </section>
