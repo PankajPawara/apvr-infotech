@@ -18,7 +18,7 @@ export default function FAQ() {
   return (
     <div
       data-hydrated={hydrated ? 'true' : 'false'}
-      className="space-y-3 rounded-3xl border border-blue-soft/35 bg-surface-subtle/85 p-4 sm:p-6"
+      className="space-y-2.5 rounded-3xl border border-blue-soft/35 bg-surface-subtle/85 p-3.5 sm:p-5"
     >
       {faqData.items.map((item, index) => {
         const isOpen = openIndex === index;
@@ -33,7 +33,7 @@ export default function FAQ() {
             className={`faq-item overflow-hidden rounded-2xl border transition-colors ${
               isOpen
                 ? 'border-blue-soft/75 bg-white shadow-[0_10px_24px_-16px_rgba(37,99,235,0.28)]'
-                : 'border-border-token bg-white/80 hover:border-blue-soft/50 hover:bg-white'
+                : 'border-border-strong/75 bg-white/90 hover:border-blue-soft/75 hover:bg-white'
             }`}
           >
             <h3>
@@ -43,7 +43,7 @@ export default function FAQ() {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(index)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-[var(--font-heading)] text-[0.95rem] font-semibold text-navy sm:px-6 sm:text-base"
+                className="flex w-full items-center justify-between gap-3.5 px-4 py-3 text-left font-[var(--font-heading)] text-[0.92rem] font-semibold leading-snug text-navy sm:px-5 sm:py-3.5 sm:text-[0.96rem]"
               >
                 <span className="flex items-start gap-2.5">
                   <span className="tabular-figures mt-0.5 shrink-0 text-xs font-bold text-primary-accessible sm:text-sm">
@@ -52,7 +52,7 @@ export default function FAQ() {
                   <span>{item.question}</span>
                 </span>
                 <span
-                  className={`faq-chevron-badge flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                  className={`faq-chevron-badge flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                     isOpen
                       ? 'border-primary-accessible bg-primary-accessible text-white'
                       : 'border-blue-soft/60 bg-surface-soft/70 text-primary-accessible'
@@ -70,7 +70,7 @@ export default function FAQ() {
               className="faq-answer-wrap"
             >
               <div className="faq-answer-inner">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-body sm:px-6 sm:pl-12 sm:text-[0.9375rem]">
+                <p className="px-4 pb-4 text-sm leading-relaxed text-body sm:px-5 sm:pb-4 sm:pl-11">
                   {item.answer}
                 </p>
               </div>

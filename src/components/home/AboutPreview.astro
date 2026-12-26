@@ -1,41 +1,14 @@
 ---
-import {
-  HiOutlineArrowRight,
-  HiOutlineCheck,
-  HiOutlineCircleStack,
-  HiOutlineCpuChip,
-  HiOutlineGlobeAlt,
-} from 'react-icons/hi2';
+import { HiOutlineArrowRight, HiOutlineCheck } from 'react-icons/hi2';
 import { aboutPreviewData } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
-
-const pillars = [
-  {
-    icon: HiOutlineCircleStack,
-    title: 'Data Foundations & BI',
-    detail: 'Trusted pipelines, KPI modelling, and clear executive reporting across every source system.',
-    caption: 'ETL/ELT, warehouses, governance',
-  },
-  {
-    icon: HiOutlineCpuChip,
-    title: 'Practical AI & Automation',
-    detail: 'Grounded knowledge assistants, RAG pipelines, and workflow copilots shaped around real teams.',
-    caption: 'RAG, evals, ML scoring',
-  },
-  {
-    icon: HiOutlineGlobeAlt,
-    title: 'Digital Product Engineering',
-    detail: 'Responsive websites, mobile applications, and custom SaaS platforms connected to trusted data.',
-    caption: 'Web, mobile, custom SaaS',
-  },
-];
 ---
 
 <section id="about" class="glass-mesh-about relative overflow-x-clip border-b border-border-token py-16 sm:py-20 lg:py-24">
   <div class="bg-grid-pattern pointer-events-none absolute inset-0 opacity-65" aria-hidden="true"></div>
 
-  <div class="relative mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
-    <!-- Top Figma-Inspired Frosted Glass Editorial Card + Illustration -->
+  <div class="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
+    <!-- Figma-Inspired Frosted Glass Editorial Card + Illustration -->
     <AnimatedContent
       client:visible={{ rootMargin: '250px' }}
       distance={48}
@@ -49,7 +22,7 @@ const pillars = [
     >
       <div class="glass-card-pillar relative grid items-center gap-8 overflow-hidden rounded-3xl p-7 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-12">
         <div class="relative z-10 flex flex-col items-start gap-5 lg:col-span-6">
-          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary-accessible">
+          <p class="inline-flex rounded-full border border-blue-soft/45 bg-surface-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-primary-hover">
             {aboutPreviewData.eyebrow}
           </p>
           <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.14] tracking-[-0.025em] text-heading sm:text-4xl lg:text-[2.35rem]">
@@ -72,7 +45,7 @@ const pillars = [
           <div class="pt-2">
             <a
               href={aboutPreviewData.cta.href}
-              class="animated-btn inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-hover"
+              class="specular-btn inline-flex items-center gap-2 rounded-[10px] px-6 py-3 text-sm font-semibold"
             >
               <span>{aboutPreviewData.cta.label}</span>
               <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -91,49 +64,6 @@ const pillars = [
             class="h-auto w-full max-w-[420px] object-contain drop-shadow-[0_16px_28px_rgba(11,31,58,0.10)] lg:max-w-[470px]"
           />
         </div>
-      </div>
-    </AnimatedContent>
-
-    <!-- 3 Vertical Fade-Through Frosted Glass Pillar Cards -->
-    <AnimatedContent
-      client:visible={{ rootMargin: '250px' }}
-      distance={60}
-      direction="vertical"
-      duration={0.8}
-      stagger={0.1}
-      ease="power3.out"
-      initialOpacity={0}
-      animateOpacity={true}
-      threshold={0.1}
-      once={true}
-    >
-      <div class="grid gap-6 md:grid-cols-3">
-        {pillars.map((pillar) => {
-          const Icon = pillar.icon;
-          return (
-            <div class="glass-card-pillar flex min-h-[250px] flex-col justify-between rounded-2xl p-7 sm:p-8">
-              <div>
-                <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-accent shadow-sm">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </div>
-
-                <h3 class="font-[var(--font-heading)] text-xl font-bold tracking-[-0.015em] text-heading">
-                  {pillar.title}
-                </h3>
-
-                <div class="my-4 h-[2px] w-10 bg-primary" aria-hidden="true"></div>
-
-                <p class="text-sm leading-relaxed text-body">
-                  {pillar.detail}
-                </p>
-              </div>
-
-              <p class="mt-6 pt-4 border-t border-navy/10 text-xs font-medium text-primary">
-                {pillar.caption}
-              </p>
-            </div>
-          );
-        })}
       </div>
     </AnimatedContent>
   </div>

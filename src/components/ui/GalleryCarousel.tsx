@@ -71,7 +71,7 @@ export default function GalleryCarousel<T>({
               type="button"
               onClick={prev}
               aria-label={`Previous ${label} slide`}
-              className={`absolute -left-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border-token bg-white text-navy shadow-sm transition-colors duration-200 hover:border-primary-accessible hover:bg-primary-accessible hover:text-white active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-primary-accessible sm:-left-5 ${arrowPositionClassName}`}
+              className={`specular-btn specular-btn--circle absolute -left-2 z-20 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary-accessible sm:-left-5 ${arrowPositionClassName}`}
             >
               <HiOutlineChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -102,7 +102,7 @@ export default function GalleryCarousel<T>({
               type="button"
               onClick={next}
               aria-label={`Next ${label} slide`}
-              className={`absolute -right-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border-token bg-white text-navy shadow-sm transition-colors duration-200 hover:border-primary-accessible hover:bg-primary-accessible hover:text-white active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-primary-accessible sm:-right-5 ${arrowPositionClassName}`}
+              className={`specular-btn specular-btn--circle absolute -right-2 z-20 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary-accessible sm:-right-5 ${arrowPositionClassName}`}
             >
               <HiOutlineChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

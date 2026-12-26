@@ -15,7 +15,7 @@ import GalleryCarousel from '../ui/GalleryCarousel';
 function ConceptPreview({ project }: { project: ProjectItem }) {
   if (project.id === 'analytics-rag-demo') {
     return (
-      <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-navy via-[#0F2A54] to-[#1E40AF] p-4 text-white">
+      <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-navy via-[#0B2545] to-[#1E40AF] p-4 text-white">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-accent"></span>
@@ -60,7 +60,7 @@ function ConceptPreview({ project }: { project: ProjectItem }) {
 
   if (project.id === 'yashvi-jewelers') {
     return (
-      <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#EEF4FF] via-white to-[#DBEAFE] p-4">
+      <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#F5F9FF] via-white to-[#DBEAFE] p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-primary-accessible/70"></span>
@@ -199,7 +199,7 @@ export default function SelectedWorkCarousel() {
                   href={href}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="flex items-center justify-between gap-3 border-y border-blue-soft/40 bg-surface-soft px-5 py-3.5 transition-colors duration-200 hover:bg-[#CBE0FD]"
+                  className="flex items-center justify-between gap-3 border-y border-blue-soft/40 bg-surface-soft px-5 py-3.5 transition-colors duration-200 hover:bg-blue-soft/55"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-[var(--font-heading)] text-sm font-bold text-navy">
@@ -209,7 +209,7 @@ export default function SelectedWorkCarousel() {
                       {project.title}
                     </p>
                   </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-accessible text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                  <span className="specular-btn specular-btn--icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:translate-x-0.5">
                     {isExternal ? (
                       <HiOutlineArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     ) : (

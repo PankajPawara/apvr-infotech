@@ -2,11 +2,21 @@
 import { HiOutlineStar } from 'react-icons/hi2';
 import { testimonialsData } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
+import Particles from '../ui/Particles';
 import SectionHeading from '../ui/SectionHeading.astro';
 ---
 
-<section id="testimonials" class="overflow-x-clip border-b border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
+<section id="testimonials" class="relative overflow-hidden border-b border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
+  <Particles
+    client:visible={{ rootMargin: '250px' }}
+    className="absolute inset-0"
+    quantity={60}
+    ease={60}
+    staticity={48}
+    size={0.8}
+    color="#2563EB"
+  />
+  <div class="relative z-10 mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
     <SectionHeading
       eyebrow={testimonialsData.eyebrow}
       heading={testimonialsData.heading}

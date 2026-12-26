@@ -29,12 +29,15 @@ export default function TechMarquee() {
   return (
     <section
       aria-label="Core engineering technology ecosystem"
-      className="border-b border-border-token bg-surface-subtle py-8 sm:py-10"
+      className="bg-dot-subtle border-b border-border-token bg-surface-subtle py-10 sm:py-12"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
-        <p className="mb-5 text-xs font-medium text-muted">
-          Core engineering stack across data, AI, and web platforms
+      <div className="mx-auto mb-6 flex max-w-[var(--container-max)] flex-col items-start gap-2.5 px-5 sm:px-8">
+        <p className="inline-flex rounded-full border border-blue-soft/45 bg-surface-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-primary-hover">
+          Technology Stack
         </p>
+        <h2 className="font-[var(--font-heading)] text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl">
+          Core engineering stack across data, AI, and web platforms
+        </h2>
       </div>
 
       <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">

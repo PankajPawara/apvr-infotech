@@ -9,6 +9,7 @@ import {
 } from 'react-icons/hi2';
 import { problemsData } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
+import InteractiveGridPattern from '../ui/InteractiveGridPattern';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 const problemIconMap = {
@@ -20,13 +21,22 @@ const problemIconMap = {
 } as const;
 ---
 
-<section id="problems" class="border-y border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
-    <SectionHeading
-      eyebrow={problemsData.eyebrow}
-      heading={problemsData.heading}
-      supportingCopy={problemsData.supportingCopy}
-    />
+<section id="problems" class="relative overflow-hidden border-y border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
+  <InteractiveGridPattern
+    client:visible={{ rootMargin: '250px' }}
+    width={56}
+    height={56}
+    squares={[28, 16]}
+    className="[mask-image:radial-gradient(680px_circle_at_center,white,transparent)]"
+  />
+  <div class="pointer-events-none relative z-10 mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
+    <div class="pointer-events-auto">
+      <SectionHeading
+        eyebrow={problemsData.eyebrow}
+        heading={problemsData.heading}
+        supportingCopy={problemsData.supportingCopy}
+      />
+    </div>
 
     <!-- Precision visual specification matrix with bold Royal Blue icon badges -->
     <AnimatedContent
@@ -40,6 +50,7 @@ const problemIconMap = {
       animateOpacity={true}
       threshold={0.1}
       once={true}
+      className="pointer-events-auto"
     >
       <div class="grid overflow-hidden rounded-3xl border-t border-l border-border-strong/50 bg-white shadow-[0_12px_32px_-20px_rgba(11,31,58,0.16)] md:grid-cols-2 lg:grid-cols-6">
         {problemsData.items.map((item, index) => {

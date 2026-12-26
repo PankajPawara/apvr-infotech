@@ -45,7 +45,7 @@ export default function HeroActions() {
       >
         <a
           href={heroData.secondaryCta.href}
-          className="animated-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[10px] border border-blue-soft/45 bg-white/10 px-6 py-3.5 text-sm font-semibold leading-none text-white hover:border-accent hover:bg-white/18"
+          className="specular-btn specular-btn--glass inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[10px] px-6 py-3.5 text-sm font-semibold leading-none"
         >
           <HiOutlineSquare3Stack3D className="h-4 w-4 text-accent" aria-hidden="true" />
           <span>{heroData.secondaryCta.label}</span>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnimatedContent from '../components/ui/AnimatedContent';
+import DotPattern from '../components/ui/DotPattern.astro';
 import { siteConfig } from '../data/site';
 ---
 
@@ -10,7 +11,14 @@ import { siteConfig } from '../data/site';
   canonicalPath="/privacy-policy"
   noindex={true}
 >
-  <section class="pt-[calc(var(--header-height)+3.5rem)] pb-14 sm:pt-[calc(var(--header-height)+4.5rem)] sm:pb-20">
+  <section class="bg-gradient-soft-tech relative overflow-hidden pt-[calc(var(--header-height)+3.5rem)] pb-16 sm:pt-[calc(var(--header-height)+4.5rem)] sm:pb-24">
+    <DotPattern
+      width={24}
+      height={24}
+      cr={1.15}
+      colorClass="fill-primary/16"
+      className="[mask-image:radial-gradient(640px_circle_at_top_center,white,transparent)]"
+    />
     <AnimatedContent
       client:idle={{ timeout: 500 }}
       distance={36}
@@ -20,6 +28,7 @@ import { siteConfig } from '../data/site';
       initialOpacity={0}
       animateOpacity={true}
       trigger="mount"
+      className="relative z-10"
     >
     <div class="mx-auto max-w-3xl px-5 sm:px-8 space-y-6">
       <div class="rounded-xl border border-primary/30 bg-surface-soft p-4 text-xs font-medium text-navy">

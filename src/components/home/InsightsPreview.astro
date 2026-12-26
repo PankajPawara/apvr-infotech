@@ -1,11 +1,13 @@
 ---
 import { insightsData } from '../../data/home';
+import Meteors from '../ui/Meteors';
 import SectionHeading from '../ui/SectionHeading.astro';
 import InsightsCarousel from './InsightsCarousel';
 ---
 
-<section id="insights" class="overflow-x-clip border-y border-border-token bg-surface-soft/45 py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
+<section id="insights" class="relative overflow-hidden border-y border-border-token bg-surface-soft/45 py-16 sm:py-20 lg:py-24">
+  <Meteors client:visible={{ rootMargin: '250px' }} number={18} />
+  <div class="relative z-10 mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
     <SectionHeading
       eyebrow={insightsData.eyebrow}
       heading={insightsData.heading}

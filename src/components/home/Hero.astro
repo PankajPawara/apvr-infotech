@@ -5,12 +5,12 @@ import HeroBackground from './HeroBackground';
 import HeroVisual from './HeroVisual';
 ---
 
-<section id="home" class="relative overflow-x-clip border-b border-navy/20 bg-navy text-white">
+<section id="home" class="relative flex min-h-[82svh] flex-col justify-center overflow-x-clip border-b border-navy/20 bg-navy text-white sm:min-h-[86svh] lg:min-h-[min(92svh,940px)]">
   <!-- Layer 1-3: Deep Navy foundation, Particle Rays WebGL2 canvas, readability scrim -->
   <HeroBackground client:idle />
 
   <!-- Layer 4: Foreground hero content & Crystalized Ball -->
-  <div class="relative z-10 mx-auto max-w-[var(--container-max)] px-5 pt-[calc(var(--header-height)+3.5rem)] pb-16 sm:px-8 sm:pt-[calc(var(--header-height)+4.5rem)] sm:pb-20 lg:pt-[calc(var(--header-height)+5rem)] lg:pb-24">
+  <div class="relative z-10 mx-auto w-full max-w-[var(--container-max)] px-5 pt-[calc(var(--header-height)+4.5rem)] pb-20 sm:px-8 sm:pt-[calc(var(--header-height)+5.5rem)] sm:pb-24 lg:pt-[calc(var(--header-height)+6rem)] lg:pb-28">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <!-- Left: Headline, supporting copy, and magnetic Specular/secondary CTAs -->
       <div class="lg:col-span-6 space-y-6">

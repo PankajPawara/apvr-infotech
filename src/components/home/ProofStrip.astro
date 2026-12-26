@@ -3,6 +3,7 @@ import { HiOutlineCheck } from 'react-icons/hi2';
 import { proofCommitments, proofMetrics } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
 import CountUp from '../ui/CountUp';
+import StripedPattern from '../ui/StripedPattern.astro';
 
 const cleanCommitment = (text: string) => text.replace(/\s*•\s*/g, ', ');
 
@@ -25,8 +26,14 @@ function parseMetricValue(raw: string) {
 }
 ---
 
-<section aria-label="Company overview and proof points" class="border-b border-border-token bg-white py-16 sm:py-20">
-  <div class="mx-auto flex max-w-[var(--container-max)] flex-col gap-10 px-5 sm:px-8">
+<section aria-label="Company overview and proof points" class="relative overflow-hidden border-b border-border-token bg-surface-subtle/35 py-16 sm:py-20">
+  <StripedPattern
+    direction="left"
+    width={20}
+    height={20}
+    className="[mask-image:radial-gradient(760px_circle_at_center,white,transparent)]"
+  />
+  <div class="relative z-10 mx-auto flex max-w-[var(--container-max)] flex-col gap-10 px-5 sm:px-8">
     <!-- Figma Achievements Heading Banner -->
     <AnimatedContent
       client:visible={{ rootMargin: '250px' }}
@@ -39,7 +46,10 @@ function parseMetricValue(raw: string) {
       threshold={0.15}
       once={true}
     >
-      <div class="mx-auto max-w-2xl rounded-2xl border border-blue-soft/35 bg-surface-subtle/90 px-6 py-5 text-center">
+      <div class="mx-auto flex max-w-2xl flex-col items-center gap-2.5 rounded-2xl border border-blue-soft/35 bg-surface-subtle/90 px-6 py-5 text-center">
+        <p class="inline-flex rounded-full border border-blue-soft/45 bg-surface-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-primary-hover">
+          Achievements
+        </p>
         <h2 class="font-[var(--font-heading)] text-2xl font-bold leading-tight tracking-[-0.02em] text-navy sm:text-[2rem]">
           Delivering Excellence Through{' '}
           <span class="text-primary-accessible">Technology</span>

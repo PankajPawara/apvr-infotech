@@ -10,39 +10,39 @@ const serviceArtMap: Record<
 > = {
   database: {
     src: '/images/illustrations/service-data-eng.webp',
-    width: 520,
-    height: 519,
-    alt: 'Data engineering pipelines and architecture illustration',
+    width: 560,
+    height: 448,
+    alt: 'Data engineering pipelines and warehouse architecture visual',
   },
   'bar-chart': {
     src: '/images/illustrations/service-analytics.webp',
-    width: 520,
-    height: 520,
-    alt: 'Data analytics and business intelligence illustration',
+    width: 560,
+    height: 423,
+    alt: 'Data analytics and business intelligence dashboards visual',
   },
   sparkles: {
     src: '/images/illustrations/service-genai.webp',
-    width: 520,
-    height: 445,
-    alt: 'Generative AI assistants and knowledge workflows illustration',
+    width: 560,
+    height: 485,
+    alt: 'Generative AI multimodal brain and knowledge assistants visual',
   },
   cpu: {
     src: '/images/illustrations/service-ai-ml.webp',
-    width: 520,
-    height: 446,
-    alt: 'AI and machine learning forecasting illustration',
+    width: 560,
+    height: 506,
+    alt: 'AI and machine learning neural compute visual',
   },
   globe: {
     src: '/images/illustrations/service-web-mobile.webp',
-    width: 520,
-    height: 522,
-    alt: 'Website and mobile application development illustration',
+    width: 560,
+    height: 457,
+    alt: 'Responsive web and mobile application engineering visual',
   },
   layers: {
     src: '/images/illustrations/service-custom-saas.webp',
-    width: 520,
-    height: 460,
-    alt: 'Custom software and SaaS platform illustration',
+    width: 560,
+    height: 538,
+    alt: 'Custom software, cloud, and SaaS platform visual',
   },
 };
 
@@ -63,14 +63,14 @@ export default function ServicesCarousel() {
       <GalleryCarousel
         items={servicesData.cards}
         label="Core Capabilities"
-        viewportClassName="px-1 pt-24 pb-5 sm:pt-28"
-        arrowPositionClassName="top-[calc(50%+2.25rem)] -translate-y-1/2"
+        viewportClassName="px-1 pt-28 pb-5 sm:pt-32"
+        arrowPositionClassName="top-[calc(50%+2.75rem)] -translate-y-1/2"
         renderItem={(card: ServiceCardItem, idx: number) => {
           const art = serviceArtMap[card.icon];
           return (
             <div className="group relative flex h-full flex-col">
-              {/* Overlapping Figma-style sticker artwork sitting above PixelCard top rim */}
-              <div className="pointer-events-none absolute top-0 left-1/2 z-20 flex h-36 w-36 -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:h-40 sm:w-40">
+              {/* Holographic 3D service visual floating cleanly above PixelCard top rim */}
+              <div className="pointer-events-none absolute top-0 left-1/2 z-20 flex h-40 w-48 -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:h-44 sm:w-52">
                 <img
                   src={art.src}
                   alt={art.alt}
@@ -78,7 +78,7 @@ export default function ServicesCarousel() {
                   height={art.height}
                   loading="eager"
                   decoding="async"
-                  className="max-h-full max-w-full object-contain drop-shadow-[0_12px_20px_rgba(11,31,58,0.12)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+                  className="max-h-full max-w-full object-contain drop-shadow-[0_14px_24px_rgba(37,99,235,0.22)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
                 />
               </div>
 
@@ -102,11 +102,11 @@ export default function ServicesCarousel() {
                 introDelay={idx * 90}
                 theme="light"
                 noFocus={true}
-                className="flex-1 min-h-[370px] sm:min-h-[390px]"
+                className="flex-1 min-h-[385px] sm:min-h-[405px]"
               >
                 <a
                   href={card.href}
-                  className="flex h-full w-full flex-col justify-between px-6 pt-24 pb-6 text-center focus-visible:rounded-[24px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-accessible sm:px-7 sm:pt-26 sm:pb-7"
+                  className="flex h-full w-full flex-col justify-between px-6 pt-24 pb-6 text-center focus-visible:rounded-[24px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-accessible sm:px-7 sm:pt-28 sm:pb-7"
                 >
                   <div>
                     <span className="tabular-figures inline-flex rounded-full bg-surface-soft px-3 py-0.5 text-[11px] font-semibold text-primary-hover">
@@ -134,7 +134,7 @@ export default function ServicesCarousel() {
                   </div>
 
                   <div className="mt-6 flex justify-center">
-                    <span className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary-accessible px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 group-hover:bg-primary-hover sm:text-[13px]">
+                    <span className="specular-btn inline-flex items-center justify-center gap-2 rounded-[10px] px-4 py-2.5 text-xs font-semibold sm:text-[13px]">
                       <span>{card.ctaLabel}</span>
                       <HiOutlineArrowRight
                         className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"

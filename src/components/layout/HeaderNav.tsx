@@ -236,7 +236,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
       <div className="hidden lg:flex items-center gap-3">
         <a
           href={siteConfig.headerCta.href}
-          className="animated-btn inline-flex items-center gap-2 rounded-lg bg-primary-accessible px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
+          className="specular-btn inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold"
         >
           <span>{siteConfig.headerCta.label}</span>
           <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -252,7 +252,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
         aria-expanded={mobileOpen}
         aria-controls={mobileMenuId}
         onClick={() => setMobileOpen((prev) => !prev)}
-        className="header-mobile-trigger inline-flex lg:hidden items-center justify-center rounded-lg border border-blue-soft/45 bg-white/85 p-2 text-navy transition-colors hover:bg-surface-soft"
+        className="header-mobile-trigger specular-btn specular-btn--circle inline-flex lg:hidden items-center justify-center rounded-lg p-2"
       >
         {mobileOpen ? (
           <HiOutlineXMark className="h-5 w-5" aria-hidden="true" />
@@ -349,7 +349,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
               <a
                 href={siteConfig.headerCta.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-accessible px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+                className="specular-btn flex w-full items-center justify-center gap-2 rounded-[10px] px-4 py-3 text-sm font-semibold"
               >
                 <span>{siteConfig.headerCta.label}</span>
                 <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />

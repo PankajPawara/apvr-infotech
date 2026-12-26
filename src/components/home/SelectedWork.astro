@@ -1,11 +1,18 @@
 ---
 import { selectedWorkData } from '../../data/home';
+import GridPattern from '../ui/GridPattern.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import SelectedWorkCarousel from './SelectedWorkCarousel';
 ---
 
-<section id="work" class="overflow-x-clip border-y border-border-token bg-surface-soft/45 py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
+<section id="work" class="relative overflow-x-clip border-y border-border-token bg-surface-soft/45 py-16 sm:py-20 lg:py-24">
+  <GridPattern
+    width={48}
+    height={48}
+    strokeDasharray="4 4"
+    className="[mask-image:radial-gradient(880px_circle_at_center,white,transparent)]"
+  />
+  <div class="relative z-10 mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
     <SectionHeading
       eyebrow={selectedWorkData.eyebrow}
       heading={selectedWorkData.heading}

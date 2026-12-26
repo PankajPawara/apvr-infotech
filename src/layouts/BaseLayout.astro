@@ -117,6 +117,25 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
         window.addEventListener('resize', scheduleHeaderUpdate, { passive: true });
         document.addEventListener('astro:page-load', updateHeaderScroll);
 
+        // Single delegated pointer tracker for CSS .specular-btn rim highlights (zero extra WebGL contexts)
+        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (!reduceMotion) {
+          document.addEventListener(
+            'pointermove',
+            (event) => {
+              if (event.pointerType === 'touch') return;
+              const target = event.target instanceof Element ? event.target.closest('.specular-btn') : null;
+              if (!(target instanceof HTMLElement)) return;
+              const rect = target.getBoundingClientRect();
+              const x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+              const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+              target.style.setProperty('--sb-mx', `${x.toFixed(1)}%`);
+              target.style.setProperty('--sb-my', `${y.toFixed(1)}%`);
+            },
+            { passive: true }
+          );
+        }
+
         updateHeaderScroll();
       })();
     </script>

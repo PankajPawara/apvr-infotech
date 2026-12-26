@@ -32,7 +32,7 @@ const categoryVisualMap: Record<
   },
   'Digital Products': {
     icon: HiOutlineGlobeAlt,
-    gradient: 'from-[#0F2A54] via-[#2563EB] to-[#38BDF8]',
+    gradient: 'from-[#0B2545] via-[#2563EB] to-[#38BDF8]',
     label: 'Web & Mobile UX',
   },
   'Data Analytics & BI': {

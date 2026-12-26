@@ -242,17 +242,41 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle horizontal rule accent inside active FAQ row */
+/* Visible left border on every FAQ row; highlights blue when expanded */
 .faq-item {
-  border-left: 2px solid transparent;
+  border-left: 3px solid var(--color-border-strong);
   transition:
     border-color var(--m-faq-close) var(--m-ease),
-    background-color var(--m-faq-close) var(--m-ease);
+    background-color var(--m-faq-close) var(--m-ease),
+    box-shadow var(--m-faq-close) var(--m-ease);
+}
+
+.faq-item:hover {
+  border-left-color: rgba(147, 197, 253, 0.95);
 }
 
 .faq-item[data-open="true"] {
   border-left-color: var(--color-primary-accessible);
   transition-duration: var(--m-faq-open);
+}
+
+/* Magic UI Meteors keyframe animation */
+@keyframes meteor {
+  0% {
+    transform: rotate(var(--angle)) translateX(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--angle)) translateX(-520px);
+    opacity: 0;
+  }
+}
+
+.animate-meteor {
+  animation: meteor 5s linear infinite;
 }
 
 /* SVG dash pulse for Hero Architecture Diagram */
@@ -378,9 +402,10 @@
 }
 
 #site-header[data-header-tone="dark"]:not([data-scrolled="true"]) .header-mobile-trigger {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(147, 197, 253, 0.35);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(147, 197, 253, 0.42);
   color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.45);
 }
 
 /* Crystalline orb CSS fallback when WebGL2 is unavailable (matches size={0.84} & lets neon AI core shine through) */
@@ -817,6 +842,177 @@
   transform: scale(0.97);
 }
 
+/* Zero-WebGL Specular Button style matching Hero React Bits SpecularButton across all site buttons (FAQ excluded) */
+@layer components {
+.specular-btn {
+  --sb-mx: 22%;
+  --sb-my: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.96) 0%, #2563EB 52%, #1D4ED8 100%);
+  border: 1px solid rgba(186, 230, 253, 0.55);
+  box-shadow:
+    0 12px 28px -14px rgba(37, 99, 235, 0.65),
+    inset 0 1px 0 0 rgba(224, 242, 254, 0.72),
+    inset 0 -1px 0 0 rgba(29, 78, 216, 0.6);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 260ms var(--m-ease),
+    border-color 260ms var(--m-ease),
+    filter 240ms var(--m-ease);
+}
+
+.specular-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    140px circle at var(--sb-mx) var(--sb-my),
+    rgba(224, 242, 254, 0.42) 0%,
+    rgba(56, 189, 248, 0.16) 42%,
+    transparent 74%
+  );
+  opacity: 0.6;
+  transition: opacity 260ms var(--m-ease);
+}
+
+.specular-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 44%,
+    transparent 52%
+  );
+}
+
+.specular-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.specular-btn:hover {
+  border-color: rgba(224, 242, 254, 0.9);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 32px -12px rgba(37, 99, 235, 0.72),
+    0 0 18px -6px rgba(56, 189, 248, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 0 rgba(147, 197, 253, 0.5);
+}
+
+.specular-btn:hover::before {
+  opacity: 1;
+}
+
+.specular-btn:active {
+  transform: scale(0.97);
+}
+
+.specular-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Dark-surface frosted glass variant (Hero secondary CTA) */
+.specular-btn--glass {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(186, 230, 253, 0.5);
+  box-shadow:
+    0 12px 28px -16px rgba(2, 6, 23, 0.7),
+    inset 0 1px 0 0 rgba(224, 242, 254, 0.55);
+}
+
+.specular-btn--glass:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(56, 189, 248, 0.14) 100%);
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow:
+    0 14px 30px -14px rgba(56, 189, 248, 0.42),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.72);
+}
+
+/* Light-surface subtle specular outline variant (WhatsApp buttons) */
+.specular-btn--ghost {
+  color: #0B1F3A;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
+  border-color: rgba(37, 99, 235, 0.36);
+  box-shadow:
+    0 10px 24px -16px rgba(11, 31, 58, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 0 rgba(147, 197, 253, 0.35);
+}
+
+.specular-btn--ghost::before {
+  background: radial-gradient(
+    140px circle at var(--sb-mx) var(--sb-my),
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(37, 99, 235, 0.1) 44%,
+    transparent 74%
+  );
+}
+
+.specular-btn--ghost:hover {
+  color: #0B1F3A;
+  border-color: rgba(37, 99, 235, 0.72);
+  filter: none;
+  box-shadow:
+    0 14px 28px -14px rgba(37, 99, 235, 0.28),
+    0 0 14px -6px rgba(56, 189, 248, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+/* Circular specular control (carousel arrows & mobile menu trigger) */
+.specular-btn--circle {
+  color: #0B1F3A;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+  border-color: rgba(147, 197, 253, 0.65);
+  box-shadow:
+    0 10px 22px -12px rgba(11, 31, 58, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+.specular-btn--circle::before {
+  background: radial-gradient(
+    72px circle at var(--sb-mx) var(--sb-my),
+    rgba(56, 189, 248, 0.28) 0%,
+    transparent 72%
+  );
+}
+
+.specular-btn--circle:hover {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%);
+  border-color: rgba(186, 230, 253, 0.9);
+  box-shadow:
+    0 12px 24px -10px rgba(37, 99, 235, 0.62),
+    0 0 14px -4px rgba(56, 189, 248, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Compact square icon specular button (Selected Work arrow badge) */
+.specular-btn--icon {
+  padding: 0;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specular-btn,
+  .specular-btn::before {
+    transition: none !important;
+  }
+}
+
 /* Hero staggered load entrance */
 .hero-enter-badge {
   animation: riseIn 950ms var(--m-out-ease) 40ms both;
@@ -843,8 +1039,14 @@
 }
 
 .tech-tile:hover {
-  border-color: rgba(60, 114, 252, 0.6);
-  box-shadow: 0 8px 20px -8px rgba(33, 82, 214, 0.16);
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.16);
+}
+
+/* Subtle micro-dot texture for marquee / band transitions */
+.bg-dot-subtle {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Respect reduced motion globally */
@@ -854,6 +1056,7 @@
   }
 
   .animate-flow-dash,
+  .animate-meteor,
   .hero-enter-badge,
   .hero-enter-title,
   .hero-enter-body,

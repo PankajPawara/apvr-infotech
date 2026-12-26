@@ -1,11 +1,19 @@
 ---
 import { servicesData } from '../../data/home';
+import DotPattern from '../ui/DotPattern.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ServicesCarousel from './ServicesCarousel';
 ---
 
-<section id="services" class="overflow-x-clip bg-white py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto flex max-w-[var(--container-max)] flex-col gap-4 px-5 sm:px-8 sm:gap-5">
+<section id="services" class="relative overflow-x-clip bg-surface-subtle/45 py-16 sm:py-20 lg:py-24">
+  <DotPattern
+    width={24}
+    height={24}
+    cr={1.15}
+    colorClass="fill-primary/20"
+    className="[mask-image:radial-gradient(820px_circle_at_center,white,transparent)]"
+  />
+  <div class="relative z-10 mx-auto flex max-w-[var(--container-max)] flex-col gap-4 px-5 sm:px-8 sm:gap-5">
     <SectionHeading
       eyebrow={servicesData.eyebrow}
       heading={servicesData.heading}
