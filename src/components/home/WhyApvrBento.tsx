@@ -1,8 +1,7 @@
+import { MotionConfig, motion } from 'motion/react';
 import {
-  HiOutlineArrowRight,
   HiOutlineArrowTrendingUp,
   HiOutlineChatBubbleLeftRight,
-  HiOutlineCheck,
   HiOutlineCircleStack,
   HiOutlineCloud,
   HiOutlineCpuChip,
@@ -12,194 +11,124 @@ import {
   HiOutlineSquares2X2,
   HiOutlineUserCircle,
 } from 'react-icons/hi2';
-import { whyApvrData } from '../../data/home';
-import MagicBento, { type MagicBentoItem } from '../ui/MagicBento';
+import { whyApvrData, type WhyApvrItem } from '../../data/home';
 
-const byIcon = (icon: (typeof whyApvrData.items)[number]['icon']) =>
-  whyApvrData.items.find((item) => item.icon === icon)!;
+const iconMap: Record<WhyApvrItem['icon'], typeof HiOutlineMap> = {
+  compass: HiOutlineMap,
+  'user-check': HiOutlineUserCircle,
+  network: HiOutlineSquares2X2,
+  'message-square': HiOutlineChatBubbleLeftRight,
+  'shield-check': HiOutlineShieldCheck,
+  'trending-up': HiOutlineArrowTrendingUp,
+};
 
-const unified = byIcon('network');
-const discovery = byIcon('compass');
-const founder = byIcon('user-check');
-const communication = byIcon('message-square');
-const reliability = byIcon('shield-check');
-const longTerm = byIcon('trending-up');
+const anchorItem = whyApvrData.items.find((item) => item.icon === 'network') ?? whyApvrData.items[0];
+const supportingItems = whyApvrData.items.filter((item) => item !== anchorItem);
+const topRightItems = supportingItems.slice(0, 2);
+const bottomRowItems = supportingItems.slice(2, 5);
 
-const NODES = [
-  { icon: HiOutlineGlobeAlt, label: 'Apps', x: '17%', y: '24%' },
-  { icon: HiOutlineCircleStack, label: 'Data', x: '83%', y: '24%' },
-  { icon: HiOutlineCloud, label: 'Cloud', x: '17%', y: '78%' },
-  { icon: HiOutlineCpuChip, label: 'AI', x: '83%', y: '78%' },
+const hubNodes = [
+  { label: 'Applications', Icon: HiOutlineGlobeAlt },
+  { label: 'Data Platforms', Icon: HiOutlineCircleStack },
+  { label: 'AI Workflows', Icon: HiOutlineCpuChip },
+  { label: 'Cloud & APIs', Icon: HiOutlineCloud },
 ];
 
-const ArchitectureHubVisual = () => (
-  <div className="relative mx-auto my-2 h-44 w-full max-w-[300px] sm:h-52">
-    <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-      {NODES.map((node) => (
-        <line
-          key={node.label}
-          x1={parseFloat(node.x)}
-          y1={parseFloat(node.y)}
-          x2="50"
-          y2="51"
-          stroke="rgba(147,197,253,0.34)"
-          strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
-        />
-      ))}
-    </svg>
-    {NODES.map((node, i) => (
-      <span
-        key={`pkt-${node.label}`}
-        className="magic-bento__packet absolute h-1.5 w-1.5 -ml-[3px] -mt-[3px] rounded-full bg-accent opacity-0"
-        style={{ '--x': node.x, '--y': node.y, '--i': i } as React.CSSProperties}
-      />
-    ))}
-    {NODES.map((node) => {
-      const Icon = node.icon;
-      return (
-        <div
-          key={node.label}
-          className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
-          style={{ left: node.x, top: node.y }}
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-soft/35 bg-[#122B50] text-blue-soft shadow-lg">
-            <Icon className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="text-[11px] font-semibold text-footer-text">{node.label}</span>
-        </div>
-      );
-    })}
-    <span className="absolute left-1/2 top-[51%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-accent/60 bg-primary text-white shadow-[0_0_28px_rgba(56,189,248,0.45)]">
-      <HiOutlineSquares2X2 className="h-7 w-7" aria-hidden="true" />
-    </span>
-  </div>
-);
-
-const DiscoveryFlowVisual = () => (
-  <div className="my-2 flex flex-wrap items-center gap-2">
-    {['Objectives', 'Constraints', 'Outcomes'].map((step, i) => (
-      <div key={step} className="flex items-center gap-2">
-        <span className="rounded-lg border border-blue-soft/30 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap">
-          {step}
-        </span>
-        {i < 2 && <HiOutlineArrowRight className="hidden h-3.5 w-3.5 text-accent sm:inline-block" aria-hidden="true" />}
-      </div>
-    ))}
-  </div>
-);
-
-const StandardsToggleVisual = () => (
-  <div className="my-2 grid gap-2 sm:grid-cols-3">
-    {['Strict Validation', 'Automated Testing', 'Handover-Ready'].map((item) => (
-      <div
-        key={item}
-        className="flex items-center gap-2 rounded-xl border border-blue-soft/25 bg-white/5 px-3 py-2 text-xs font-medium text-footer-text"
-      >
-        <HiOutlineCheck className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-        <span className="truncate">{item}</span>
-      </div>
-    ))}
-  </div>
-);
-
-const GrowthCurveVisual = () => (
-  <svg viewBox="0 0 260 56" fill="none" className="my-1 h-14 w-full max-w-[290px]">
-    <path d="M4 50 H256" stroke="rgba(147, 197, 253, 0.2)" strokeWidth="1" strokeDasharray="4 4" />
-    <path
-      d="M8 46 C 64 42, 102 36, 146 25 C 188 15, 220 11, 250 6"
-      stroke="#38BDF8"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-    />
-    <path
-      d="M8 46 C 64 42, 102 36, 146 25 C 188 15, 220 11, 250 6 L250 50 L8 50 Z"
-      fill="rgba(56, 189, 248, 0.14)"
-    />
-    <circle cx="146" cy="25" r="3.5" fill="#0B1F3A" stroke="#38BDF8" strokeWidth="2" />
-    <circle cx="250" cy="6" r="4.5" fill="#38BDF8" stroke="#FFFFFF" strokeWidth="2" />
-  </svg>
-);
-
-const bentoItems: MagicBentoItem[] = [
-  {
-    id: 'unified',
-    label: 'Connected Model',
-    icon: <HiOutlineSquares2X2 className="h-4.5 w-4.5" aria-hidden="true" />,
-    title: unified.title,
-    description: unified.description,
-    visual: <ArchitectureHubVisual />,
-    colSpan: 2,
-    rowSpan: 2,
-  },
-  {
-    id: 'discovery',
-    label: 'Discovery',
-    icon: <HiOutlineMap className="h-4.5 w-4.5" aria-hidden="true" />,
-    title: discovery.title,
-    description: discovery.description,
-    visual: <DiscoveryFlowVisual />,
-    colSpan: 2,
-    rowSpan: 1,
-  },
-  {
-    id: 'founder',
-    icon: <HiOutlineUserCircle className="h-4.5 w-4.5" aria-hidden="true" />,
-    title: founder.title,
-    description: founder.description,
-    colSpan: 1,
-    rowSpan: 1,
-  },
-  {
-    id: 'communication',
-    icon: <HiOutlineChatBubbleLeftRight className="h-4.5 w-4.5" aria-hidden="true" />,
-    title: communication.title,
-    description: communication.description,
-    colSpan: 1,
-    rowSpan: 1,
-  },
-  {
-    id: 'reliability',
-    label: 'Standards',
-    icon: <HiOutlineShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />,
-    title: reliability.title,
-    description: reliability.description,
-    visual: <StandardsToggleVisual />,
-    colSpan: 2,
-    rowSpan: 1,
-  },
-  {
-    id: 'growth',
-    label: 'Built to Scale',
-    icon: <HiOutlineArrowTrendingUp className="h-4.5 w-4.5" aria-hidden="true" />,
-    title: longTerm.title,
-    description: longTerm.description,
-    visual: <GrowthCurveVisual />,
-    colSpan: 2,
-    rowSpan: 1,
-  },
-];
-
+/**
+ * Dark Navy Bento (#0B1E3A): 1 large connected-capabilities anchor + 5 readable principle cards.
+ * Zero empty slots on desktop (6+6 top row, 4+4+4 bottom row). Vertical stack on mobile.
+ */
 export default function WhyApvrBento() {
+  const AnchorIcon = iconMap[anchorItem.icon];
+
   return (
-    <MagicBento
-      items={bentoItems}
-      columns={4}
-      rowHeight={224}
-      gap={18}
-      radius={24}
-      theme="dark"
-      glowColor="#38BDF8"
-      textAutoHide={false}
-      enableBorderGlow={true}
-      enableSpotlight={true}
-      spotlightRadius={320}
-      enableStars={true}
-      particleCount={16}
-      enableTilt={true}
-      enableMagnetism={true}
-      clickEffect={true}
-      intro={true}
-    />
+    <MotionConfig reducedMotion="user">
+      <div class="flex flex-col gap-5 lg:gap-6">
+        {/* Top Row: Large Anchor (6 cols) + 2 Stacked Principle Cards (6 cols) */}
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+          <motion.article
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            class="flex flex-col justify-between gap-8 rounded-[16px] border border-[rgba(60,114,252,0.42)] bg-[#10284A] p-7 sm:p-8 lg:col-span-6"
+          >
+            <div class="space-y-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-[rgba(122,162,255,0.45)] bg-primary text-white">
+                <AnchorIcon className="h-6 w-6" aria-hidden="true" />
+              </div>
+
+              <div class="space-y-2.5">
+                <p class="type-label text-[#7AA2FF]">Connected Delivery Model</p>
+                <h3 class="font-[var(--font-heading)] text-2xl font-semibold leading-snug text-white">
+                  {anchorItem.title}
+                </h3>
+                <p class="max-w-[54ch] text-base leading-[1.6] text-[#D8E2F0]">
+                  {anchorItem.description}
+                </p>
+              </div>
+            </div>
+
+            {/* Clean architectural 2x2 capability hub */}
+            <div class="grid grid-cols-2 gap-3 border-t border-[rgba(147,180,254,0.2)] pt-6">
+              {hubNodes.map(({ label, Icon }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-2.5 rounded-[10px] border border-[rgba(147,180,254,0.2)] bg-[#0B1E3A]/70 px-3.5 py-2.5"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-[#7AA2FF]" aria-hidden="true" />
+                  <span className="text-xs font-semibold text-white sm:text-[13px]">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.article>
+
+          <div class="flex flex-col gap-5 lg:col-span-6 lg:gap-6">
+            {topRightItems.map((item) => {
+              const Icon = iconMap[item.icon];
+              return (
+                <motion.article
+                  key={item.title}
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  class="flex flex-1 flex-col justify-center gap-3.5 rounded-[16px] border border-[rgba(147,180,254,0.2)] bg-[#12294A] p-6 transition-colors duration-200 hover:border-[rgba(122,162,255,0.5)] sm:p-7"
+                >
+                  <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[rgba(147,180,254,0.25)] bg-[#0B1E3A]/70 text-[#7AA2FF]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div class="space-y-1.5">
+                    <h3 className="type-card-h3 text-white">{item.title}</h3>
+                    <p class="text-sm leading-[1.6] text-[#CBD5E1]">{item.description}</p>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Bottom Row: 3 Equal Principle Cards (4 + 4 + 4 = 12 cols) */}
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+          {bottomRowItems.map((item) => {
+            const Icon = iconMap[item.icon];
+            return (
+              <motion.article
+                key={item.title}
+                whileHover={{ y: -2 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                class="flex flex-col gap-3.5 rounded-[16px] border border-[rgba(147,180,254,0.2)] bg-[#12294A] p-6 transition-colors duration-200 hover:border-[rgba(122,162,255,0.5)] sm:p-7"
+              >
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[rgba(147,180,254,0.25)] bg-[#0B1E3A]/70 text-[#7AA2FF]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div class="space-y-1.5">
+                  <h3 className="type-card-h3 text-white">{item.title}</h3>
+                  <p class="text-sm leading-[1.6] text-[#CBD5E1]">{item.description}</p>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
+    </MotionConfig>
   );
 }

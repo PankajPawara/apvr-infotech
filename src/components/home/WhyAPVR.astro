@@ -1,23 +1,18 @@
 ---
 import { whyApvrData } from '../../data/home';
-import HexagonPattern from '../ui/HexagonPattern.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import WhyApvrBento from './WhyApvrBento';
 ---
 
-<section id="why-apvr" class="relative overflow-x-clip bg-surface-subtle/50 py-16 sm:py-20 lg:py-24">
-  <HexagonPattern
-    idSuffix="why"
-    strokeClass="stroke-primary/9"
-    className="[mask-image:radial-gradient(860px_circle_at_center,white,transparent)]"
-  />
-  <div class="relative z-10 mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
+<section id="why-apvr" class="apvr-section border-b border-white/10 bg-navy text-white">
+  <div class="apvr-container flex flex-col gap-10 lg:gap-12">
     <SectionHeading
       eyebrow={whyApvrData.eyebrow}
       heading={whyApvrData.heading}
       supportingCopy={whyApvrData.supportingCopy}
+      tone="dark"
     />
 
-    <WhyApvrBento client:visible={{ rootMargin: '250px' }} />
+    <WhyApvrBento client:visible={{ rootMargin: '200px' }} />
   </div>
 </section>
