@@ -1,70 +1,50 @@
 ---
-import { HiOutlineArrowRight, HiOutlineCheck } from 'react-icons/hi2';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { aboutPreviewData } from '../../data/home';
-import AnimatedContent from '../ui/AnimatedContent';
 ---
 
-<section id="about" class="glass-mesh-about relative overflow-x-clip border-b border-border-token py-16 sm:py-20 lg:py-24">
-  <div class="bg-grid-pattern pointer-events-none absolute inset-0 opacity-65" aria-hidden="true"></div>
+<section id="about" class="apvr-section border-b border-border-token bg-white">
+  <div class="apvr-container">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left (5 cols): Eyebrow -> H2 -> Concise approved copy -> CTA -->
+      <div class="flex flex-col items-start gap-5 lg:col-span-5">
+        <p class="type-label text-primary-hover">
+          {aboutPreviewData.eyebrow}
+        </p>
 
-  <div class="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
-    <!-- Figma-Inspired Frosted Glass Editorial Card + Illustration -->
-    <AnimatedContent
-      client:visible={{ rootMargin: '250px' }}
-      distance={48}
-      direction="vertical"
-      duration={0.8}
-      ease="power3.out"
-      initialOpacity={0}
-      animateOpacity={true}
-      threshold={0.12}
-      once={true}
-    >
-      <div class="glass-card-pillar relative grid items-center gap-8 overflow-hidden rounded-3xl p-7 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-12">
-        <div class="relative z-10 flex flex-col items-start gap-5 lg:col-span-6">
-          <p class="inline-flex rounded-full border border-blue-soft/45 bg-surface-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-primary-hover">
-            {aboutPreviewData.eyebrow}
-          </p>
-          <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.14] tracking-[-0.025em] text-heading sm:text-4xl lg:text-[2.35rem]">
-            Engineering the Foundations Behind{' '}
-            <span class="text-primary-accessible">Better Business Decisions.</span>
-          </h2>
-          <p class="max-w-xl text-base leading-relaxed text-body">
-            {aboutPreviewData.body}
-          </p>
+        <h2 class="type-section-h2 text-heading">
+          {aboutPreviewData.heading}
+        </h2>
 
-          <ul class="space-y-2.5 text-sm leading-relaxed text-body">
-            {aboutPreviewData.highlights.map((line) => (
-              <li class="flex items-start gap-2.5">
-                <HiOutlineCheck className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
+        <p class="max-w-[60ch] text-base leading-[1.6] text-body">
+          {aboutPreviewData.body}
+        </p>
 
-          <div class="pt-2">
-            <a
-              href={aboutPreviewData.cta.href}
-              class="specular-btn inline-flex items-center gap-2 rounded-[10px] px-6 py-3 text-sm font-semibold"
-            >
-              <span>{aboutPreviewData.cta.label}</span>
-              <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
+        <div class="pt-1">
+          <a href="/about" class="btn-primary group">
+            <span>{aboutPreviewData.cta.label}</span>
+            <HiOutlineArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
         </div>
+      </div>
 
-        <div class="relative z-10 flex items-center justify-center p-1 sm:p-2 lg:col-span-6">
+      <!-- Right (7 cols): Connected product/data/AI capability visual (4:3 frame) -->
+      <div class="lg:col-span-7">
+        <div class="card-surface overflow-hidden bg-[var(--surface-subtle)] p-5 sm:p-8">
           <img
             src="/images/illustrations/about-partner.webp"
-            alt="Engineers collaborating across data, AI, and digital product workflows"
+            alt="Connected application engineering, data platform, and AI workflow collaboration"
             width="885"
             height="843"
             loading="lazy"
             decoding="async"
-            class="h-auto w-full max-w-[420px] object-contain drop-shadow-[0_16px_28px_rgba(11,31,58,0.10)] lg:max-w-[470px]"
+            class="mx-auto aspect-[4/3] h-auto w-full max-w-[520px] object-contain"
           />
         </div>
       </div>
-    </AnimatedContent>
+    </div>
   </div>
 </section>

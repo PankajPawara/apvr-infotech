@@ -142,7 +142,7 @@ export const aboutPreviewData = {
     'We engineer mobile applications focused on customer engagement and retention.',
     'We connect application engineering with reliable data pipelines and practical AI.',
   ],
-  cta: { label: 'About APVR', href: '/contact#about-enquiry' },
+  cta: { label: 'About APVR', href: '/about' },
 };
 
 export const servicesData = {

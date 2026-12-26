@@ -32,10 +32,13 @@ const pageDescription =
   headerTone="dark"
   extraSchema={[buildFaqSchema(faqData.items)]}
 >
-  <!-- 2. Hero -->
+  <!-- 02. Hero (Deep Navy #0B1E3A + 5-node connected sequence) -->
   <Hero />
 
-  <!-- 3. About Preview (inner split + staggered 3-pillar cards) -->
+  <!-- 03. Proof Strip (compact, conditional — auto-collapses when empty) -->
+  <ProofStrip />
+
+  <!-- 04. About Preview (2-col 5/7 split, CTA -> /about) -->
   <AboutPreview />
 
   <!-- 5. Services (SectionHeading handles reveal cleanly; no double-nesting) -->
@@ -53,10 +56,7 @@ const pageDescription =
   <!-- 9. Delivery Process (SectionHeading + SVG dash pipeline) -->
   <DeliveryProcess />
 
-  <!-- 9b. Proof Strip / Analytics Counters (React Bits CountUp with hover replay) -->
-  <ProofStrip />
-
-  <!-- 9c. Technology Logo Showcase (React Bits LogoLoop — full engineering stack) -->
+  <!-- 10. Technology Logo Showcase (React Bits LogoLoop — CR-05) -->
   <TechMarquee client:visible={{ rootMargin: '250px' }} />
 
   <!-- 10. Testimonials (SectionHeading + calm card stagger) -->
