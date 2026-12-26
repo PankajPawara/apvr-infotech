@@ -4,15 +4,15 @@ import LogoLoop, { type LogoItem } from '../ui/LogoLoop';
 import { marqueeTechnologies, techBrandColorMap, techIconMap } from './techIcons';
 
 /**
- * Core engineering stack section powered by React Bits LogoLoop (CSS variant).
- * Uses the user-supplied LogoLoop configuration with APVR's authentic technology stack.
+ * SEC-10 Technology Expertise — Moving LogoLoop marquee retained per CR-05.
+ * All 6 capability groups confirmed by APVR on 26 Dec 2026.
  */
 export default function TechMarquee() {
   const logoItems = useMemo<LogoItem[]>(
     () =>
       marqueeTechnologies.map((tech) => {
         const Icon = techIconMap[tech] ?? HiOutlineServerStack;
-        const brandColor = techBrandColorMap[tech] ?? '#2563EB';
+        const brandColor = techBrandColorMap[tech] ?? '#3C72FC';
         return {
           node: (
             <span style={{ color: brandColor }} className="inline-flex items-center justify-center">
@@ -28,42 +28,46 @@ export default function TechMarquee() {
 
   return (
     <section
-      aria-label="Core engineering technology ecosystem"
-      className="bg-dot-subtle border-b border-border-token bg-surface-subtle py-10 sm:py-12"
+      id="technologies"
+      aria-label="Technology expertise across APVR capabilities"
+      class="border-b border-border-token bg-white py-14 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto mb-6 flex max-w-[var(--container-max)] flex-col items-start gap-2.5 px-5 sm:px-8">
-        <p className="inline-flex rounded-full border border-blue-soft/45 bg-surface-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-primary-hover">
-          Technology Stack
+      <div class="apvr-container mb-8 flex flex-col gap-3">
+        <p class="type-label inline-flex self-start rounded-full border border-border-token bg-surface-soft px-3.5 py-1 text-primary-hover">
+          Technology Expertise
         </p>
-        <h2 className="font-[var(--font-heading)] text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl">
-          Core engineering stack across data, AI, and web platforms
+        <h2 class="type-section-h2 text-heading">
+          Technologies across data, AI, cloud, and application engineering
         </h2>
+        <p class="type-lead max-w-[62ch] text-body">
+          Data Engineering, Analytics &amp; BI, AI &amp; ML, Cloud &amp; DevOps, Application Engineering, and Integration &amp; APIs.
+        </p>
       </div>
 
-      <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
+      <div class="apvr-container">
         <LogoLoop
           logos={logoItems}
-          speed={100}
+          speed={85}
           direction="left"
-          logoHeight={48}
-          gap={56}
+          logoHeight={44}
+          gap={52}
           hoverSpeed={0}
           scaleOnHover={true}
           layout="line"
-          bend={0.5}
+          bend={0}
           focus={0}
           magnify={0}
           tiltX={0}
           tiltY={0}
           fadeOut={true}
-          fadeOutWidth={0.12}
+          fadeOutWidth={0.1}
           scrollBoost={0}
           step={false}
           muted={0}
           labels="below"
           draggable={true}
           intro={true}
-          ariaLabel="Core engineering technologies"
+          ariaLabel="APVR Infotech technology stack"
           className="text-navy"
         />
       </div>

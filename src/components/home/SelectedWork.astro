@@ -1,24 +1,99 @@
 ---
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { selectedWorkData } from '../../data/home';
-import GridPattern from '../ui/GridPattern.astro';
+import { caseStudies } from '../../data/work';
+import { filterVerified } from '../../lib/env';
 import SectionHeading from '../ui/SectionHeading.astro';
-import SelectedWorkCarousel from './SelectedWorkCarousel';
+
+/**
+ * SEC-08 Selected Work — CONDITIONAL (Decision D5 / CR-04).
+ * - Displays up to 3 cards desktop, 1 card/row mobile.
+ * - Concept work carries a visible "Concept Demonstration" badge.
+ * - Preview entries carry `needsConsent: true` and are stripped when PUBLISH_ONLY_VERIFIED=true.
+ */
+const visibleProjects = filterVerified(caseStudies).slice(0, 3);
+const shouldRender = visibleProjects.length > 0;
 ---
 
-<section id="work" class="relative overflow-x-clip border-y border-border-token bg-surface-soft/45 py-16 sm:py-20 lg:py-24">
-  <GridPattern
-    width={48}
-    height={48}
-    strokeDasharray="4 4"
-    className="[mask-image:radial-gradient(880px_circle_at_center,white,transparent)]"
-  />
-  <div class="relative z-10 mx-auto flex max-w-[var(--container-max)] flex-col gap-12 px-5 sm:px-8">
-    <SectionHeading
-      eyebrow={selectedWorkData.eyebrow}
-      heading={selectedWorkData.heading}
-      supportingCopy={selectedWorkData.supportingCopy}
-    />
+{shouldRender && (
+  <section id="work" class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container flex flex-col gap-10 lg:gap-12">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeading
+          eyebrow={selectedWorkData.eyebrow}
+          heading={selectedWorkData.heading}
+          supportingCopy={selectedWorkData.supportingCopy}
+        />
 
-    <SelectedWorkCarousel client:visible={{ rootMargin: '250px' }} />
-  </div>
-</section>
+        <a
+          href="/work"
+          class="btn-secondary group shrink-0 self-start sm:self-end"
+        >
+          <span>View All Work</span>
+          <HiOutlineArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {visibleProjects.map((project) => (
+          <article class="card-surface card-surface-interactive group flex flex-col overflow-hidden">
+            <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)]">
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                />
+              )}
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                {project.isConceptDemo && (
+                  <span class="rounded-full bg-navy/92 px-2.5 py-1 text-[11px] font-semibold text-white">
+                    Concept Demonstration
+                  </span>
+                )}
+                {project.needsConsent && (
+                  <span class="rounded-full border border-border-token bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-muted">
+                    Preview
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div class="flex flex-1 flex-col justify-between gap-5 p-6">
+              <div class="space-y-2.5">
+                <p class="type-label text-primary-hover">{project.category}</p>
+                <h3 class="type-card-h3 text-navy">{project.title}</h3>
+                <p class="text-sm leading-relaxed text-body">
+                  {project.challenge}
+                </p>
+                <p class="pt-1 text-xs leading-snug text-muted">
+                  <span class="font-semibold text-navy">APVR Role:</span> {project.role}
+                </p>
+              </div>
+
+              <div class="border-t border-border-token pt-4">
+                <a
+                  href={`/work/${project.slug}`}
+                  class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary-hover transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <span>{selectedWorkData.ctaLabel}</span>
+                  <HiOutlineArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

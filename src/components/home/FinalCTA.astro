@@ -1,79 +1,49 @@
 ---
-import {
-  HiOutlineArrowRight,
-  HiOutlineChatBubbleOvalLeftEllipsis,
-  HiOutlineSparkles,
-} from 'react-icons/hi2';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { finalCtaData } from '../../data/home';
-import { siteConfig } from '../../data/site';
 ---
 
-<section class="final-cta-section bg-gradient-soft-tech relative overflow-x-clip border-t border-border-token py-16 text-navy sm:py-20 lg:py-24">
-  <div class="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" aria-hidden="true"></div>
+<!-- SEC-14 Final CTA: single primary CTA ("Discuss Your Project") per Decision Q6 -->
+<section class="apvr-section bg-white">
+  <div class="apvr-container">
+    <div class="grid items-center gap-10 rounded-[16px] border border-primary/25 bg-surface-soft/75 p-7 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+      <div class="flex flex-col items-start gap-5 lg:col-span-7">
+        <p class="type-label text-primary-hover">
+          Start a Conversation
+        </p>
 
-  <div class="relative mx-auto flex max-w-[var(--container-max)] flex-col gap-8 px-5 sm:px-8 sm:gap-10">
-    <!-- Figma-Inspired Split Call-to-Action with Team & Envelope Illustration -->
-    <div class="grid items-center gap-10 rounded-3xl border border-blue-soft/45 bg-white/85 p-7 shadow-[0_20px_50px_-24px_rgba(11,31,58,0.18)] sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
-      <div class="flex flex-col items-start gap-5 lg:col-span-6">
-        <span class="inline-flex items-center gap-2 rounded-full border border-blue-soft/45 bg-surface-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-primary-hover">
-          <HiOutlineSparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Start a Conversation</span>
-        </span>
-
-        <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-heading sm:text-4xl lg:text-[2.35rem]">
+        <h2 class="type-section-h2 text-heading">
           {finalCtaData.heading}
         </h2>
-        <p class="max-w-xl text-base leading-relaxed text-body sm:text-lg">
+
+        <p class="type-lead max-w-[54ch] text-body">
           {finalCtaData.body}
         </p>
 
-        <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
-          <a
-            href={finalCtaData.ctaHref}
-            class="specular-btn inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3.5 text-sm font-semibold"
-          >
+        <div class="pt-1">
+          <a href={finalCtaData.ctaHref} class="btn-primary group">
             <span>{finalCtaData.ctaLabel}</span>
-            <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-
-          <a
-            href={siteConfig.contact.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="specular-btn specular-btn--ghost inline-flex items-center justify-center gap-2 rounded-[10px] px-5 py-3.5 text-sm font-semibold"
-          >
-            <HiOutlineChatBubbleOvalLeftEllipsis className="h-4 w-4 text-primary-accessible" aria-hidden="true" />
-            <span>Chat on WhatsApp</span>
+            <HiOutlineArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>
 
-      <div class="flex items-center justify-center lg:col-span-6">
-        <img
-          src="/images/illustrations/cta-connect.webp"
-          alt="Two engineers collaborating across UI cards and messages"
-          width="820"
-          height="494"
-          loading="lazy"
-          decoding="async"
-          class="h-auto w-full max-w-[460px] object-contain drop-shadow-[0_14px_26px_rgba(11,31,58,0.08)]"
-        />
+      <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-[12px] border border-border-token bg-white p-4">
+          <img
+            src="/images/illustrations/cta-connect.webp"
+            alt="Team collaborating on data, AI, and digital product planning"
+            width="820"
+            height="494"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] h-auto w-full object-contain"
+          />
+        </div>
       </div>
-    </div>
-
-    <!-- Clean Anchor Strip -->
-    <div class="flex flex-col items-start gap-3 rounded-2xl border border-blue-soft/35 bg-navy px-5 py-3.5 text-white sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-6">
-      <div class="flex items-center gap-3">
-        <span class="dark-icon-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
-          <HiOutlineSparkles className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <p class="text-sm font-medium text-white">
-          Trusted data platforms, practical AI, and scalable digital products built under one engineering partner.
-        </p>
-      </div>
-      <span class="shrink-0 pl-12 text-xs font-semibold text-accent sm:pl-0">
-        Build, scale, and evolve
-      </span>
     </div>
   </div>
 </section>

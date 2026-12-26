@@ -2,19 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import ProofStrip from '../components/home/ProofStrip.astro';
-import TechMarquee from '../components/home/TechMarquee';
 import AboutPreview from '../components/home/AboutPreview.astro';
 import ServicesGrid from '../components/home/ServicesGrid.astro';
 import ProblemsSection from '../components/home/ProblemsSection.astro';
 import WhyAPVR from '../components/home/WhyAPVR.astro';
 import SelectedWork from '../components/home/SelectedWork.astro';
 import DeliveryProcess from '../components/home/DeliveryProcess.astro';
+import TechMarquee from '../components/home/TechMarquee';
 import Testimonials from '../components/home/Testimonials.astro';
 import InsightsPreview from '../components/home/InsightsPreview.astro';
 import FAQ from '../components/home/FAQ';
 import FinalCTA from '../components/home/FinalCTA.astro';
-import AnimatedContent from '../components/ui/AnimatedContent';
-import HexagonPattern from '../components/ui/HexagonPattern.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 
 import { faqData } from '../data/home';
@@ -32,7 +30,7 @@ const pageDescription =
   headerTone="dark"
   extraSchema={[buildFaqSchema(faqData.items)]}
 >
-  <!-- 02. Hero (Deep Navy #0B1E3A + 5-node connected sequence) -->
+  <!-- 02. Hero (Deep Navy #0B1E3A + 5-node connected sequence diagram) -->
   <Hero />
 
   <!-- 03. Proof Strip (compact, conditional — auto-collapses when empty) -->
@@ -41,40 +39,34 @@ const pageDescription =
   <!-- 04. About Preview (2-col 5/7 split, CTA -> /about) -->
   <AboutPreview />
 
-  <!-- 5. Services (SectionHeading handles reveal cleanly; no double-nesting) -->
+  <!-- 05. Services / Capabilities (3 labelled groups x 2 cards, Data & Intelligence first) -->
   <ServicesGrid />
 
-  <!-- 6. Business Problems We Solve (SectionHeading + capped card stagger) -->
+  <!-- 06. Business Problems We Solve (exact 5 items, balanced 3+2 desktop / 1-col mobile) -->
   <ProblemsSection />
 
-  <!-- 7. Why APVR (SectionHeading + row-based card stagger) -->
+  <!-- 07. Why APVR (Deep Navy #0B1E3A bento, 1 anchor + 5 principles) -->
   <WhyAPVR />
 
-  <!-- 8. Selected Work (SectionHeading handles reveal cleanly; no double-nesting) -->
+  <!-- 08. Selected Work (up to 3 cards, Concept Demonstration badge, auto-collapses if empty) -->
   <SelectedWork />
 
-  <!-- 9. Delivery Process (SectionHeading + SVG dash pipeline) -->
+  <!-- 09. Delivery Process (4 equal steps desktop / vertical stack mobile) -->
   <DeliveryProcess />
 
-  <!-- 10. Technology Logo Showcase (React Bits LogoLoop — CR-05) -->
+  <!-- 10. Technology Expertise (moving LogoLoop marquee retained per CR-05) -->
   <TechMarquee client:visible={{ rootMargin: '250px' }} />
 
-  <!-- 10. Testimonials (SectionHeading + calm card stagger) -->
+  <!-- 11. Testimonials (conditional — auto-collapses when empty) -->
   <Testimonials />
 
-  <!-- 12. Insights Preview (SectionHeading handles reveal cleanly; no double-nesting) -->
+  <!-- 12. Insights Preview (local draft /insights/[slug] routes, auto-collapses if empty) -->
   <InsightsPreview />
 
-  <!-- 13. FAQ (Compact 2-column fit-in-one-screen on desktop; single-column text + questions on mobile/tablet with image hidden) -->
-  <section id="faq" class="relative overflow-hidden border-t border-border-token bg-surface-subtle/40 py-14 sm:py-16 lg:py-20">
-    <HexagonPattern
-      idSuffix="faq"
-      strokeClass="stroke-primary/7"
-      className="[mask-image:radial-gradient(820px_circle_at_center,white,transparent)]"
-    />
-    <div class="relative z-10 mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
-      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-        <!-- Left column: Title + supporting copy + illustration (image hidden below lg) -->
+  <!-- 13. FAQ (7 approved buyer questions, accessible +/- accordion) -->
+  <section id="faq" class="apvr-section border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="flex flex-col gap-6 lg:col-span-5">
           <SectionHeading
             eyebrow={faqData.eyebrow}
@@ -84,36 +76,23 @@ const pageDescription =
           <div class="hidden items-center justify-center lg:flex">
             <img
               src="/images/illustrations/faq-search.webp"
-              alt="Specialist exploring technical answers with a magnifying glass"
+              alt="Specialist reviewing technical answers"
               width="562"
               height="625"
               loading="lazy"
               decoding="async"
-              class="h-auto w-full max-w-[290px] object-contain drop-shadow-[0_14px_28px_rgba(11,31,58,0.08)] xl:max-w-[330px]"
+              class="h-auto w-full max-w-[270px] object-contain"
             />
           </div>
         </div>
 
-        <!-- Right column: Accordion questions -->
         <div class="lg:col-span-7">
-          <FAQ client:idle={{ timeout: 500 }} />
+          <FAQ client:idle={{ timeout: 400 }} />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 14. Final CTA -->
-  <AnimatedContent
-    client:visible={{ rootMargin: '250px' }}
-    distance={56}
-    direction="vertical"
-    duration={0.8}
-    ease="power3.out"
-    initialOpacity={0}
-    animateOpacity={true}
-    threshold={0.1}
-    once={true}
-  >
-    <FinalCTA />
-  </AnimatedContent>
+  <!-- 14. Final CTA (single primary CTA: Discuss Your Project) -->
+  <FinalCTA />
 </BaseLayout>
