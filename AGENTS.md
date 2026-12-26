@@ -1,7 +1,7 @@
 ﻿# APVR Infotech — AI & Developer Rules
 
-> **Updated:** 26 December 2026 (aligned with the Final Locked Homepage Design Handoff, Homepage Development Handoff, Final Website Development & Coding Specification, Homepage Final UI Execution Specification v3.0, and **APVR Decisions D1–D9 signed off**).  
-> **Status:** Planning phase (`PROJECT_MASTER_PLAN.md` v2.1.0). **Do not write v2 redesign code until APVR confirms the final open design/behavior clarifications in `PROJECT_MASTER_PLAN.md` Section 3.2.**
+> **Updated:** 26 December 2026 (aligned with the Final Locked Homepage Design Handoff, Homepage Development Handoff, Final Website Development & Coding Specification, Homepage Final UI Execution Specification v3.0, and **all APVR Decisions `D1–D9` + `Q1–Q6` signed off**).  
+> **Status:** Planning complete (`PROJECT_MASTER_PLAN.md` v2.2.0). **Hold v2 coding until APVR gives the explicit green light to begin Chunk 1.**
 
 ---
 
@@ -32,9 +32,11 @@ When resolving any conflict, follow this exact priority order:
 
 ## 3. Technology Stack Governance
 
-> **✅ Approved Stack Adaptation (Change Request CR-01 — see `PROJECT_MASTER_PLAN.md` D1):**
+> **✅ Approved Stack Adaptation (Change Request CR-01 — Decision D1 & Q4):**
 > - **Locked project stack:** **Astro 7 (`^7.5.2`) + React 19 (`^19.3.1`) + TypeScript (`strict`) + Tailwind CSS v4 (`@tailwindcss/vite`)** with `@fontsource/poppins`, `@fontsource/inter`, `react-icons`, `motion`, `zod`, `@playwright/test`, and `@axe-core/playwright`.
-> - **Dec 26 Development Specification baseline (reference for patterns/QA):** originally listed Next.js App Router, `shadcn/ui`, `lucide-react`, React Hook Form + Zod, Resend, Cloudflare Turnstile, Vercel, Vitest, Playwright, and axe-core. Apply equivalent architecture, server-side validation, Turnstile/Resend security, Vitest/Playwright/axe-core QA, and release gates within Astro 7.
+> - **Approved additions (Chunks 1 & 7):** `vitest`, `react-hook-form`, `resend`.
+> - **Target hosting:** **Firebase Hosting + Cloud Functions** (static SSG output + serverless `/api/contact` endpoint with Resend + Cloudflare Turnstile).
+> - **Dec 26 Development Specification baseline (reference for patterns/QA):** originally listed Next.js App Router, `shadcn/ui`, `lucide-react`, React Hook Form + Zod, Resend, Cloudflare Turnstile, Vercel, Vitest, Playwright, and axe-core. Apply equivalent architecture, server-side validation, Turnstile/Resend security, Vitest/Playwright/axe-core QA, and release gates within Astro 7 + Firebase.
 
 Rules:
 
@@ -59,7 +61,8 @@ Rules:
 > **Omission & Local Preview Rule (Decision D5):** *"Empty space is better than fabricated trust."*
 > - **Local Preview Exception:** Per APVR instruction (26 Dec 2026), existing `ProofStrip`, `Testimonials`, and `SelectedWork` entries remain visible **locally for UI preview only**, marked `needsConsent: true` in data modules.
 > - **Auto-Collapse & Production Gate:** Build conditional sections (`ProofStrip`, `Testimonials`, `SelectedWork`, `InsightsPreview`) so **if a section's data array is empty (or filtered to verified-only), the entire section collapses with zero empty space.** Before ANY production deploy, **remind APVR** to verify or strip every `needsConsent: true` item and remove any empty section. Concept work must carry a visible **`Concept Demonstration`** (or `Concept Project`) label.
-> - **Insights Links Rule (Decision D8):** Never point Insights cards to `/contact?topic=...` or leave dead `#` links.
+> - **Insights Links Rule (Decision D8 & Q2):** Never point Insights cards to `/contact?topic=...` or leave dead `#` links. Draft cards link to real local `/insights/[slug]` routes flagged `isDraft: true` (excluded from production build & sitemap when `PUBLISH_ONLY_VERIFIED=true`).
+> - **Preview Asset Reminder (Q5):** `service-genai.webp` is kept temporarily for local preview only — **must replace image and its *"multimodal brain"* alt text before production deploy.**
 
 ### Strictly Prohibited Words & Claims:
 - `Affordable`
@@ -86,16 +89,18 @@ Pause and ask APVR for a decision whenever:
 
 ## 6. Locked Website Design Rules (26 Dec 2026 Handoff)
 
-### Color Tokens (Light-First Theme + Deep Navy Brand Moments)
+### Color Tokens (Light-First Theme + Deep Navy Hero/Why APVR/Footer + Future Dark/Light Ready)
 | Token | Value | Usage |
 |---|---|---|
-| Navy | `#0B1E3A` | Headings, navigation, dark panels (`Why APVR` bento), footer |
+| Navy | `#0B1E3A` | **Hero**, headings, navigation, **Why APVR** bento, **Footer** |
 | Blue | `#3C72FC` | Primary CTA, links, active states, restrained emphasis |
 | Pale Blue | `#EAF2FC` | Soft section backgrounds and selected surfaces |
 | White | `#FFFFFF` | Main background, cards, and form surfaces |
 | Body Text | `#344256` | Paragraphs and descriptions |
 | Muted Text | `#64748B` | Secondary labels and metadata |
 | Border | `#DCE4EF` | Dividers, card outlines, form borders (`1px solid`, prefer border before shadow) |
+
+> **Theme Architecture (Q1):** Keep the site light-first with Deep Navy (`#0B1E3A`) on **Hero**, **Why APVR**, and **Footer**, and author all surface/text/border values through semantic CSS variables (`:root` + future `[data-theme="dark"]` mapping) so a full Dark/Light mode toggle can be enabled cleanly later without refactoring components.
 
 ### Typography & Layout Tokens
 - **Font (Change Request CR-02 — Decision D2):** **`Poppins` (display/headings) + `Inter` (body, UI, navigation, forms, buttons, metadata)** self-hosted via `@fontsource`. Use sentence case; keep paragraphs ~55–75 characters per line where possible.
@@ -119,10 +124,10 @@ Pause and ask APVR for a decision whenever:
 - **DO NOT:** Giant isolated AI orb as hero centerpiece, robot/brain clichés, random 3D blobs/decoration, fake KPI dashboards, excessive glassmorphism/shadows/gradients, stock imagery as proof, constant looping animations, or unrelated office stock photos.
 - **Motion:** Restrained, optional, GPU-only; respect `prefers-reduced-motion`; never delay access to H1, CTAs, or content behind an animation.
 
-### Locked 15-Section Homepage Sequence
-`01 Header / Navigation` → `02 Hero` → `03 Proof Strip (conditional)` → `04 About Preview` → `05 Services / Capabilities (6 cards in 3 groups)` → `06 Business Problems We Solve (5 exact items)` → `07 Why APVR (dark navy bento, 6 principles)` → `08 Selected Work` → `09 Delivery Process (4 steps)` → `10 Technology Expertise (6 grouped categories)` → `11 Testimonials (conditional)` → `12 Insights` → `13 FAQ` → `14 Final CTA` → `15 Footer`.
+### Locked 15-Section Homepage Sequence (with CR-05)
+`01 Header / Navigation` → `02 Hero (Deep Navy #0B1E3A)` → `03 Proof Strip (compact, conditional)` → `04 About Preview` → `05 Services / Capabilities (6 cards in 3 groups)` → `06 Business Problems We Solve (5 exact items)` → `07 Why APVR (dark navy bento, 6 principles)` → `08 Selected Work` → `09 Delivery Process (4 steps)` → `10 Technology Expertise (moving TechMarquee / LogoLoop — CR-05)` → `11 Testimonials (conditional)` → `12 Insights (draft /insights/[slug] locally)` → `13 FAQ (7 questions)` → `14 Final CTA (single primary CTA)` → `15 Footer (Deep Navy #0B1E3A + WhatsApp link/QR)`.
 
-> Do not reorder sections. Proof Strip and Testimonials collapse completely when unverified.
+> Do not reorder sections. Proof Strip and Testimonials collapse completely when empty/unverified. WhatsApp button + local vector QR code live on `/contact` and `Footer` (never a second button in `FinalCTA`).
 
 ---
 
