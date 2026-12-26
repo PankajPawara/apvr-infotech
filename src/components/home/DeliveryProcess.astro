@@ -1,6 +1,7 @@
 ---
 import { HiOutlineCheck } from 'react-icons/hi2';
 import { deliveryProcessData } from '../../data/home';
+import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 const processIllustrations: Record<string, { src: string; width: number; height: number; alt: string }> = {
@@ -36,24 +37,26 @@ const processIllustrations: Record<string, { src: string; width: number; height:
   class="apvr-section border-b border-border-token bg-surface-soft/55"
 >
   <div class="apvr-container flex flex-col gap-10 lg:gap-12">
-    <div data-reveal>
+    <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
       <SectionHeading
         eyebrow={deliveryProcessData.eyebrow}
         heading={deliveryProcessData.heading}
         supportingCopy={deliveryProcessData.supportingCopy}
       />
-    </div>
+    </AnimatedContent>
 
     <!-- Desktop: 4 equal steps in a horizontal row | Mobile: clean vertical numbered timeline -->
-    <ol class="relative grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-      {deliveryProcessData.steps.map((item, idx) => {
-        const art = processIllustrations[item.step];
-        return (
-          <li
-            data-reveal
-            data-reveal-delay={String(idx + 1)}
-            class="card-surface flex h-full flex-col justify-between gap-5 p-6"
-          >
+    <AnimatedContent
+      client:visible={{ rootMargin: '120px' }}
+      distance={28}
+      duration={0.6}
+      stagger={0.08}
+    >
+      <ol class="relative grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {deliveryProcessData.steps.map((item) => {
+          const art = processIllustrations[item.step];
+          return (
+            <li class="card-surface flex h-full flex-col justify-between gap-5 p-6">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <span class="tabular-figures inline-flex rounded-full bg-surface-soft px-3 py-1 text-xs font-semibold text-primary-hover">
@@ -86,8 +89,9 @@ const processIllustrations: Record<string, { src: string; width: number; height:
               <span>{item.deliverable}</span>
             </div>
           </li>
-        );
-      })}
-    </ol>
+          );
+        })}
+      </ol>
+    </AnimatedContent>
   </div>
 </section>

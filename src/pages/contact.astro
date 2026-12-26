@@ -7,6 +7,7 @@ import {
 } from 'react-icons/hi2';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/forms/ContactForm';
+import AnimatedContent from '../components/ui/AnimatedContent';
 import { siteConfig } from '../data/site';
 ---
 
@@ -35,7 +36,14 @@ import { siteConfig } from '../data/site';
         </div>
 
         <!-- Right: Verified Contact Details + Local Vector WhatsApp QR (5 cols) -->
-        <aside data-reveal data-reveal-delay="1" class="space-y-6 lg:col-span-5">
+        <aside class="lg:col-span-5">
+          <AnimatedContent
+            client:visible={{ rootMargin: '120px' }}
+            distance={24}
+            duration={0.65}
+            delay={0.08}
+            className="space-y-6"
+          >
           <div class="card-surface space-y-5 p-6 sm:p-7">
             <h2 class="type-card-h3 text-navy">Direct Contact Details</h2>
 
@@ -120,6 +128,7 @@ import { siteConfig } from '../data/site';
               </a>
             </div>
           </div>
+          </AnimatedContent>
         </aside>
       </div>
     </div>

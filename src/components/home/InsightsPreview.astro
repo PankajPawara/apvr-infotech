@@ -2,6 +2,7 @@
 import { insightsData } from '../../data/home';
 import { insightArticles } from '../../data/insights';
 import { filterPublished } from '../../lib/env';
+import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 /**
@@ -16,7 +17,12 @@ const shouldRender = visibleArticles.length > 0;
 {shouldRender && (
   <section id="insights" class="apvr-section border-b border-border-token bg-white">
     <div class="apvr-container flex flex-col gap-10 lg:gap-12">
-      <div data-reveal class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <AnimatedContent
+        client:visible={{ rootMargin: '120px' }}
+        distance={24}
+        duration={0.6}
+        className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+      >
         <SectionHeading
           eyebrow={insightsData.eyebrow}
           heading={insightsData.heading}
@@ -25,19 +31,23 @@ const shouldRender = visibleArticles.length > 0;
         <p class="text-[11px] font-medium text-muted">
           Draft previews — full articles publish in Phase 2
         </p>
-      </div>
+      </AnimatedContent>
 
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {visibleArticles.map((article, idx) => {
-          const isOrphanTablet = visibleArticles.length === 3 && idx === 2;
-          return (
-            <article
-              data-reveal
-              data-reveal-delay={String(idx + 1)}
-              class={`card-surface flex flex-col overflow-hidden ${
-                isOrphanTablet ? 'md:col-span-2 md:flex-row lg:col-span-1 lg:flex-col' : ''
-              }`}
-            >
+      <AnimatedContent
+        client:visible={{ rootMargin: '120px' }}
+        distance={28}
+        duration={0.6}
+        stagger={0.08}
+      >
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visibleArticles.map((article, idx) => {
+            const isOrphanTablet = visibleArticles.length === 3 && idx === 2;
+            return (
+              <article
+                class={`card-surface flex flex-col overflow-hidden ${
+                  isOrphanTablet ? 'md:col-span-2 md:flex-row lg:col-span-1 lg:flex-col' : ''
+                }`}
+              >
               <div
                 class={`relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)] ${
                   isOrphanTablet
@@ -84,9 +94,10 @@ const shouldRender = visibleArticles.length > 0;
                 </div>
               </div>
             </article>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      </AnimatedContent>
     </div>
   </section>
 )}

@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { HiOutlineMinus, HiOutlinePlus } from 'react-icons/hi2';
 import { faqData } from '../../data/home';
+import AnimatedContent from '../ui/AnimatedContent';
 
 /**
  * SEC-13 FAQ Accordion — 7 approved buyer questions (Decision D7).
@@ -15,7 +16,8 @@ export default function FAQ() {
   };
 
   return (
-    <div className="space-y-3">
+    <AnimatedContent distance={24} duration={0.6} delay={0.06}>
+      <div className="space-y-3">
       {faqData.items.map((item, index) => {
         const isOpen = openIndex === index;
         const buttonId = `${baseId}-btn-${index}`;
@@ -61,7 +63,7 @@ export default function FAQ() {
               className="faq-answer-wrap"
             >
               <div className="faq-answer-inner">
-                <p class="border-t border-border-token/70 px-5 pt-3 pb-5 text-sm leading-[1.65] text-body sm:px-6 sm:text-[15px]">
+                <p className="border-t border-border-token/70 px-5 pt-3 pb-5 text-sm leading-[1.65] text-body sm:px-6 sm:text-[15px]">
                   {item.answer}
                 </p>
               </div>
@@ -69,6 +71,7 @@ export default function FAQ() {
           </div>
         );
       })}
-    </div>
+      </div>
+    </AnimatedContent>
   );
 }

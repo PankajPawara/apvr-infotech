@@ -2,6 +2,7 @@
 import { HiOutlineStar } from 'react-icons/hi2';
 import { testimonialsData } from '../../data/home';
 import { filterVerified } from '../../lib/env';
+import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 /**
@@ -19,7 +20,12 @@ const shouldRender = visibleTestimonials.length > 0;
     class="apvr-section border-b border-border-token bg-surface-soft/55"
   >
     <div class="apvr-container flex flex-col gap-10 lg:gap-12">
-      <div data-reveal class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <AnimatedContent
+        client:visible={{ rootMargin: '120px' }}
+        distance={24}
+        duration={0.6}
+        className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+      >
         <SectionHeading
           eyebrow={testimonialsData.eyebrow}
           heading={testimonialsData.heading}
@@ -29,15 +35,17 @@ const shouldRender = visibleTestimonials.length > 0;
             Preview entries — verify consent or remove before production deploy
           </p>
         )}
-      </div>
+      </AnimatedContent>
 
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {visibleTestimonials.map((item, idx) => (
-          <figure
-            data-reveal
-            data-reveal-delay={String((idx % 2) + 1)}
-            class="card-surface flex h-full flex-col justify-between gap-6 p-6 sm:p-8"
-          >
+      <AnimatedContent
+        client:visible={{ rootMargin: '120px' }}
+        distance={24}
+        duration={0.6}
+        stagger={0.08}
+      >
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {visibleTestimonials.map((item) => (
+            <figure class="card-surface flex h-full flex-col justify-between gap-6 p-6 sm:p-8">
             <figcaption class="flex items-center gap-4 border-b border-border-token pb-5">
               {item.avatar && (
                 <img
@@ -73,8 +81,9 @@ const shouldRender = visibleTestimonials.length > 0;
               &ldquo;{item.quote}&rdquo;
             </blockquote>
           </figure>
-        ))}
-      </div>
+          ))}
+        </div>
+      </AnimatedContent>
     </div>
   </section>
 )}

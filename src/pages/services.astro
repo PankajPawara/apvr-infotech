@@ -2,6 +2,7 @@
 import { HiOutlineArrowRight, HiOutlineCheck } from 'react-icons/hi2';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FinalCTA from '../components/home/FinalCTA.astro';
+import AnimatedContent from '../components/ui/AnimatedContent';
 import { servicesData } from '../data/home';
 import { serviceDetails } from '../data/services';
 ---
@@ -27,11 +28,15 @@ import { serviceDetails } from '../data/services';
       <!-- All 7 Service Anchors (Phase 1 targets; Phase 2 expands into dedicated /services/[slug] routes) -->
       <div class="space-y-6">
         {serviceDetails.map((service, idx) => (
-          <article
-            id={service.slug}
-            data-reveal
-            class="card-surface scroll-mt-24 p-6 sm:p-8"
+          <AnimatedContent
+            client:visible={{ rootMargin: '120px' }}
+            distance={18}
+            duration={0.45}
           >
+            <article
+              id={service.slug}
+              class="card-surface scroll-mt-24 p-6 sm:p-8"
+            >
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
               <div class="max-w-2xl space-y-4">
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -76,7 +81,8 @@ import { serviceDetails } from '../data/services';
                 </a>
               </div>
             </div>
-          </article>
+            </article>
+          </AnimatedContent>
         ))}
       </div>
     </div>

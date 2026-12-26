@@ -11,6 +11,7 @@ import {
   HiOutlineSquares2X2,
 } from 'react-icons/hi2';
 import { homepageServiceGroups } from '../../data/services';
+import AnimatedContent from '../ui/AnimatedContent';
 
 const iconMap = {
   database: HiOutlineCircleStack,
@@ -70,7 +71,8 @@ export default function ServicesCarousel() {
   const handleNext = () => setStartIndex((prev) => Math.min(maxIndex, prev + 1));
 
   return (
-    <div>
+    <AnimatedContent distance={26} duration={0.6} delay={0.05}>
+      <div>
       <div className="relative">
         <button
           type="button"
@@ -191,6 +193,7 @@ export default function ServicesCarousel() {
           );
         })}
       </div>
-    </div>
+      </div>
+    </AnimatedContent>
   );
 }

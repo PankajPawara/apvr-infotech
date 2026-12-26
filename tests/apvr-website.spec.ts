@@ -204,25 +204,28 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await expect(header).not.toHaveAttribute('data-scrolled', 'true');
 
-    // Scrolling through the page reveals every [data-reveal] node
+    // Scrolling through the page reveals every React Bits AnimatedContent block cleanly
     await page.evaluate(async () => {
       for (let y = 0; y <= document.body.scrollHeight; y += 500) {
         window.scrollTo({ top: y, behavior: 'instant' });
-        await new Promise((r) => setTimeout(r, 40));
+        await new Promise((r) => setTimeout(r, 80));
       }
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 900));
     });
-    const hiddenReveals = await page.evaluate(
-      () => document.querySelectorAll('[data-reveal]:not(.is-visible)').length
-    );
-    expect(hiddenReveals).toBe(0);
+    const acCount = await page.locator('[data-animated-content]').count();
+    expect(acCount).toBeGreaterThan(8);
+    const stuckHidden = await page.evaluate(() => {
+      const blocks = Array.from(document.querySelectorAll('[data-animated-content]'));
+      return blocks.filter((el) => parseFloat(getComputedStyle(el).opacity) < 0.99).length;
+    });
+    expect(stuckHidden).toBe(0);
 
-    // Reduced-motion users see all reveal content immediately at opacity 1
+    // Reduced-motion users see all AnimatedContent blocks immediately at opacity 1
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const invisibleReduced = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('[data-reveal]')).filter(
+      Array.from(document.querySelectorAll('[data-animated-content]')).filter(
         (el) => parseFloat(getComputedStyle(el).opacity) < 1
       ).length
     );
@@ -233,7 +236,15 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     test.setTimeout(60000);
     for (const path of ['/', '/services', '/contact']) {
       await page.goto(path);
-      await page.waitForTimeout(300);
+      // Scroll through page so AnimatedContent blocks settle before measuring contrast
+      await page.evaluate(async () => {
+        for (let y = 0; y <= document.body.scrollHeight; y += 600) {
+          window.scrollTo({ top: y, behavior: 'instant' });
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+      await page.waitForTimeout(850);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();

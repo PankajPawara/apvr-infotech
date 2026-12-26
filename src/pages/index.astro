@@ -13,6 +13,7 @@ import Testimonials from '../components/home/Testimonials.astro';
 import InsightsPreview from '../components/home/InsightsPreview.astro';
 import FAQ from '../components/home/FAQ';
 import FinalCTA from '../components/home/FinalCTA.astro';
+import AnimatedContent from '../components/ui/AnimatedContent';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 
 import { faqData } from '../data/home';
@@ -67,26 +68,33 @@ const pageDescription =
   <section id="faq" class="apvr-section border-b border-border-token bg-surface-soft/55">
     <div class="apvr-container">
       <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div data-reveal class="flex flex-col gap-6 lg:col-span-5">
-          <SectionHeading
-            eyebrow={faqData.eyebrow}
-            heading={faqData.heading}
-            supportingCopy={faqData.supportingCopy}
-          />
-          <div class="hidden items-center justify-center lg:flex">
-            <img
-              src="/images/illustrations/faq-answers.webp"
-              alt="Specialist answering common data, AI, and digital engineering questions"
-              width="320"
-              height="320"
-              loading="lazy"
-              decoding="async"
-              class="h-auto w-full max-w-[310px] object-contain"
+        <div class="lg:col-span-5">
+          <AnimatedContent
+            client:visible={{ rootMargin: '120px' }}
+            distance={24}
+            duration={0.6}
+            className="flex flex-col gap-6"
+          >
+            <SectionHeading
+              eyebrow={faqData.eyebrow}
+              heading={faqData.heading}
+              supportingCopy={faqData.supportingCopy}
             />
-          </div>
+            <div class="hidden items-center justify-center lg:flex">
+              <img
+                src="/images/illustrations/faq-answers.webp"
+                alt="Specialist answering common data, AI, and digital engineering questions"
+                width="320"
+                height="320"
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full max-w-[310px] object-contain"
+              />
+            </div>
+          </AnimatedContent>
         </div>
 
-        <div data-reveal data-reveal-delay="1" class="lg:col-span-7">
+        <div class="lg:col-span-7">
           <FAQ client:idle={{ timeout: 400 }} />
         </div>
       </div>

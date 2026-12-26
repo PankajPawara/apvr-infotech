@@ -600,42 +600,6 @@
   }
 }
 
-/* =========================================================================
-   Lightweight GPU-only Scroll Reveal System (JS-gated + Reduced-Motion Safe)
-   ========================================================================= */
-html.apvr-anim [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition:
-    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-html.apvr-anim [data-reveal="scale"] {
-  transform: translate3d(0, 14px, 0) scale(0.985);
-}
-
-html.apvr-anim [data-reveal].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-html.apvr-anim [data-reveal-delay="1"] { transition-delay: 60ms; }
-html.apvr-anim [data-reveal-delay="2"] { transition-delay: 120ms; }
-html.apvr-anim [data-reveal-delay="3"] { transition-delay: 180ms; }
-html.apvr-anim [data-reveal-delay="4"] { transition-delay: 240ms; }
-html.apvr-anim [data-reveal-delay="5"] { transition-delay: 300ms; }
-
-@media (prefers-reduced-motion: reduce) {
-  html.apvr-anim [data-reveal],
-  html.apvr-anim [data-reveal="scale"] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
 /* Pure CSS responsive carousel card widths (prevents SSR/mobile 3-up squeeze!) */
 .apvr-carousel-track {
   --visible-count: 1;
@@ -667,29 +631,5 @@ html.apvr-anim [data-reveal-delay="5"] { transition-delay: 300ms; }
 @media (prefers-reduced-motion: reduce) {
   .apvr-carousel-track {
     transition: none;
-  }
-}
-
-/* Subtle Hero right-column entrance (Hero H1 & CTAs stay opacity:1 for instant LCP) */
-@keyframes heroPanelIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.hero-panel-enter {
-  animation: heroPanelIn 560ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-panel-enter {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

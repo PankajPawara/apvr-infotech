@@ -1,6 +1,7 @@
 ---
 import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { problemsData } from '../../data/home';
+import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 const problemImageMap: Record<string, { src: string; alt: string }> = {
@@ -29,32 +30,36 @@ const problemImageMap: Record<string, { src: string; alt: string }> = {
 
 <section id="problems" class="apvr-section border-b border-border-token bg-white">
   <div class="apvr-container flex flex-col gap-10 lg:gap-12">
-    <div data-reveal>
+    <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
       <SectionHeading
         eyebrow={problemsData.eyebrow}
         heading={problemsData.heading}
         supportingCopy={problemsData.supportingCopy}
       />
-    </div>
+    </AnimatedContent>
 
     <!-- Balanced 3 + 2 desktop grid; zero orphan row on tablet (5th card spans 2 cols horizontally) -->
-    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6 lg:gap-6">
-      {problemsData.items.map((item, index) => {
-        const art = problemImageMap[item.id];
-        const isWideDesktop = index >= 3;
-        const isTabletFull = index === 4;
-        const colSpan = isWideDesktop
-          ? isTabletFull
-            ? 'md:col-span-2 lg:col-span-3'
-            : 'lg:col-span-3'
-          : 'lg:col-span-2';
-        return (
-          <a
-            href={item.href}
-            data-reveal
-            data-reveal-delay={String((index % 3) + 1)}
-            class={`card-surface card-surface-interactive group flex flex-col justify-between gap-5 p-6 sm:p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${colSpan}`}
-          >
+    <AnimatedContent
+      client:visible={{ rootMargin: '120px' }}
+      distance={28}
+      duration={0.6}
+      stagger={0.07}
+    >
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6 lg:gap-6">
+        {problemsData.items.map((item, index) => {
+          const art = problemImageMap[item.id];
+          const isWideDesktop = index >= 3;
+          const isTabletFull = index === 4;
+          const colSpan = isWideDesktop
+            ? isTabletFull
+              ? 'md:col-span-2 lg:col-span-3'
+              : 'lg:col-span-3'
+            : 'lg:col-span-2';
+          return (
+            <a
+              href={item.href}
+              class={`card-surface card-surface-interactive group flex flex-col justify-between gap-5 p-6 sm:p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${colSpan}`}
+            >
             {isWideDesktop ? (
               <div
                 class={`flex flex-1 flex-col gap-5 ${
@@ -132,8 +137,9 @@ const problemImageMap: Record<string, { src: string; alt: string }> = {
               />
             </div>
           </a>
-        );
-      })}
-    </div>
+          );
+        })}
+      </div>
+    </AnimatedContent>
   </div>
 </section>

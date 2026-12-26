@@ -1,4 +1,5 @@
 import { MotionConfig, motion } from 'motion/react';
+import AnimatedContent from '../ui/AnimatedContent';
 import {
   HiOutlineArrowsRightLeft,
   HiOutlineChartBarSquare,
@@ -59,7 +60,8 @@ const SEQUENCE_NODES: readonly PipelineNode[] = [
  */
 export default function HeroConnectedVisual() {
   return (
-    <MotionConfig reducedMotion="user">
+    <AnimatedContent trigger="mount" distance={24} duration={0.65} delay={0.08}>
+      <MotionConfig reducedMotion="user">
       <div
         role="img"
         aria-label="Connected APVR engineering workflow: Data Sources to Platform and Pipeline, Analytics and BI, AI Workflow, and Digital Product interface"
@@ -176,6 +178,7 @@ export default function HeroConnectedVisual() {
           })}
         </ol>
       </div>
-    </MotionConfig>
+      </MotionConfig>
+    </AnimatedContent>
   );
 }

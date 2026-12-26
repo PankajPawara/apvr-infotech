@@ -2,6 +2,7 @@
 import { selectedWorkData } from '../../data/home';
 import { caseStudies } from '../../data/work';
 import { filterVerified } from '../../lib/env';
+import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
 import SelectedWorkCarousel from './SelectedWorkCarousel';
 
@@ -17,17 +18,15 @@ const shouldRender = visibleProjects.length > 0;
 {shouldRender && (
   <section id="work" class="apvr-section border-b border-border-token bg-white">
     <div class="apvr-container flex flex-col gap-8 lg:gap-10">
-      <div data-reveal>
+      <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
         <SectionHeading
           eyebrow={selectedWorkData.eyebrow}
           heading={selectedWorkData.heading}
           supportingCopy={selectedWorkData.supportingCopy}
         />
-      </div>
+      </AnimatedContent>
 
-      <div data-reveal data-reveal-delay="1">
-        <SelectedWorkCarousel client:visible={{ rootMargin: '200px' }} projects={visibleProjects} />
-      </div>
+      <SelectedWorkCarousel client:visible={{ rootMargin: '200px' }} projects={visibleProjects} />
     </div>
   </section>
 )}

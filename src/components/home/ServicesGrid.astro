@@ -1,5 +1,6 @@
 ---
 import { servicesData } from '../../data/home';
+import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ServicesCarousel from './ServicesCarousel';
 ---
@@ -9,16 +10,14 @@ import ServicesCarousel from './ServicesCarousel';
   class="apvr-section border-b border-border-token bg-surface-soft/55"
 >
   <div class="apvr-container flex flex-col gap-8 lg:gap-10">
-    <div data-reveal>
+    <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
       <SectionHeading
         eyebrow={servicesData.eyebrow}
         heading={servicesData.heading}
         supportingCopy={servicesData.supportingCopy}
       />
-    </div>
+    </AnimatedContent>
 
-    <div data-reveal data-reveal-delay="1">
-      <ServicesCarousel client:visible={{ rootMargin: '200px' }} />
-    </div>
+    <ServicesCarousel client:visible={{ rootMargin: '200px' }} />
   </div>
 </section>

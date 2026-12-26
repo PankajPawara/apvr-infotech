@@ -150,10 +150,18 @@ const AnimatedContent = ({
 
       gsap.set(el, { visibility: 'visible' });
 
+      const markSettled = () => {
+        el.setAttribute('data-ac-state', 'visible');
+      };
+
       if (reduce) {
+        gsap.set(targets, { opacity: 1, clearProps: mask ? 'filter,transform,maskImage,webkitMaskImage' : 'filter,transform' });
+        markSettled();
         callbacksRef.current.onComplete?.();
         return;
       }
+
+      el.setAttribute('data-ac-state', 'ready');
 
       const from: gsap.TweenVars = {
         [axis]: distance * sign,
@@ -217,6 +225,7 @@ const AnimatedContent = ({
         onComplete: () => {
           callbacksRef.current.onComplete?.();
           settle();
+          markSettled();
           if (once && !scrub) disappear();
         }
       });
@@ -241,12 +250,20 @@ const AnimatedContent = ({
         return;
       }
 
-      ScrollTrigger.create({
+      const st = ScrollTrigger.create({
         trigger: el,
         scroller,
         start,
         once,
         onEnter: () => tl.play(),
+        onEnterBack: once ? () => tl.play() : undefined,
+        onLeave: once
+          ? () => {
+              tl.progress(1);
+              settle();
+              markSettled();
+            }
+          : undefined,
         onLeaveBack: once
           ? undefined
           : () => {
@@ -254,6 +271,17 @@ const AnimatedContent = ({
               tl.reverse();
             }
       });
+
+      // Never leave content hidden if already scrolled past or inside the viewport on mount
+      const rect = el.getBoundingClientRect();
+      const triggerY = window.innerHeight * (1 - threshold);
+      if (rect.bottom <= 0 || st.progress >= 1) {
+        tl.progress(1);
+        settle();
+        markSettled();
+      } else if (rect.top <= triggerY) {
+        tl.play();
+      }
     }, el);
 
     return () => {
@@ -287,7 +315,7 @@ const AnimatedContent = ({
   ]);
 
   return (
-    <div ref={ref} className={className || undefined} style={style} {...props}>
+    <div ref={ref} data-animated-content className={className || undefined} style={style} {...props}>
       {children}
     </div>
   );

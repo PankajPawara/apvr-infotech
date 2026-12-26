@@ -5,6 +5,7 @@ import {
   HiOutlineChevronRight,
 } from 'react-icons/hi2';
 import type { CaseStudyRecord } from '../../data/work';
+import AnimatedContent from '../ui/AnimatedContent';
 
 interface SelectedWorkCarouselProps {
   projects: CaseStudyRecord[];
@@ -51,7 +52,8 @@ export default function SelectedWorkCarousel({ projects }: SelectedWorkCarouselP
   const handleNext = () => setStartIndex((prev) => Math.min(maxIndex, prev + 1));
 
   return (
-    <div>
+    <AnimatedContent distance={26} duration={0.6} delay={0.05}>
+      <div>
       <div className="relative">
         <button
           type="button"
@@ -175,6 +177,7 @@ export default function SelectedWorkCarousel({ projects }: SelectedWorkCarouselP
           })}
         </div>
       )}
-    </div>
+      </div>
+    </AnimatedContent>
   );
 }

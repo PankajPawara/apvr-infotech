@@ -1,12 +1,19 @@
 ---
 import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { finalCtaData } from '../../data/home';
+import AnimatedContent from '../ui/AnimatedContent';
 ---
 
 <!-- SEC-14 Final CTA: single primary CTA ("Discuss Your Project") per Decision Q6 -->
 <section class="apvr-section bg-white">
   <div class="apvr-container">
-    <div data-reveal="scale" class="grid items-center gap-10 rounded-[16px] border border-primary/25 bg-surface-soft/75 p-7 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+    <AnimatedContent
+      client:visible={{ rootMargin: '120px' }}
+      distance={24}
+      scale={0.98}
+      duration={0.65}
+    >
+      <div class="grid items-center gap-10 rounded-[16px] border border-primary/25 bg-surface-soft/75 p-7 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
       <div class="flex flex-col items-start gap-5 lg:col-span-7">
         <p class="type-label text-primary-hover">
           Start a Conversation
@@ -44,6 +51,7 @@ import { finalCtaData } from '../../data/home';
           />
         </div>
       </div>
-    </div>
+      </div>
+    </AnimatedContent>
   </div>
 </section>
