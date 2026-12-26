@@ -37,6 +37,7 @@ export interface HomepageServiceGroup {
     icon: 'database' | 'bar-chart' | 'sparkles' | 'cpu' | 'globe' | 'layers';
     image: string;
     imageAlt: string;
+    imageFit?: 'contain' | 'cover';
     needsAssetReplacement?: boolean;
   }[];
 }
@@ -78,10 +79,9 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         ctaLabel: 'Explore Generative AI',
         href: '/services#generative-ai',
         icon: 'sparkles',
-        image: '/images/illustrations/service-genai.webp',
-        /** Q5 Pre-production reminder: replace image and alt text before production deploy */
-        imageAlt: 'Generative AI multimodal brain and knowledge assistants visual (preview — replace before production)',
-        needsAssetReplacement: true,
+        image: '/images/illustrations/service-genai-v2.jpg',
+        imageAlt: 'Enterprise knowledge assistant interface connected to citation-backed internal document cards',
+        imageFit: 'cover',
       },
       {
         title: 'AI & Machine Learning',
@@ -215,9 +215,8 @@ export const serviceDetails: ServiceRecord[] = [
     intro:
       'We design bounded, grounded LLM workflows—knowledge search, document intelligence, and internal copilots—complete with citations, permission boundaries, and evaluation checks.',
     ctaLabel: 'Explore a GenAI Use Case',
-    image: '/images/illustrations/service-genai.webp',
-    imageAlt: 'Generative AI multimodal brain and knowledge assistants visual (preview — replace before production)',
-    needsAssetReplacement: true,
+    image: '/images/illustrations/service-genai-v2.jpg',
+    imageAlt: 'Enterprise knowledge assistant interface with source citations and connected document cards',
     capabilities: [
       'Retrieval-Augmented Generation (RAG) assistants grounded in internal docs',
       'Permission-aware enterprise knowledge search with source citations',

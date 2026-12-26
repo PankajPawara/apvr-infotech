@@ -45,8 +45,8 @@ export const caseStudies: CaseStudyRecord[] = [
       'Concept demonstration only — no live client performance claims implied.',
     lessons:
       'Clean metric definitions and document permissions solve more real-world friction than swapping foundation models.',
-    image: '/images/illustrations/service-data-eng.webp',
-    imageAlt: 'Concept demonstration diagram connecting data pipelines, KPIs, and knowledge assistant',
+    image: '/images/work/concept-kpi-copilot.jpg',
+    imageAlt: 'Concept demonstration showing a KPI analytics dashboard connected to a citation-backed Q&A assistant panel',
     isConceptDemo: true,
     needsConsent: false,
   },

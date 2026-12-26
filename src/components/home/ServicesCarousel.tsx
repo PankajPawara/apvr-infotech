@@ -116,7 +116,9 @@ export default function ServicesCarousel() {
                 >
                   <article className="card-surface card-surface-interactive group flex w-full flex-col overflow-hidden">
                     <div
-                      className="relative aspect-[16/10] w-full overflow-hidden border-b border-navy/20 p-4"
+                      className={`relative aspect-[16/10] w-full overflow-hidden border-b border-navy/20 ${
+                        card.imageFit === 'cover' ? 'p-0' : 'p-4'
+                      }`}
                       style={{
                         background:
                           'radial-gradient(circle at 50% 45%, rgba(60, 114, 252, 0.28) 0%, rgba(17, 42, 79, 0.96) 58%, #0B1E3A 100%)',
@@ -129,7 +131,11 @@ export default function ServicesCarousel() {
                         height="350"
                         loading="lazy"
                         decoding="async"
-                        className="relative z-10 h-full w-full object-contain drop-shadow-[0_10px_22px_rgba(56,189,248,0.22)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
+                        className={`relative z-10 h-full w-full transition-transform duration-300 ease-out ${
+                          card.imageFit === 'cover'
+                            ? 'object-cover group-hover:scale-[1.03]'
+                            : 'object-contain drop-shadow-[0_10px_22px_rgba(56,189,248,0.22)] group-hover:-translate-y-0.5'
+                        }`}
                       />
                     </div>
 

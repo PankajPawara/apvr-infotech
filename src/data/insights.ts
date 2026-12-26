@@ -36,8 +36,8 @@ export const insightArticles: InsightArticle[] = [
     author: 'APVR Engineering Team (Draft)',
     publishDate: 'Draft — Pending Publish Date',
     readTime: '5 min read',
-    image: '/images/illustrations/service-data-eng.webp',
-    imageAlt: 'Structured data pipeline feeding analytics and AI workflows',
+    image: '/images/insights/insight-data-foundation.jpg',
+    imageAlt: 'Isometric diagram of raw data sources flowing through pipelines into a structured data warehouse foundation',
     relatedServiceSlugs: ['data-engineering', 'generative-ai'],
     isDraft: true,
     sections: [
@@ -75,8 +75,8 @@ export const insightArticles: InsightArticle[] = [
     author: 'APVR Engineering Team (Draft)',
     publishDate: 'Draft — Pending Publish Date',
     readTime: '6 min read',
-    image: '/images/illustrations/service-genai.webp',
-    imageAlt: 'Knowledge assistant architecture illustration (preview asset)',
+    image: '/images/insights/insight-genai-rag.jpg',
+    imageAlt: 'Isometric illustration of indexed business documents passing through retrieval checks into a citation-backed assistant',
     relatedServiceSlugs: ['generative-ai', 'data-engineering'],
     isDraft: true,
     sections: [
@@ -107,8 +107,8 @@ export const insightArticles: InsightArticle[] = [
     author: 'APVR Engineering Team (Draft)',
     publishDate: 'Draft — Pending Publish Date',
     readTime: '4 min read',
-    image: '/images/illustrations/service-web-mobile.webp',
-    imageAlt: 'Responsive website layout across desktop, tablet, and mobile devices',
+    image: '/images/insights/insight-fast-websites.jpg',
+    imageAlt: 'Isometric desktop, tablet, and mobile responsive website wireframes with speed arc motif',
     relatedServiceSlugs: ['website-development', 'custom-software-saas'],
     isDraft: true,
     sections: [

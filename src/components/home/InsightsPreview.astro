@@ -30,7 +30,7 @@ const shouldRender = visibleArticles.length > 0;
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {visibleArticles.map((article) => (
           <article class="card-surface flex flex-col overflow-hidden">
-            <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)] p-4">
+            <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)]">
               <img
                 src={article.image}
                 alt={article.imageAlt}
@@ -38,7 +38,7 @@ const shouldRender = visibleArticles.length > 0;
                 height="400"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-contain"
+                class="h-full w-full object-cover"
               />
               {article.isDraft && (
                 <span class="absolute top-3 left-3 rounded-full border border-border-token bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-muted">
