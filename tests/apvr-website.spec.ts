@@ -61,6 +61,12 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     await prevBtn.click();
     await prevBtn.click();
     await expect(prevBtn).toBeDisabled();
+    await expect(page.getByRole('tablist', { name: 'Services slide pagination' })).toBeVisible();
+
+    // Selected Work carousel controls & bottom pagination dots present
+    await expect(page.getByRole('button', { name: 'Previous selected work' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Next selected work' })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: 'Selected work slide pagination' })).toBeVisible();
 
     // 5 exact Business Problems
     const problems = await page.locator('#problems h3').allTextContents();

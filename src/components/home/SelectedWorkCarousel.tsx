@@ -1,252 +1,189 @@
+import { useEffect, useMemo, useState } from 'react';
 import {
-  HiOutlineArrowRight,
   HiOutlineArrowUpRight,
-  HiOutlineChartBar,
-  HiOutlineCircleStack,
-  HiOutlineCpuChip,
-  HiOutlineGlobeAlt,
-  HiOutlineSparkles,
-  HiOutlineSun,
+  HiOutlineChevronLeft,
+  HiOutlineChevronRight,
 } from 'react-icons/hi2';
-import { selectedWorkData, type ProjectItem } from '../../data/home';
-import AnimatedContent from '../ui/AnimatedContent';
-import GalleryCarousel from '../ui/GalleryCarousel';
+import type { CaseStudyRecord } from '../../data/work';
 
-function ConceptPreview({ project }: { project: ProjectItem }) {
-  if (project.id === 'analytics-rag-demo') {
-    return (
-      <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-navy via-[#0B2545] to-[#1E40AF] p-4 text-white">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-accent"></span>
-            <span className="h-2 w-2 rounded-full bg-blue-soft/60"></span>
-            <span className="h-2 w-2 rounded-full bg-white/30"></span>
-          </div>
-          <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-medium text-blue-soft">
-            Architecture Blueprint
-          </span>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 pt-2">
-          <div className="rounded-lg border border-white/15 bg-white/10 p-2">
-            <HiOutlineCircleStack className="mb-1 h-4 w-4 text-accent" aria-hidden="true" />
-            <div className="h-1.5 w-10 rounded-full bg-white/55"></div>
-            <div className="mt-1.5 h-1 w-7 rounded-full bg-white/25"></div>
-          </div>
-          <div className="rounded-lg border border-white/15 bg-white/10 p-2">
-            <HiOutlineChartBar className="mb-1 h-4 w-4 text-blue-soft" aria-hidden="true" />
-            <div className="flex items-end gap-1 pt-0.5 h-4">
-              <span className="h-2 w-1.5 rounded-sm bg-blue-soft/60"></span>
-              <span className="h-3 w-1.5 rounded-sm bg-accent/80"></span>
-              <span className="h-4 w-1.5 rounded-sm bg-white/80"></span>
-              <span className="h-2.5 w-1.5 rounded-sm bg-accent/70"></span>
-            </div>
-          </div>
-          <div className="rounded-lg border border-accent/40 bg-primary/30 p-2">
-            <HiOutlineSparkles className="mb-1 h-4 w-4 text-accent" aria-hidden="true" />
-            <div className="h-1.5 w-9 rounded-full bg-white/70"></div>
-            <div className="mt-1.5 h-1 w-11 rounded-full bg-accent/55"></div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 rounded-lg border border-white/15 bg-navy/55 px-2.5 py-2">
-          <HiOutlineCpuChip className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-          <div className="h-1.5 flex-1 rounded-full bg-white/30"></div>
-          <div className="h-1.5 w-8 rounded-full bg-accent/80"></div>
-        </div>
-      </div>
-    );
-  }
-
-  if (project.id === 'yashvi-jewelers') {
-    return (
-      <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#F5F9FF] via-white to-[#DBEAFE] p-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-primary-accessible/70"></span>
-            <span className="h-2 w-2 rounded-full bg-blue-soft"></span>
-            <span className="h-2 w-2 rounded-full bg-border-strong"></span>
-          </div>
-          <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-primary-accessible shadow-sm">
-            UI/UX System
-          </span>
-        </div>
-
-        <div className="grid grid-cols-12 gap-2.5 py-2">
-          <div className="col-span-5 flex flex-col justify-center rounded-xl border border-blue-soft/45 bg-white p-2.5 shadow-sm">
-            <div className="mb-2 h-1.5 w-10 rounded-full bg-primary-accessible/70"></div>
-            <div className="h-2 w-full rounded-full bg-navy/80"></div>
-            <div className="mt-1.5 h-2 w-4/5 rounded-full bg-navy/45"></div>
-            <div className="mt-3 h-5 w-14 rounded-md bg-primary-accessible"></div>
-          </div>
-          <div className="col-span-7 grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-blue-soft/45 bg-gradient-to-br from-navy to-[#1E40AF] p-2.5">
-              <div className="mx-auto mt-1 h-8 w-8 rounded-full border-2 border-blue-soft/75 bg-accent/20"></div>
-              <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-white/60"></div>
-            </div>
-            <div className="rounded-xl border border-blue-soft/45 bg-white p-2.5 shadow-sm">
-              <div className="mx-auto mt-1 h-8 w-8 rotate-45 rounded-md border-2 border-primary-accessible/50 bg-surface-soft"></div>
-              <div className="mx-auto mt-2 h-1 w-9 rounded-full bg-navy/35"></div>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between text-[10px] font-semibold text-navy/70">
-          <span>Collection Grid</span>
-          <span>Mobile Ready</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#DBEAFE] via-[#F5F9FF] to-white p-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-primary-accessible"></span>
-          <span className="h-2 w-2 rounded-full bg-accent"></span>
-        </div>
-        <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-primary-accessible shadow-sm">
-          Web Platform
-        </span>
-      </div>
-
-      <div className="grid grid-cols-12 items-center gap-3 py-2">
-        <div className="col-span-7 space-y-2">
-          <div className="h-2 w-12 rounded-full bg-primary-accessible/75"></div>
-          <div className="h-2.5 w-full rounded-full bg-navy/85"></div>
-          <div className="h-2 w-3/4 rounded-full bg-navy/35"></div>
-          <div className="flex gap-1.5 pt-1">
-            <span className="h-5 w-16 rounded-md bg-primary-accessible"></span>
-            <span className="h-5 w-12 rounded-md border border-blue-soft bg-white"></span>
-          </div>
-        </div>
-        <div className="col-span-5 flex flex-col items-center justify-center rounded-2xl border border-blue-soft/45 bg-white p-3 shadow-sm">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-soft text-primary-accessible">
-            <HiOutlineSun className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <div className="mt-2.5 grid w-full grid-cols-3 gap-1">
-            <span className="h-2.5 rounded-sm bg-navy/80"></span>
-            <span className="h-2.5 rounded-sm bg-primary-accessible"></span>
-            <span className="h-2.5 rounded-sm bg-accent"></span>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-1.5 text-[10px] font-semibold text-navy/70">
-        <HiOutlineGlobeAlt className="h-3.5 w-3.5 text-primary-accessible" aria-hidden="true" />
-        <span>Clean-Energy Landing Preview</span>
-      </div>
-    </div>
-  );
+interface SelectedWorkCarouselProps {
+  projects: CaseStudyRecord[];
 }
 
-export default function SelectedWorkCarousel() {
+function getVisibleCount(width: number): number {
+  if (width >= 1024) return 3;
+  if (width >= 768) return 2;
+  return 1;
+}
+
+/**
+ * Selected Work Carousel matching ServicesCarousel controls:
+ * - Circular Prev/Next buttons half-in / half-out of edge cards on sm+ (inside on narrow mobile to avoid overflow).
+ * - Centered dotted pagination indicator below the cards.
+ */
+export default function SelectedWorkCarousel({ projects }: SelectedWorkCarouselProps) {
+  const [visibleCount, setVisibleCount] = useState(3);
+  const [startIndex, setStartIndex] = useState(0);
+
+  useEffect(() => {
+    const syncViewport = () => {
+      const nextVisible = Math.min(projects.length || 1, getVisibleCount(window.innerWidth));
+      setVisibleCount(nextVisible);
+      setStartIndex((prev) => Math.min(prev, Math.max(0, projects.length - nextVisible)));
+    };
+
+    syncViewport();
+    window.addEventListener('resize', syncViewport, { passive: true });
+    return () => window.removeEventListener('resize', syncViewport);
+  }, [projects.length]);
+
+  if (projects.length === 0) return null;
+
+  const effectiveVisible = Math.min(visibleCount, projects.length);
+  const maxIndex = Math.max(0, projects.length - effectiveVisible);
+  const clampedIndex = Math.min(startIndex, maxIndex);
+  const isAtStart = clampedIndex === 0;
+  const isAtEnd = clampedIndex >= maxIndex;
+  const pageCount = maxIndex + 1;
+
+  const trackStyle = useMemo(
+    () => ({
+      transform: `translate3d(-${(clampedIndex * 100) / projects.length}%, 0, 0)`,
+      width: `${(projects.length / effectiveVisible) * 100}%`,
+    }),
+    [clampedIndex, effectiveVisible, projects.length]
+  );
+
+  const handlePrev = () => setStartIndex((prev) => Math.max(0, prev - 1));
+  const handleNext = () => setStartIndex((prev) => Math.min(maxIndex, prev + 1));
+
   return (
-    <AnimatedContent
-      distance={84}
-      direction="vertical"
-      duration={0.85}
-      delay={0.08}
-      ease="power3.out"
-      initialOpacity={0}
-      animateOpacity={true}
-      scale={0.985}
-      threshold={0.1}
-      once={true}
-    >
-      <GalleryCarousel
-        items={selectedWorkData.projects}
-        label="Selected Work"
-        renderItem={(project: ProjectItem) => {
-          const href = project.externalUrl
-            ? project.externalUrl
-            : `/contact?topic=${encodeURIComponent(project.title)}`;
-          const isExternal = Boolean(project.externalUrl);
+    <div>
+      <div className="relative">
+        <button
+          type="button"
+          onClick={handlePrev}
+          disabled={isAtStart}
+          aria-label="Previous selected work"
+          className="absolute top-1/2 left-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-muted disabled:opacity-45 disabled:hover:border-border-default disabled:hover:bg-white/90 disabled:hover:text-muted sm:left-0 sm:-translate-x-1/2"
+        >
+          <HiOutlineChevronLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
 
-          return (
-            <article className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border-token bg-white shadow-[0_14px_34px_-22px_rgba(11,31,58,0.22)] transition-colors duration-300 hover:border-blue-soft">
-              <div>
-                {/* Visual Preview Area framed inside soft Figma-style blue border mat */}
-                <div className="bg-surface-soft/55 p-3 pb-0">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-2xl border border-b-0 border-blue-soft/35 bg-white">
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt={`${project.title} project preview`}
-                        width="640"
-                        height="400"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    ) : (
-                      <ConceptPreview project={project} />
-                    )}
+        <button
+          type="button"
+          onClick={handleNext}
+          disabled={isAtEnd}
+          aria-label="Next selected work"
+          className="absolute top-1/2 right-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-muted disabled:opacity-45 disabled:hover:border-border-default disabled:hover:bg-white/90 disabled:hover:text-muted sm:right-0 sm:translate-x-1/2"
+        >
+          <HiOutlineChevronRight className="h-5 w-5" aria-hidden="true" />
+        </button>
 
-                    <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-                      {project.isConceptDemo && (
-                        <span className="rounded-md bg-primary-accessible px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-sm">
-                          Concept Demo
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Figma-Inspired Blue Banner Strip with Arrow Button */}
-                <a
-                  href={href}
-                  target={isExternal ? '_blank' : undefined}
-                  rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="flex items-center justify-between gap-3 border-y border-blue-soft/40 bg-surface-soft px-5 py-3.5 transition-colors duration-200 hover:bg-blue-soft/55"
+        <div className="-mx-2.5 overflow-hidden py-1">
+          <div
+            className="flex transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            style={trackStyle}
+          >
+            {projects.map((project) => {
+              const hasExternal = Boolean(project.externalUrl);
+              return (
+                <div
+                  key={project.slug}
+                  className="flex shrink-0 px-2.5"
+                  style={{ width: `${100 / projects.length}%` }}
                 >
-                  <div className="min-w-0">
-                    <p className="truncate font-[var(--font-heading)] text-sm font-bold text-navy">
-                      {project.category}
-                    </p>
-                    <p className="truncate text-xs font-medium text-primary-hover">
-                      {project.title}
-                    </p>
-                  </div>
-                  <span className="specular-btn specular-btn--icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:translate-x-0.5">
-                    {isExternal ? (
-                      <HiOutlineArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
-                    )}
-                  </span>
-                </a>
+                  <article className="card-surface card-surface-interactive group flex w-full flex-col overflow-hidden">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)]">
+                      {project.image && (
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt}
+                          width="640"
+                          height="400"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                        />
+                      )}
+                      <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                        {project.isConceptDemo && (
+                          <span className="rounded-full bg-navy/92 px-2.5 py-1 text-[11px] font-semibold text-white">
+                            Concept Demonstration
+                          </span>
+                        )}
+                        {project.needsConsent && (
+                          <span className="rounded-full border border-border-token bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-muted">
+                            Preview
+                          </span>
+                        )}
+                      </div>
+                    </div>
 
-                <div className="space-y-3.5 p-5 sm:p-6">
-                  <div className="divide-y divide-border-token text-xs leading-relaxed text-body">
-                    <p className="pb-2.5">
-                      <strong className="font-semibold text-navy">Challenge:</strong> {project.challenge}
-                    </p>
-                    <p className="py-2.5">
-                      <strong className="font-semibold text-navy">APVR Role:</strong> {project.role}
-                    </p>
-                    <p className="pt-2.5">
-                      <strong className="font-semibold text-navy">Solution:</strong> {project.solution}
-                    </p>
-                  </div>
+                    <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+                      <div className="space-y-2.5">
+                        <p className="type-label text-primary-hover">{project.category}</p>
+                        <h3 className="type-card-h3 text-navy">{project.title}</h3>
+                        <p className="text-sm leading-relaxed text-body">
+                          {project.challenge}
+                        </p>
+                        <p className="pt-1 text-xs leading-snug text-muted">
+                          <span className="font-semibold text-navy">APVR Role:</span> {project.role}
+                        </p>
+                      </div>
 
-                  <ul className="flex flex-wrap gap-1.5 pt-1">
-                    {project.techStack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="rounded-md bg-surface-subtle px-2 py-1 text-[11px] font-medium text-navy"
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                      <div className="border-t border-border-token pt-4">
+                        {hasExternal ? (
+                          <a
+                            href={project.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary-hover transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                          >
+                            <span>Visit Live Preview</span>
+                            <HiOutlineArrowUpRight
+                              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          <span className="inline-flex min-h-[36px] items-center text-xs font-medium text-muted">
+                            Full case study coming in Phase 2
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </article>
                 </div>
-              </div>
-            </article>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Centered dotted pagination indicator below the cards */}
+      <div
+        className="mt-6 flex items-center justify-center gap-2"
+        role="tablist"
+        aria-label="Selected work slide pagination"
+      >
+        {Array.from({ length: pageCount }).map((_, idx) => {
+          const active = idx === clampedIndex;
+          return (
+            <button
+              key={idx}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={`Go to selected work slide ${idx + 1}`}
+              onClick={() => setStartIndex(idx)}
+              className={`h-2.5 rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                active ? 'w-7 bg-primary' : 'w-2.5 bg-border-strong hover:bg-primary/50'
+              }`}
+            />
           );
-        }}
-      />
-    </AnimatedContent>
+        })}
+      </div>
+    </div>
   );
 }
