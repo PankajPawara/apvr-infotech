@@ -11,7 +11,7 @@
   --brand-pale-blue: #EAF2FC;
   --brand-white: #FFFFFF;
   --brand-ink-body: #344256;
-  --brand-ink-muted: #64748B;
+  --brand-ink-muted: #526277;
   --brand-border: #DCE4EF;
   --brand-border-strong: #C3CFE0;
 
@@ -39,6 +39,8 @@
 
   --accent-primary: var(--brand-blue);
   --accent-primary-hover: var(--brand-blue-hover);
+  --accent-btn-bg: #2B5CE0; /* WCAG AA 5.4:1 contrast with #FFFFFF text */
+  --accent-btn-hover: #1E49BE;
   --accent-on-dark: #7AA2FF;
 
   /* Legacy alias mapping (keeps existing components aligned until Chunks 2–5) */

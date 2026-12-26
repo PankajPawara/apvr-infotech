@@ -1,33 +1,60 @@
-import { useEffect, useId, useState, type FormEvent } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { useEffect, useId, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import {
+  HiOutlineArrowRight,
   HiOutlineCheckCircle,
   HiOutlineExclamationCircle,
 } from 'react-icons/hi2';
-import { contactFormSchema, serviceInterestOptions } from '../../lib/validation';
+import {
+  budgetRangeOptions,
+  CONTACT_ERROR_MESSAGE,
+  CONTACT_SUCCESS_MESSAGE,
+  contactFormSchema,
+  serviceInterestOptions,
+  timelineOptions,
+} from '../../lib/validation';
 import { siteConfig } from '../../data/site';
-import { MOTION_EASE_CONTROL } from '../motion/motionConfig';
-import FoldSend from '../ui/FoldSend';
 
-type FieldErrors = Partial<Record<'name' | 'email' | 'company' | 'serviceInterest' | 'message' | 'consent', string>>;
+type FormFields = {
+  name: string;
+  email: string;
+  company: string;
+  serviceInterest: (typeof serviceInterestOptions)[number];
+  budgetRange: '' | (typeof budgetRangeOptions)[number];
+  timeline: '' | (typeof timelineOptions)[number];
+  message: string;
+  consent: boolean;
+  websiteHoneypot: string;
+};
 
 export default function ContactForm() {
   const baseId = useId();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [company, setCompany] = useState('');
-  const [serviceInterest, setServiceInterest] = useState<string>(serviceInterestOptions[0]);
-  const [message, setMessage] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [websiteHoneypot, setWebsiteHoneypot] = useState('');
-
-  const [errors, setErrors] = useState<FieldErrors>({});
+  const [hydrated, setHydrated] = useState(false);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [statusMessage, setStatusMessage] = useState('');
-  const [hydrated, setHydrated] = useState(false);
 
-  const [sendTrigger, setSendTrigger] = useState(0);
-  const [foldOutcome, setFoldOutcome] = useState<'pending' | 'sent' | 'failed'>('pending');
+  const {
+    register,
+    handleSubmit,
+    setError,
+    setValue,
+    reset,
+    clearErrors,
+    formState: { errors, isSubmitting },
+  } = useForm<FormFields>({
+    defaultValues: {
+      name: '',
+      email: '',
+      company: '',
+      serviceInterest: serviceInterestOptions[0],
+      budgetRange: '',
+      timeline: '',
+      message: '',
+      consent: false,
+      websiteHoneypot: '',
+    },
+    mode: 'onSubmit',
+  });
 
   useEffect(() => {
     setHydrated(true);
@@ -37,50 +64,41 @@ export default function ContactForm() {
       const matched = serviceInterestOptions.find((opt) =>
         opt.toLowerCase().includes(topic.toLowerCase())
       );
-      if (matched) setServiceInterest(matched);
+      if (matched) setValue('serviceInterest', matched);
     }
-  }, []);
+  }, [setValue]);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const onSubmit = async (values: FormFields) => {
     if (status === 'submitting') return;
-
-    setErrors({});
+    clearErrors();
     setStatusMessage('');
 
-    if (websiteHoneypot.trim().length > 0) {
-      setStatus('error');
-      setStatusMessage('Submission blocked by spam protection. Please refresh and try again.');
-      return;
-    }
+    const payload = {
+      name: values.name,
+      email: values.email,
+      company: values.company || '',
+      serviceInterest: values.serviceInterest,
+      budgetRange: values.budgetRange || undefined,
+      timeline: values.timeline || undefined,
+      message: values.message,
+      consent: values.consent,
+      websiteHoneypot: values.websiteHoneypot || '',
+    };
 
-    const parsed = contactFormSchema.safeParse({
-      name,
-      email,
-      company,
-      serviceInterest,
-      message,
-      consent,
-      websiteHoneypot,
-    });
-
+    const parsed = contactFormSchema.safeParse(payload);
     if (!parsed.success) {
-      const nextErrors: FieldErrors = {};
       for (const issue of parsed.error.issues) {
-        const key = issue.path[0] as keyof FieldErrors;
-        if (key && !nextErrors[key]) {
-          nextErrors[key] = issue.message;
+        const key = issue.path[0] as keyof FormFields | undefined;
+        if (key && key !== 'websiteHoneypot') {
+          setError(key, { type: 'manual', message: issue.message });
         }
       }
-      setErrors(nextErrors);
       setStatus('error');
-      setStatusMessage('Please review the highlighted fields below before submitting.');
+      setStatusMessage(CONTACT_ERROR_MESSAGE);
       return;
     }
 
     setStatus('submitting');
-    setFoldOutcome('pending');
-    setSendTrigger((c) => c + 1);
 
     try {
       const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined;
@@ -95,249 +113,259 @@ export default function ContactForm() {
           }),
         });
 
+        const data = (await response.json().catch(() => ({}))) as {
+          message?: string;
+          fieldErrors?: Record<string, string>;
+        };
+
         if (!response.ok) {
-          throw new Error(`Request failed with status ${response.status}`);
+          if (data.fieldErrors) {
+            for (const [k, msg] of Object.entries(data.fieldErrors)) {
+              if (k in values) {
+                setError(k as keyof FormFields, { type: 'server', message: msg });
+              }
+            }
+          }
+          setStatus('error');
+          setStatusMessage(data.message ?? CONTACT_ERROR_MESSAGE);
+          return;
         }
+
+        setStatus('success');
+        setStatusMessage(data.message ?? CONTACT_SUCCESS_MESSAGE);
       } else {
-        // Local UI testing mode until Firebase Functions / Resend endpoint is connected
-        await new Promise((resolve) => window.setTimeout(resolve, 480));
+        // Local UI testing mode until Firebase Functions + Resend backend is configured
+        await new Promise((resolve) => window.setTimeout(resolve, 300));
+        setStatus('success');
+        setStatusMessage(
+          `${CONTACT_SUCCESS_MESSAGE} (Local preview mode — connect Firebase Functions & Resend before live launch, or email ${siteConfig.contact.email}.)`
+        );
       }
 
-      setFoldOutcome('sent');
-      setStatus('success');
-      setStatusMessage(
-        endpoint
-          ? 'Thank you! Your project enquiry has been received. Our team will respond within one business day.'
-          : `Enquiry validated in local preview mode. For immediate assistance before backend deployment, email ${siteConfig.contact.email}.`
-      );
-      setName('');
-      setEmail('');
-      setCompany('');
-      setMessage('');
-      setConsent(false);
+      reset({
+        name: '',
+        email: '',
+        company: '',
+        serviceInterest: serviceInterestOptions[0],
+        budgetRange: '',
+        timeline: '',
+        message: '',
+        consent: false,
+        websiteHoneypot: '',
+      });
     } catch {
-      setFoldOutcome('failed');
       setStatus('error');
       setStatusMessage(
-        `We could not submit your enquiry right now. Please try again or email ${siteConfig.contact.email} directly.`
+        `We couldn't submit your enquiry right now. Please try again or email ${siteConfig.contact.email} directly.`
       );
     }
   };
 
+  const submitting = isSubmitting || status === 'submitting';
+
   return (
-    <MotionConfig reducedMotion="user">
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        data-hydrated={hydrated ? 'true' : 'false'}
-        className="space-y-5 rounded-xl border border-navy/15 bg-white p-6 sm:p-8"
-      >
-        {/* Hidden Honeypot */}
-        <div className="hidden" aria-hidden="true">
-          <label htmlFor={`${baseId}-website`}>Leave this field blank</label>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      data-hydrated={hydrated ? 'true' : 'false'}
+      className="card-surface space-y-5 p-6 sm:p-8"
+    >
+      {/* Hidden honeypot for spam protection */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor={`${baseId}-website`}>Leave this field blank</label>
+        <input
+          id={`${baseId}-website`}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('websiteHoneypot')}
+        />
+      </div>
+
+      {status === 'success' && statusMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-start gap-3 rounded-lg border border-success-token/30 bg-success-soft p-4 text-sm text-success-ink"
+        >
+          <HiOutlineCheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-success-token" aria-hidden="true" />
+          <p>{statusMessage}</p>
+        </div>
+      )}
+
+      {status === 'error' && statusMessage && (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="flex items-start gap-3 rounded-lg border border-error-token/30 bg-error-soft p-4 text-sm text-error-ink"
+        >
+          <HiOutlineExclamationCircle className="mt-0.5 h-5 w-5 shrink-0 text-error-token" aria-hidden="true" />
+          <p>{statusMessage}</p>
+        </div>
+      )}
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${baseId}-name`} className="mb-1.5 block text-sm font-semibold text-navy">
+            Name <span className="text-error-token">*</span>
+          </label>
           <input
-            id={`${baseId}-website`}
-            name="websiteHoneypot"
+            id={`${baseId}-name`}
             type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={websiteHoneypot}
-            onChange={(e) => setWebsiteHoneypot(e.target.value)}
+            autoComplete="name"
+            placeholder="Your full name"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? `${baseId}-name-err` : undefined}
+            className="input-field"
+            {...register('name')}
           />
-        </div>
-
-        <AnimatePresence mode="wait">
-          {status === 'success' && (
-            <motion.div
-              key="form-success"
-              role="status"
-              aria-live="polite"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.35, ease: MOTION_EASE_CONTROL }}
-              className="flex items-start gap-3 rounded-xl border border-success-token/30 bg-success-soft p-4 text-sm text-success-ink"
-            >
-              <HiOutlineCheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-success-token" aria-hidden="true" />
-              <p>{statusMessage}</p>
-            </motion.div>
-          )}
-
-          {status === 'error' && statusMessage && (
-            <motion.div
-              key="form-error"
-              role="alert"
-              aria-live="assertive"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.32, ease: MOTION_EASE_CONTROL }}
-              className="flex items-start gap-3 rounded-xl border border-error-token/30 bg-error-soft p-4 text-sm text-error-ink"
-            >
-              <HiOutlineExclamationCircle className="mt-0.5 h-5 w-5 shrink-0 text-error-token" aria-hidden="true" />
-              <p>{statusMessage}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor={`${baseId}-name`} className="mb-1.5 block text-sm font-semibold text-navy">
-              Full Name <span className="text-error-token">*</span>
-            </label>
-            <input
-              id={`${baseId}-name`}
-              name="name"
-              type="text"
-              required
-              autoComplete="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? `${baseId}-name-err` : undefined}
-              placeholder="Your full name"
-              className="w-full rounded-lg border border-border-token bg-surface-subtle/50 px-3.5 py-2.5 text-sm text-navy placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none"
-            />
-            {errors.name && (
-              <p id={`${baseId}-name-err`} className="mt-1.5 text-xs font-medium text-error-token">
-                {errors.name}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor={`${baseId}-email`} className="mb-1.5 block text-sm font-semibold text-navy">
-              Business Email <span className="text-error-token">*</span>
-            </label>
-            <input
-              id={`${baseId}-email`}
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? `${baseId}-email-err` : undefined}
-              placeholder="you@company.com"
-              className="w-full rounded-lg border border-border-token bg-surface-subtle/50 px-3.5 py-2.5 text-sm text-navy placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none"
-            />
-            {errors.email && (
-              <p id={`${baseId}-email-err`} className="mt-1.5 text-xs font-medium text-error-token">
-                {errors.email}
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor={`${baseId}-company`} className="mb-1.5 block text-sm font-semibold text-navy">
-              Company <span className="text-xs font-normal text-muted">(Optional)</span>
-            </label>
-            <input
-              id={`${baseId}-company`}
-              name="company"
-              type="text"
-              autoComplete="organization"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              placeholder="Your organization"
-              className="w-full rounded-lg border border-border-token bg-surface-subtle/50 px-3.5 py-2.5 text-sm text-navy placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label htmlFor={`${baseId}-service`} className="mb-1.5 block text-sm font-semibold text-navy">
-              Project / Service Interest <span className="text-error-token">*</span>
-            </label>
-            <select
-              id={`${baseId}-service`}
-              name="serviceInterest"
-              required
-              value={serviceInterest}
-              onChange={(e) => setServiceInterest(e.target.value)}
-              aria-invalid={Boolean(errors.serviceInterest)}
-              className="w-full rounded-lg border border-border-token bg-surface-subtle/50 px-3.5 py-2.5 text-sm text-navy focus:border-primary focus:bg-white focus:outline-none"
-            >
-              {serviceInterestOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor={`${baseId}-message`} className="mb-1.5 block text-sm font-semibold text-navy">
-            Brief Description <span className="text-error-token">*</span>
-          </label>
-          <textarea
-            id={`${baseId}-message`}
-            name="message"
-            rows={4}
-            required
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={errors.message ? `${baseId}-message-err` : undefined}
-            placeholder="Tell us about your current systems, data/product goals, and target timeline..."
-            className="w-full rounded-lg border border-border-token bg-surface-subtle/50 px-3.5 py-2.5 text-sm text-navy placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none"
-          />
-          {errors.message && (
-            <p id={`${baseId}-message-err`} className="mt-1.5 text-xs font-medium text-error-token">
-              {errors.message}
+          {errors.name && (
+            <p id={`${baseId}-name-err`} className="mt-1.5 text-xs font-medium text-error-token">
+              {errors.name.message}
             </p>
           )}
         </div>
 
         <div>
-          <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-body">
-            <input
-              type="checkbox"
-              name="consent"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              aria-invalid={Boolean(errors.consent)}
-              aria-describedby={errors.consent ? `${baseId}-consent-err` : undefined}
-              className="mt-0.5 h-4 w-4 rounded border-border-token text-primary-accessible focus:ring-primary"
-            />
-            <span>
-              I acknowledge that APVR Infotech will use these details solely to respond to my project enquiry in line with the{' '}
-              <a href="/privacy-policy" className="font-semibold text-primary-accessible underline">
-                Privacy Policy
-              </a>
-              .
-            </span>
+          <label htmlFor={`${baseId}-email`} className="mb-1.5 block text-sm font-semibold text-navy">
+            Work email <span className="text-error-token">*</span>
           </label>
-          {errors.consent && (
-            <p id={`${baseId}-consent-err`} className="mt-1.5 text-xs font-medium text-error-token">
-              {errors.consent}
+          <input
+            id={`${baseId}-email`}
+            type="email"
+            autoComplete="email"
+            placeholder="you@company.com"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? `${baseId}-email-err` : undefined}
+            className="input-field"
+            {...register('email')}
+          />
+          {errors.email && (
+            <p id={`${baseId}-email-err`} className="mt-1.5 text-xs font-medium text-error-token">
+              {errors.email.message}
             </p>
           )}
         </div>
+      </div>
 
-        <div className="pt-1">
-          <FoldSend
-            type="submit"
-            label="Submit Project Enquiry"
-            pendingLabel="Sending..."
-            successLabel="Enquiry Sent"
-            retryLabel="Try again"
-            background="#2563EB"
-            color="#FFFFFF"
-            successColor="#86EFAC"
-            errorColor="#FCA5A5"
-            width={252}
-            height={52}
-            radius={10}
-            triggerCount={sendTrigger}
-            externalOutcome={foldOutcome}
-            announceStatus={false}
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${baseId}-company`} className="mb-1.5 block text-sm font-semibold text-navy">
+            Company <span className="text-xs font-normal text-muted">(Optional)</span>
+          </label>
+          <input
+            id={`${baseId}-company`}
+            type="text"
+            autoComplete="organization"
+            placeholder="Your organization"
+            className="input-field"
+            {...register('company')}
           />
         </div>
-      </form>
-    </MotionConfig>
+
+        <div>
+          <label htmlFor={`${baseId}-interest`} className="mb-1.5 block text-sm font-semibold text-navy">
+            Area of interest <span className="text-error-token">*</span>
+          </label>
+          <select
+            id={`${baseId}-interest`}
+            aria-invalid={Boolean(errors.serviceInterest)}
+            className="input-field"
+            {...register('serviceInterest')}
+          >
+            {serviceInterestOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${baseId}-budget`} className="mb-1.5 block text-sm font-semibold text-navy">
+            Budget range <span className="text-xs font-normal text-muted">(Optional)</span>
+          </label>
+          <select id={`${baseId}-budget`} className="input-field" {...register('budgetRange')}>
+            <option value="">Select a range</option>
+            {budgetRangeOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor={`${baseId}-timeline`} className="mb-1.5 block text-sm font-semibold text-navy">
+            Timeline <span className="text-xs font-normal text-muted">(Optional)</span>
+          </label>
+          <select id={`${baseId}-timeline`} className="input-field" {...register('timeline')}>
+            <option value="">Select a timeframe</option>
+            {timelineOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor={`${baseId}-message`} className="mb-1.5 block text-sm font-semibold text-navy">
+          Project challenge <span className="text-error-token">*</span>
+        </label>
+        <textarea
+          id={`${baseId}-message`}
+          placeholder="Describe what you want to build, improve, or solve..."
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? `${baseId}-message-err` : undefined}
+          className="input-field input-textarea"
+          {...register('message')}
+        />
+        {errors.message && (
+          <p id={`${baseId}-message-err`} className="mt-1.5 text-xs font-medium text-error-token">
+            {errors.message.message}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-body">
+          <input
+            type="checkbox"
+            aria-invalid={Boolean(errors.consent)}
+            aria-describedby={errors.consent ? `${baseId}-consent-err` : undefined}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border-default text-primary focus:ring-primary"
+            {...register('consent')}
+          />
+          <span>
+            I acknowledge that APVR Infotech will use these details solely to respond to my enquiry in line with the{' '}
+            <a href="/privacy-policy" className="font-semibold text-primary-hover underline underline-offset-2">
+              Privacy Policy
+            </a>
+            .
+          </span>
+        </label>
+        {errors.consent && (
+          <p id={`${baseId}-consent-err`} className="mt-1.5 text-xs font-medium text-error-token">
+            {errors.consent.message}
+          </p>
+        )}
+      </div>
+
+      <div className="pt-2">
+        <button type="submit" disabled={submitting} className="btn-primary group w-full sm:w-auto">
+          <span>{submitting ? 'Submitting...' : 'Submit Project Enquiry'}</span>
+          {!submitting && (
+            <HiOutlineArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          )}
+        </button>
+      </div>
+    </form>
   );
 }

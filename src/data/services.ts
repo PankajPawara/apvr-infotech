@@ -51,7 +51,7 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         description:
           'Build reliable pipelines and platforms that make business data accessible, trusted and ready for analytics and AI.',
         ctaLabel: 'Explore Data Engineering',
-        href: '/services/data-engineering',
+        href: '/services#data-engineering',
         icon: 'database',
         image: '/images/illustrations/service-data-eng.webp',
         imageAlt: 'Data engineering pipelines and cloud warehouse architecture visual',
@@ -61,7 +61,7 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         description:
           'Turn business data into clear dashboards, meaningful KPIs and actionable insights.',
         ctaLabel: 'Explore Data Analytics',
-        href: '/services/data-analytics-bi',
+        href: '/services#data-analytics-bi',
         icon: 'bar-chart',
         image: '/images/illustrations/service-analytics.webp',
         imageAlt: 'Illustrative business intelligence dashboard showing KPIs and charts',
@@ -76,7 +76,7 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         description:
           'Create useful assistants, knowledge tools and LLM-powered workflows grounded in business information.',
         ctaLabel: 'Explore Generative AI',
-        href: '/services/generative-ai',
+        href: '/services#generative-ai',
         icon: 'sparkles',
         image: '/images/illustrations/service-genai.webp',
         /** Q5 Pre-production reminder: replace image and alt text before production deploy */
@@ -88,7 +88,7 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         description:
           'Apply predictive models and machine learning to suitable business problems and measurable outcomes.',
         ctaLabel: 'Explore AI & ML',
-        href: '/services/ai-machine-learning',
+        href: '/services#ai-machine-learning',
         icon: 'cpu',
         image: '/images/illustrations/service-ai-ml.webp',
         imageAlt: 'Machine learning lifecycle visual from data to evaluation and monitoring',
@@ -103,8 +103,8 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         description:
           'Build responsive websites and customer-focused applications that connect people with your business.',
         ctaLabel: 'Explore Digital Products',
-        href: '/services/website-development',
-        secondaryHref: '/services/mobile-app-development',
+        href: '/services#website-development',
+        secondaryHref: '/services#mobile-app-development',
         icon: 'globe',
         image: '/images/illustrations/service-web-mobile.webp',
         imageAlt: 'Responsive website and mobile application engineering screens',
@@ -114,7 +114,7 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         description:
           'Develop business platforms, SaaS products and integrations shaped around your workflows.',
         ctaLabel: 'Explore Custom Software',
-        href: '/services/custom-software-saas',
+        href: '/services#custom-software-saas',
         icon: 'layers',
         image: '/images/illustrations/service-custom-saas.webp',
         imageAlt: 'Custom business software and SaaS workflow platform interface',

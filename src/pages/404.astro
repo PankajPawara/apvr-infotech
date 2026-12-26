@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | APVR Infotech"
+  description="This page could not be found. Return to the APVR Infotech homepage or explore our capabilities."
+  canonicalPath="/404"
+  noindex={true}
+  headerTone="light"
+>
+  <section class="border-b border-border-token bg-[var(--surface-subtle)] pt-[calc(var(--header-height-mobile)+4rem)] pb-20 md:pt-[calc(var(--header-height)+5rem)] md:pb-28">
+    <div class="apvr-container flex max-w-xl flex-col items-start gap-5">
+      <p class="type-label text-primary-hover">Error 404</p>
+      <h1 class="type-hero-h1 text-heading">This Page Couldn&apos;t Be Found.</h1>
+      <p class="type-lead text-body">
+        The link you followed may have moved or is not available yet.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/" class="btn-primary">Back to Home</a>
+        <a href="/services" class="btn-secondary">Explore Services</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

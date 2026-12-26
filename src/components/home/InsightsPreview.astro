@@ -1,5 +1,4 @@
 ---
-import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { insightsData } from '../../data/home';
 import { insightArticles } from '../../data/insights';
 import { filterPublished } from '../../lib/env';
@@ -7,7 +6,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
 /**
  * SEC-12 Insights Preview — CONDITIONAL (Decision D8 / Q2).
- * - Draft entries route to real local `/insights/[slug]` pages (ZERO `/contact?topic=...` links).
+ * - Zero /contact?topic=... links and zero 404s during Phase 1 (before /insights/[slug] launches in Phase 2).
  * - Auto-collapses completely when PUBLISH_ONLY_VERIFIED=true until real published articles exist.
  */
 const visibleArticles = filterPublished(insightArticles).slice(0, 3);
@@ -17,28 +16,20 @@ const shouldRender = visibleArticles.length > 0;
 {shouldRender && (
   <section id="insights" class="apvr-section border-b border-border-token bg-white">
     <div class="apvr-container flex flex-col gap-10 lg:gap-12">
-      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           eyebrow={insightsData.eyebrow}
           heading={insightsData.heading}
           supportingCopy={insightsData.supportingCopy}
         />
-
-        <a
-          href="/insights"
-          class="btn-secondary group shrink-0 self-start sm:self-end"
-        >
-          <span>All Insights</span>
-          <HiOutlineArrowRight
-            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </a>
+        <p class="text-[11px] font-medium text-muted">
+          Draft previews — full articles publish in Phase 2
+        </p>
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {visibleArticles.map((article) => (
-          <article class="card-surface card-surface-interactive group flex flex-col overflow-hidden">
+          <article class="card-surface flex flex-col overflow-hidden">
             <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)] p-4">
               <img
                 src={article.image}
@@ -47,7 +38,7 @@ const shouldRender = visibleArticles.length > 0;
                 height="400"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-contain transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
+                class="h-full w-full object-contain"
               />
               {article.isDraft && (
                 <span class="absolute top-3 left-3 rounded-full border border-border-token bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-muted">
@@ -64,10 +55,8 @@ const shouldRender = visibleArticles.length > 0;
                   <span>{article.readTime}</span>
                 </div>
 
-                <h3 class="type-card-h3 text-navy transition-colors group-hover:text-primary-hover">
-                  <a href={`/insights/${article.slug}`} class="focus-visible:outline-2 focus-visible:outline-primary">
-                    {article.title}
-                  </a>
+                <h3 class="type-card-h3 text-navy">
+                  {article.title}
                 </h3>
 
                 <p class="text-sm leading-relaxed text-body">
@@ -77,16 +66,7 @@ const shouldRender = visibleArticles.length > 0;
 
               <div class="flex items-center justify-between gap-2 border-t border-border-token pt-4">
                 <span class="type-meta text-muted">{article.publishDate}</span>
-                <a
-                  href={`/insights/${article.slug}`}
-                  class="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-semibold text-primary-hover transition-colors hover:text-navy"
-                >
-                  <span>Read Article</span>
-                  <HiOutlineArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
+                <span class="text-xs font-medium text-muted">Coming soon</span>
               </div>
             </div>
           </article>

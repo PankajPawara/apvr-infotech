@@ -142,7 +142,7 @@ export const aboutPreviewData = {
     'We engineer mobile applications focused on customer engagement and retention.',
     'We connect application engineering with reliable data pipelines and practical AI.',
   ],
-  cta: { label: 'About APVR', href: '/about' },
+  cta: { label: 'About APVR', href: '/#why-apvr' },
 };
 
 export const servicesData = {
@@ -237,7 +237,7 @@ export const problemsData = {
       title: 'Disconnected Data',
       description: 'Bring data from different systems into a reliable, usable foundation.',
       solutionLabel: 'Data Engineering & Integration',
-      href: '/services/data-engineering',
+      href: '/services#data-engineering',
       icon: 'unplug',
     },
     {
@@ -245,7 +245,7 @@ export const problemsData = {
       title: 'Unclear Performance',
       description: 'Create dashboards and KPIs that help teams understand what is happening.',
       solutionLabel: 'Data Analytics & BI',
-      href: '/services/data-analytics-bi',
+      href: '/services#data-analytics-bi',
       icon: 'line-chart',
     },
     {
@@ -253,7 +253,7 @@ export const problemsData = {
       title: 'Manual Workflows',
       description: 'Connect systems and automate repetitive processes where it makes business sense.',
       solutionLabel: 'Custom Software & Automation',
-      href: '/services/custom-software-saas',
+      href: '/services#custom-software-saas',
       icon: 'workflow',
     },
     {
@@ -261,7 +261,7 @@ export const problemsData = {
       title: 'Hard-to-Find Knowledge',
       description: 'Help teams search trusted internal information through secure AI-enabled experiences.',
       solutionLabel: 'Generative AI & RAG',
-      href: '/services/generative-ai',
+      href: '/services#generative-ai',
       icon: 'search-code',
     },
     {
@@ -269,7 +269,7 @@ export const problemsData = {
       title: 'Digital Product Limitations',
       description: 'Build or improve websites, apps and platforms around real user and business needs.',
       solutionLabel: 'Website, Mobile & SaaS Engineering',
-      href: '/services/website-development',
+      href: '/services#website-development',
       icon: 'layout-grid',
     },
   ] satisfies ProblemItem[],

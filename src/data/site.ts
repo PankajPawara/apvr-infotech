@@ -52,6 +52,10 @@ export const siteConfig = {
   },
 };
 
+/**
+ * Phase 1 routes point to live landing-page sections & /services anchors (zero 404s).
+ * Phase 2 flips these to /services/[slug], /about, /work, and /insights.
+ */
 export const serviceDropdownGroups: NavGroupItem[] = [
   {
     groupLabel: 'Data & Intelligence',
@@ -59,12 +63,12 @@ export const serviceDropdownGroups: NavGroupItem[] = [
       {
         label: 'Data Engineering',
         description: 'Pipelines, ETL/ELT, cloud warehouses & governance',
-        href: '/services/data-engineering',
+        href: '/services#data-engineering',
       },
       {
         label: 'Data Analytics & BI',
         description: 'KPI dashboards, SQL modelling & executive reporting',
-        href: '/services/data-analytics-bi',
+        href: '/services#data-analytics-bi',
       },
     ],
   },
@@ -74,12 +78,12 @@ export const serviceDropdownGroups: NavGroupItem[] = [
       {
         label: 'Generative AI',
         description: 'RAG knowledge assistants, copilots & LLM workflows',
-        href: '/services/generative-ai',
+        href: '/services#generative-ai',
       },
       {
         label: 'AI & Machine Learning',
         description: 'Forecasting, predictive models & MLOps deployment',
-        href: '/services/ai-machine-learning',
+        href: '/services#ai-machine-learning',
       },
     ],
   },
@@ -89,17 +93,17 @@ export const serviceDropdownGroups: NavGroupItem[] = [
       {
         label: 'Website Development',
         description: 'Responsive websites built for trust and conversion',
-        href: '/services/website-development',
+        href: '/services#website-development',
       },
       {
         label: 'Mobile Apps',
         description: 'Customer-focused Android & iOS applications',
-        href: '/services/mobile-app-development',
+        href: '/services#mobile-app-development',
       },
       {
         label: 'Custom Software & SaaS',
         description: 'Scalable platforms, portals & API integrations',
-        href: '/services/custom-software-saas',
+        href: '/services#custom-software-saas',
       },
     ],
   },
@@ -107,32 +111,32 @@ export const serviceDropdownGroups: NavGroupItem[] = [
 
 export const primaryNavigation: NavLinkItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'About', href: '/#about' },
   {
     label: 'Services',
     href: '/services',
     groups: serviceDropdownGroups,
     children: serviceDropdownGroups.flatMap((group) => group.items),
   },
-  { label: 'Our Work', href: '/work' },
-  { label: 'Insights', href: '/insights' },
+  { label: 'Our Work', href: '/#work' },
+  { label: 'Insights', href: '/#insights' },
   { label: 'Contact', href: '/contact' },
 ];
 
 export const footerCompanyLinks = [
   { label: 'Home', href: '/' },
-  { label: 'About APVR', href: '/about' },
-  { label: 'Our Work', href: '/work' },
-  { label: 'Insights', href: '/insights' },
+  { label: 'About APVR', href: '/#about' },
+  { label: 'Our Work', href: '/#work' },
+  { label: 'Insights', href: '/#insights' },
   { label: 'Contact Us', href: '/contact' },
 ];
 
 export const footerServiceLinks = [
-  { label: 'Data Engineering', href: '/services/data-engineering' },
-  { label: 'Data Analytics & BI', href: '/services/data-analytics-bi' },
-  { label: 'Generative AI', href: '/services/generative-ai' },
-  { label: 'AI & Machine Learning', href: '/services/ai-machine-learning' },
-  { label: 'Website Development', href: '/services/website-development' },
-  { label: 'Mobile App Development', href: '/services/mobile-app-development' },
-  { label: 'Custom Software & SaaS', href: '/services/custom-software-saas' },
+  { label: 'Data Engineering', href: '/services#data-engineering' },
+  { label: 'Data Analytics & BI', href: '/services#data-analytics-bi' },
+  { label: 'Generative AI', href: '/services#generative-ai' },
+  { label: 'AI & Machine Learning', href: '/services#ai-machine-learning' },
+  { label: 'Website Development', href: '/services#website-development' },
+  { label: 'Mobile App Development', href: '/services#mobile-app-development' },
+  { label: 'Custom Software & SaaS', href: '/services#custom-software-saas' },
 ];
