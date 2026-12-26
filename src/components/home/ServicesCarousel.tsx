@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   HiOutlineArrowRight,
   HiOutlineChartBarSquare,
@@ -41,158 +41,230 @@ function getVisibleCount(width: number): number {
 
 /**
  * Un-grouped Services Carousel:
+ * - Native smooth horizontal side-scrolling with scroll-snap (touch swipe, trackpad, keyboard, arrows, dots).
  * - Pure CSS responsive slide widths (`1` mobile, `2` tablet, `3` desktop) — zero SSR squeeze!
- * - Circular edge-straddling Prev/Next buttons disabled strictly at start/end.
- * - Centered dotted pagination indicator below the cards.
+ * - Circular edge-straddling Prev/Next buttons hide automatically when nothing remains on that side.
+ * - Centered dotted pagination indicator below the cards (hidden when all fit on screen).
  */
 export default function ServicesCarousel() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
   const [visibleCount, setVisibleCount] = useState(1);
-  const [startIndex, setStartIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
 
-  useEffect(() => {
-    const syncViewport = () => {
-      const nextVisible = getVisibleCount(window.innerWidth);
-      setVisibleCount(nextVisible);
-      setStartIndex((prev) => Math.min(prev, Math.max(0, ALL_SERVICES.length - nextVisible)));
-    };
+  const syncScrollState = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const nextVisible = getVisibleCount(window.innerWidth);
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const maxIdx = Math.max(0, ALL_SERVICES.length - nextVisible);
+    const stepWidth = nextVisible > 0 ? el.clientWidth / nextVisible : el.clientWidth;
+    const computedIdx = stepWidth > 0 ? Math.round(el.scrollLeft / stepWidth) : 0;
 
-    syncViewport();
-    window.addEventListener('resize', syncViewport, { passive: true });
-    return () => window.removeEventListener('resize', syncViewport);
+    setVisibleCount(nextVisible);
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft < maxScroll - 4);
+    setActiveIndex(Math.min(Math.max(0, computedIdx), maxIdx));
   }, []);
 
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    syncScrollState();
+
+    const handleScroll = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        syncScrollState();
+      });
+    };
+
+    el.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', syncScrollState, { passive: true });
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(syncScrollState);
+      ro.observe(el);
+    }
+
+    return () => {
+      el.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', syncScrollState);
+      ro?.disconnect();
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [syncScrollState]);
+
   const maxIndex = Math.max(0, ALL_SERVICES.length - visibleCount);
-  const clampedIndex = Math.min(startIndex, maxIndex);
-  const isAtStart = clampedIndex === 0;
-  const isAtEnd = clampedIndex >= maxIndex;
   const pageCount = maxIndex + 1;
 
-  const handlePrev = () => setStartIndex((prev) => Math.max(0, prev - 1));
-  const handleNext = () => setStartIndex((prev) => Math.min(maxIndex, prev + 1));
+  const scrollToSlide = (targetIndex: number) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const clamped = Math.min(Math.max(0, targetIndex), maxIndex);
+    const stepWidth = visibleCount > 0 ? el.clientWidth / visibleCount : el.clientWidth;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    setActiveIndex(clamped);
+    el.scrollTo({
+      left: clamped * stepWidth,
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+  };
+
+  const handlePrev = () => scrollToSlide(activeIndex - 1);
+  const handleNext = () => scrollToSlide(activeIndex + 1);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'ArrowLeft' && canPrev) {
+      event.preventDefault();
+      handlePrev();
+    } else if (event.key === 'ArrowRight' && canNext) {
+      event.preventDefault();
+      handleNext();
+    }
+  };
 
   return (
     <AnimatedContent distance={26} duration={0.6} delay={0.05}>
       <div>
-      <div className="relative">
-        <button
-          type="button"
-          onClick={handlePrev}
-          disabled={isAtStart}
-          aria-label="Previous services"
-          className="absolute top-[100px] left-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-muted disabled:opacity-45 disabled:hover:border-border-default disabled:hover:bg-white/90 disabled:hover:text-muted md:top-1/2 md:left-0 md:-translate-x-1/2"
-        >
-          <HiOutlineChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
+        <div className="relative">
+          {canPrev && (
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous services"
+              className="absolute top-[100px] left-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:top-1/2 md:left-0 md:-translate-x-1/2"
+            >
+              <HiOutlineChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
 
-        <button
-          type="button"
-          onClick={handleNext}
-          disabled={isAtEnd}
-          aria-label="Next services"
-          className="absolute top-[100px] right-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-muted disabled:opacity-45 disabled:hover:border-border-default disabled:hover:bg-white/90 disabled:hover:text-muted md:top-1/2 md:right-0 md:translate-x-1/2"
-        >
-          <HiOutlineChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
+          {canNext && (
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next services"
+              className="absolute top-[100px] right-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:top-1/2 md:right-0 md:translate-x-1/2"
+            >
+              <HiOutlineChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
 
-        <div className="-mx-2.5 overflow-hidden py-1">
           <div
-            className="apvr-carousel-track"
-            style={{ '--slide-index': clampedIndex } as React.CSSProperties}
+            ref={scrollerRef}
+            onKeyDown={handleKeyDown}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="APVR Infotech services carousel"
+            tabIndex={0}
+            className="apvr-carousel-scroller -mx-2.5 py-1 focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            {ALL_SERVICES.map((card) => {
-              const Icon = iconMap[card.icon];
-              return (
-                <div key={card.title} className="apvr-carousel-slide">
-                  <article className="card-surface card-surface-interactive group flex w-full flex-col overflow-hidden">
-                    <div
-                      className={`relative aspect-[16/10] w-full overflow-hidden border-b border-navy/20 bg-navy ${
-                        card.imageFit === 'cover' ? 'p-0' : 'p-4'
-                      }`}
-                    >
-                      <img
-                        src={card.image}
-                        alt={card.imageAlt}
-                        width="560"
-                        height="350"
-                        loading="eager"
-                        decoding="async"
-                        className={`relative z-10 h-full w-full transition-transform duration-300 ease-out ${
-                          card.imageFit === 'cover'
-                            ? 'object-cover group-hover:scale-[1.03]'
-                            : 'object-contain group-hover:-translate-y-0.5'
+            <div className="apvr-carousel-track">
+              {ALL_SERVICES.map((card) => {
+                const Icon = iconMap[card.icon];
+                return (
+                  <div key={card.title} className="apvr-carousel-slide">
+                    <article className="card-surface card-surface-interactive group flex w-full flex-col overflow-hidden">
+                      <div
+                        className={`relative aspect-[16/10] w-full overflow-hidden border-b border-navy/20 bg-navy ${
+                          card.imageFit === 'cover' ? 'p-0' : 'p-4'
                         }`}
-                      />
-                    </div>
+                      >
+                        <img
+                          src={card.image}
+                          alt={card.imageAlt}
+                          width="560"
+                          height="350"
+                          loading="eager"
+                          decoding="async"
+                          className={`relative z-10 h-full w-full transition-transform duration-300 ease-out ${
+                            card.imageFit === 'cover'
+                              ? 'object-cover group-hover:scale-[1.03]'
+                              : 'object-contain group-hover:-translate-y-0.5'
+                          }`}
+                        />
+                      </div>
 
-                    <div className="flex flex-1 flex-col justify-between gap-5 p-6">
-                      <div className="space-y-3">
-                        <p className="type-label text-primary-hover">{card.groupLabel}</p>
+                      <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+                        <div className="space-y-3">
+                          <p className="type-label text-primary-hover">{card.groupLabel}</p>
 
-                        <div className="flex items-center gap-2.5">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-soft text-primary-hover transition-colors duration-200 group-hover:bg-primary group-hover:text-white">
-                            <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                          </span>
-                          <h3 className="type-card-h3 text-navy">{card.title}</h3>
+                          <div className="flex items-center gap-2.5">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-soft text-primary-hover transition-colors duration-200 group-hover:bg-primary group-hover:text-white">
+                              <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                            </span>
+                            <h3 className="type-card-h3 text-navy">{card.title}</h3>
+                          </div>
+
+                          <p className="text-sm leading-relaxed text-body">
+                            {card.description}
+                          </p>
                         </div>
 
-                        <p className="text-sm leading-relaxed text-body">
-                          {card.description}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border-token pt-4">
-                        <a
-                          href={card.href}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary-hover transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                        >
-                          <span>{card.ctaLabel}</span>
-                          <HiOutlineArrowRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
-                        </a>
-
-                        {card.secondaryHref && (
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border-token pt-4">
                           <a
-                            href={card.secondaryHref}
-                            className="inline-flex min-h-[36px] items-center text-xs font-medium text-muted underline underline-offset-2 transition-colors hover:text-primary-hover"
+                            href={card.href}
+                            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary-hover transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                           >
-                            Mobile Apps
+                            <span>{card.ctaLabel}</span>
+                            <HiOutlineArrowRight
+                              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
                           </a>
-                        )}
+
+                          {card.secondaryHref && (
+                            <a
+                              href={card.secondaryHref}
+                              className="inline-flex min-h-[36px] items-center text-xs font-medium text-muted underline underline-offset-2 transition-colors hover:text-primary-hover"
+                            >
+                              Mobile Apps
+                            </a>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Centered dotted pagination indicator below the cards (hidden when all fit on screen) */}
+        {pageCount > 1 && (
+          <div
+            className="mt-6 flex items-center justify-center gap-2"
+            role="tablist"
+            aria-label="Services slide pagination"
+          >
+            {Array.from({ length: pageCount }).map((_, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Go to services slide ${idx + 1}`}
+                  onClick={() => scrollToSlide(idx)}
+                  className={`h-2.5 rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    active ? 'w-7 bg-primary' : 'w-2.5 bg-border-strong hover:bg-primary/50'
+                  }`}
+                />
               );
             })}
           </div>
-        </div>
-      </div>
-
-      {/* Centered dotted pagination indicator below the cards */}
-      <div
-        className="mt-6 flex items-center justify-center gap-2"
-        role="tablist"
-        aria-label="Services slide pagination"
-      >
-        {Array.from({ length: pageCount }).map((_, idx) => {
-          const active = idx === clampedIndex;
-          return (
-            <button
-              key={idx}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              aria-label={`Go to services slide ${idx + 1}`}
-              onClick={() => setStartIndex(idx)}
-              className={`h-2.5 rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                active ? 'w-7 bg-primary' : 'w-2.5 bg-border-strong hover:bg-primary/50'
-              }`}
-            />
-          );
-        })}
-      </div>
+        )}
       </div>
     </AnimatedContent>
   );

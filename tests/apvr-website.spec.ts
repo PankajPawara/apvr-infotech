@@ -38,7 +38,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     });
     expect(orderValid).toBe(true);
 
-    // Separate un-grouped Services carousel: 6 cards, 3 visible default, Prev disabled at start / Next disables at end
+    // Separate un-grouped Services carousel: smooth side-scrolling + arrows hidden when nothing remains on either side
     const serviceTitles = await page.locator('#services h3').allTextContents();
     expect(serviceTitles).toEqual([
       'Data Engineering',
@@ -48,30 +48,50 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
       'Website & Mobile Development',
       'Custom Software & SaaS',
     ]);
+    const servicesScroller = page.locator('#services .apvr-carousel-scroller');
     const prevBtn = page.getByRole('button', { name: 'Previous services' });
     const nextBtn = page.getByRole('button', { name: 'Next services' });
     await page.locator('#services').scrollIntoViewIfNeeded();
-    await expect(prevBtn).toBeDisabled();
-    await expect(nextBtn).toBeEnabled();
+    await expect(prevBtn).toHaveCount(0);
+    await expect(nextBtn).toBeVisible();
+
+    const maxServiceScroll = await servicesScroller.evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(maxServiceScroll).toBeGreaterThan(200);
+
+    // Smooth-scroll forward one slide -> Previous appears
     await nextBtn.click();
-    await expect(prevBtn).toBeEnabled();
-    await nextBtn.click();
-    await nextBtn.click();
-    await expect(nextBtn).toBeDisabled();
-    await prevBtn.click();
-    await prevBtn.click();
-    await prevBtn.click();
-    await expect(prevBtn).toBeDisabled();
+    await expect(prevBtn).toBeVisible();
+    await expect
+      .poll(() => servicesScroller.evaluate((el) => el.scrollLeft))
+      .toBeGreaterThan(100);
+
+    // Jump smoothly to the end -> Next hides completely, Previous remains visible
+    await servicesScroller.evaluate((el) => {
+      el.scrollTo({ left: el.scrollWidth, behavior: 'instant' });
+    });
+    await expect(nextBtn).toHaveCount(0);
+    await expect(prevBtn).toBeVisible();
+
+    // Jump back to start -> Previous hides completely, Next reappears
+    await servicesScroller.evaluate((el) => {
+      el.scrollTo({ left: 0, behavior: 'instant' });
+    });
+    await expect(prevBtn).toHaveCount(0);
+    await expect(nextBtn).toBeVisible();
     await expect(page.getByRole('tablist', { name: 'Services slide pagination' })).toBeVisible();
 
-    // Selected Work carousel controls present; scroll into view to trigger hydration before checking dots
+    // Selected Work carousel: hide arrows & dots whenever all items fit on screen
     await page.locator('#work').scrollIntoViewIfNeeded();
-    await expect(page.getByRole('button', { name: 'Previous selected work' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Next selected work' })).toBeVisible();
+    const prevWorkBtn = page.getByRole('button', { name: 'Previous selected work' });
+    const nextWorkBtn = page.getByRole('button', { name: 'Next selected work' });
     const workDots = page.getByRole('tablist', { name: 'Selected work slide pagination' });
     if (isMobile) {
+      await expect(prevWorkBtn).toHaveCount(0);
+      await expect(nextWorkBtn).toBeVisible();
       await expect(workDots).toBeVisible();
     } else {
+      await expect(prevWorkBtn).toHaveCount(0);
+      await expect(nextWorkBtn).toHaveCount(0);
       await expect(workDots).toHaveCount(0);
     }
 
