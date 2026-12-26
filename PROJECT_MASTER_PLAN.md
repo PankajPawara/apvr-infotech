@@ -3,9 +3,9 @@
 > **Document Type:** Consolidated Project Requirements (SRS), Locked Design System, Development Specification, Change Requests, Gap Audit & Step-by-Step Execution Plan  
 > **Client / Brand:** APVR Infotech (`BUILD. SCALE. EVOLVE.`)  
 > **Repository Root:** `D:\DKHUB PROJECTS\APVR-INFOTECH`  
-> **Document Version:** `v2.2.0` *(All `D1–D9` and `Q1–Q6` resolved & signed off 26 Dec 2026)*  
+> **Document Version:** `v2.3.0` *(All decisions, tech list, `motion` icons & `wa.me` QR confirmed 26 Dec 2026)*  
 > **Updated Date:** 26 December 2026  
-> **Current Phase:** **Planning Complete — Ready for Chunk 1 (Awaiting explicit user signal to begin coding)**
+> **Current Phase:** **Chunk 1 — Foundation, Tokens, Schemas & WhatsApp QR (`feat/v2-redesign`)**
 
 ---
 
@@ -55,9 +55,9 @@ This plan consolidates the **three supplied handoff PDFs (68 pages total)** plus
 | **D8 / Q2** | **Logo SVG & Insights Links** | Keep `.webp` logos until APVR supplies official **SVG logo**. Remove all `/contact?topic=...` links from Insights; **wire Insights cards to real local `/insights/[slug]` draft article routes (`isDraft: true`, excluded from production/sitemap when `PUBLISH_ONLY_VERIFIED=true`)**. | — | **LOCKED** |
 | **D9** | **Git Snapshot** | Pre-v2 code + untracked files safely committed in **`e9f882a`** on `main`. | — | **DONE** |
 | **Q3** | **Section Order & TechMarquee** | Move **`ProofStrip` → `#03`** (compact strip under Hero, auto-collapses when empty). Move **`TechMarquee` → `#10`**, **keeping the existing moving logo marquee (`LogoLoop`)** instead of rebuilding into a static 6-group grid. Proposed draft of 6 tech groups documented in Section 5.2 for APVR review. | **CR-05** | **LOCKED** |
-| **Q4** | **Icons, Deps & Hosting** | Keep **`react-icons`** for now (subtle CSS/Motion hover micro-animations where helpful, respecting `prefers-reduced-motion`). Target host: **Firebase Hosting + Cloud Functions** (for `/api/contact`). Approved additions in Chunks 1 & 7: **`vitest`**, **`react-hook-form`**, **`resend`**. | — | **LOCKED** |
+| **Q4** | **Icons, Deps & Hosting** | Keep **`react-icons`** enhanced with **`motion`** hover/focus micro-animations (zero extra icon runtime bloat; respects `prefers-reduced-motion`). Target host: **Firebase Hosting + Cloud Functions** (for `/api/contact`). Approved additions in Chunks 1 & 7: **`vitest`**, **`react-hook-form`**, **`resend`**. | — | **LOCKED** |
 | **Q5** | **`service-genai.webp` & Heavy Effects** | **Keep `service-genai.webp` as-is for local preview**; **add mandatory pre-production reminder** to replace the visual & its *"multimodal brain"* alt text. | — | **LOCKED** |
-| **Q6** | **Final CTA & WhatsApp QR** | Remove the second `Chat on WhatsApp` button and extra dark pill strip from **`FinalCTA`** (**1 primary CTA: `Discuss Your Project`**). Place **WhatsApp direct link + scannable local vector SVG QR code** on **`/contact`** and in **`Footer`**, directly opening WhatsApp chat. *(Recommend confirming direct `https://wa.me/918866848430` vs. third-party `wa.link/8841m1` shortlink before production.)* | — | **LOCKED** |
+| **Q6** | **Final CTA & WhatsApp QR** | Remove the second `Chat on WhatsApp` button and extra dark pill strip from **`FinalCTA`** (**1 primary CTA: `Discuss Your Project`**). Place **WhatsApp direct link + scannable local vector SVG QR code** (`https://wa.me/918866848430` with pre-filled greeting) on **`/contact`** and in **`Footer`**. | — | **LOCKED** |
 
 ---
 
@@ -123,17 +123,17 @@ Use **semantic tokens** (`tokens.css`) so `:root` holds the locked Light-first +
 | **14 / SEC-14** | **Final CTA** | Light / Soft Highlight Band | H2: `Have a Data, AI or Digital Product Challenge?` Approved body. **1 primary CTA**: `Discuss Your Project` → `/contact`. **Remove WhatsApp button & extra dark pill strip.** | Always rendered. |
 | **15 / SEC-15** | **Footer** | **Deep Navy `#0B1E3A`** | 4 clear link/contact groups desktop, stacked mobile; logo (`.webp` until SVG arrives), exact summary, real route links, verified contacts, **WhatsApp link + compact scannable local SVG QR code**, official socials, Privacy, Terms, copyright. | Always rendered. |
 
-### 5.2 Proposed Draft: 6 Technology Capability Groups *(Review Before Production!)*
-Extracted from your existing `src/components/home/techIcons.ts` for technical leadership verification (**approve, trim, or edit any item** — do **not** claim tools the delivery team cannot genuinely support today):
+### 5.2 Confirmed 6 Technology Capability Groups *(Approved by APVR 26 Dec 2026)*
+All 6 capability groups below were reviewed and confirmed by APVR for `TechMarquee` (`#10`), `/services/*`, and future `/technologies`:
 
-| Capability Group | Proposed Draft Technologies *(Review Required)* | Keep / Trim? |
+| Capability Group | Confirmed Technologies | Status |
 |---|---|---|
-| **1. Data Engineering** | Python, SQL, PostgreSQL, Apache Airflow, dbt, Snowflake, BigQuery, Parquet / Iceberg | *Review Snowflake / Airflow / Iceberg* |
-| **2. Analytics & BI** | Power BI, Looker Studio, Metabase, SQL Modelling, GA4 Telemetry, KPI Governance | *Review Looker Studio / Metabase* |
-| **3. AI & ML** | OpenAI / Gemini APIs, RAG Architectures, Vector Search, Structured Outputs, Prompt Evals, Scikit-Learn | *Review Scikit-Learn / Vector Search* |
-| **4. Cloud & DevOps** | Firebase, Cloudflare, AWS / GCP, Docker, GitHub Actions, Playwright QA | *Review AWS / GCP / Docker* |
-| **5. Application Engineering** | Astro, React, Next.js, TypeScript, Tailwind CSS, Node.js, React Native / Flutter | *Review Next.js / React Native / Flutter* |
-| **6. Integration & APIs** | REST APIs, Webhooks, Zod Validation, Resend / SMTP, Shopify / WooCommerce, Stripe / Razorpay | *Review Shopify / WooCommerce / Stripe* |
+| **1. Data Engineering** | Python, SQL, PostgreSQL, Apache Airflow, dbt, Snowflake, BigQuery, Parquet / Iceberg | **CONFIRMED** |
+| **2. Analytics & BI** | Power BI, Looker Studio, Metabase, SQL Modelling, GA4 Telemetry, KPI Governance | **CONFIRMED** |
+| **3. AI & ML** | OpenAI / Gemini APIs, RAG Architectures, Vector Search, Structured Outputs, Prompt Evals, Scikit-Learn | **CONFIRMED** |
+| **4. Cloud & DevOps** | Firebase, Cloudflare, AWS / GCP, Docker, GitHub Actions, Playwright QA | **CONFIRMED** |
+| **5. Application Engineering** | Astro, React, Next.js, TypeScript, Tailwind CSS, Node.js, React Native / Flutter | **CONFIRMED** |
+| **6. Integration & APIs** | REST APIs, Webhooks, Zod Validation, Resend / SMTP, Shopify / WooCommerce, Stripe / Razorpay | **CONFIRMED** |
 
 > *(Once verified, `TechMarquee` will showcase the approved list cleanly in motion at position `#10`, and the same verified list feeds `/services/*` and the future `/technologies` page.)*
 
@@ -168,7 +168,7 @@ Powered by **Astro Content Collections** (`src/content/`):
   - Generate a **local, self-hosted crisp vector SVG QR code** (`public/images/whatsapp-qr.svg` — **never** depend on a third-party runtime QR API!).
   - Place on **`/contact`** (prominent desktop scan card + mobile direct tap button) and compactly in **`Footer`**.
   - Include clear accessible `alt` / `aria-label` (e.g., *"Scan to start a WhatsApp chat with APVR Infotech"*) + visible fallback button link.
-  - **Recommendation:** Confirm encoding direct official URL **`https://wa.me/918866848430`** (permanent, owned) rather than third-party shortlink `https://wa.link/8841m1` (can break/expire).
+  - **Confirmed URL:** Permanent direct official link **`https://wa.me/918866848430?text=Hi%20APVR%20Infotech%2C%20I%27d%20like%20to%20discuss%20a%20project.`** (no third-party shortlink dependency).
 
 ---
 
@@ -198,9 +198,9 @@ Before ANY production deploy to Firebase Hosting, we MUST review and clear every
 - [ ] **`SelectedWork` (`Oxford School`, `Yashvi Jewelers`, `Max Healthcare`, `Solaric Innovators`):** Confirm written client permission & real images — **or remove / keep only labeled `Concept Demonstration` cards**.
 - [ ] **`service-genai.webp` (Q5):** **Replace temporary visual and its *"multimodal brain"* alt text** with a clean citation-backed knowledge-assistant UI visual.
 - [ ] **`InsightsPreview` & `/insights/[slug]`:** Replace all `isDraft: true` entries with real published articles (real author, date, sources) — **or remove entire section**.
-- [ ] **`TechMarquee` Technology Draft (Section 5.2):** Confirm every shown logo/technology is genuinely supported by APVR's delivery team today.
+- [x] **TechMarquee 6-Group Technology List (Section 5.2):** Confirmed by APVR on 26 Dec 2026.
 - [ ] **Official SVG Logo:** Swap `apvr-logo-blue.webp` / `apvr-logo-white.webp` once APVR supplies vector SVG assets.
-- [ ] **WhatsApp QR Target:** Verify QR code encodes final official link (`https://wa.me/918866848430` recommended over third-party `wa.link/8841m1`) and test-scan on iOS & Android.
+- [ ] **WhatsApp QR Scan Test:** Test-scan local `public/images/whatsapp-qr.svg` (`https://wa.me/918866848430` + pre-filled greeting) on iOS & Android prior to production launch.
 - [ ] **Legal & Contact:** Verify `Privacy Policy`, `Terms`, office address, phone, email, social URLs, canonical domain (`www` vs apex).
 - [ ] **Firebase & Secrets:** Configure live `Resend` sender DNS, `Cloudflare Turnstile` keys, and Firebase Functions environment secrets.
 - [ ] **Empty-Section Collapse Check:** Run build with `PUBLISH_ONLY_VERIFIED=true` and confirm zero blank whitespace when conditional sections are empty.

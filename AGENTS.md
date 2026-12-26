@@ -1,7 +1,7 @@
 ﻿# APVR Infotech — AI & Developer Rules
 
-> **Updated:** 26 December 2026 (aligned with the Final Locked Homepage Design Handoff, Homepage Development Handoff, Final Website Development & Coding Specification, Homepage Final UI Execution Specification v3.0, and **all APVR Decisions `D1–D9` + `Q1–Q6` signed off**).  
-> **Status:** Planning complete (`PROJECT_MASTER_PLAN.md` v2.2.0). **Hold v2 coding until APVR gives the explicit green light to begin Chunk 1.**
+> **Updated:** 26 December 2026 (aligned with the Final Locked Homepage Design Handoff, Homepage Development Handoff, Final Website Development & Coding Specification, Homepage Final UI Execution Specification v3.0, and **all APVR Decisions `D1–D9` + `Q1–Q6` + Chunk 1 confirmations signed off**).  
+> **Status:** Active Development — **`feat/v2-redesign` (Chunk 1: Foundation, Tokens, Schemas & WhatsApp QR)**.
 
 ---
 
@@ -116,7 +116,7 @@ Pause and ask APVR for a decision whenever:
 - **Canvas & Grid:** `1440px` primary desktop, `1200px` max content width centered; gutters `~120px` (1440) / `40–48px` (1280) / `32px` (tablet) / `20px` (mobile); `12` cols desktop / `8` tablet / `4` mobile; gaps `20–24px` desktop / `16px` mobile.
 - **Spacing & Radii (8px rhythm):** Section spacing `96px` desktop / `72px` tablet / `56px` mobile; card padding `28–32px` desktop / `20–24px` mobile; card radius `12–16px` (one consistent family).
 - **Controls:** Buttons `48px` height, `8px` radius, `20–24px` horizontal padding; Inputs `52px` height; Textarea min `140px`.
-- **Icons:** One consistent line icon family (`20px`/`24px`, consistent stroke weight).
+- **Icons:** One consistent line icon family (`20px`/`24px`, consistent stroke weight) via **`react-icons`**, enhanced with restrained **`motion` / CSS hover micro-animations** (respecting `prefers-reduced-motion`, zero constant looping).
 - **Touch targets:** Aim for at least `44×44px`.
 
 ### Visual & Art Direction Restrictions
