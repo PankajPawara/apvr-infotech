@@ -141,7 +141,7 @@ Pause and ask APVR for a decision whenever:
   - **Expanded SEO/AEO/GEO Phase (`~56` routes total, flexible):** Expand with specialized sub-service pages, `/industries/*`, `/process`, `/technologies`, and `/readiness-checklist` as approved content is ready.
 - **No Figma Wait Override (Change Request CR-03 — Decision D4):** APVR authorized implementing directly from the consolidated written specifications without waiting for a revised Figma prototype. Document any visual ambiguity and confirm with APVR before coding.
 - **No duplicate/thin service pages:** Each service route needs unique approved copy and service-specific visuals.
-- **Contact Form:** Shared client+server `Zod` schema (server is authoritative), Cloudflare Turnstile server-side verification, IP rate limiting + payload size cap, server-side email delivery (Resend or approved equivalent), no secrets in client bundle, accessible loading/success/error states, duplicate-submit lock.
+- **Contact Form & Email Rate Limiting:** Shared client+server `Zod` schema (server is authoritative), Cloudflare Turnstile server-side verification, **multi-layer rate limiting** (per-IP burst limit, per-email cooldown, and a **global daily email cap** `CONTACT_DAILY_EMAIL_CAP` backed by persistent atomic storage to prevent spam and protect paid Resend quotas), payload size cap, server-side email delivery (Resend), no secrets in client bundle, accessible loading/success/error states, duplicate-submit lock.
 - **Assets:** Store approved assets locally (or approved CDN); prefer AVIF/WebP for raster and SVG for clean vector diagrams; explicit `width`/`height`/aspect ratio to prevent CLS; eager/high-priority hero media, lazy below-fold; maintain an asset register (`filename`, `section`, `variant`, `dimensions`, `format`, `alt`, `source/licence`, `approval`, `decorative`).
 - **SEO & Analytics:** Unique `<title>`, `<meta name="description">`, canonical URL, Open Graph, XML sitemap, `robots.txt` (noindex preview/staging), accurate `Organization`/`WebSite`/`Article` JSON-LD (never fake `Review`/`AggregateRating`), consent-safe analytics with **zero PII** in event parameters.
 - **No unused files, experimental code, or temporary debug statements.**
@@ -179,6 +179,7 @@ Pause and ask APVR for a decision whenever:
 ## 10. Git Safety, Approvals & Documentation
 
 - Never commit `node_modules`, build output, `.env`/secrets, or generated test reports.
+- **Never commit or push automatically.** After finishing a chunk or change, leave files uncommitted so APVR can inspect and test them first — **commit only after explicit user confirmation** (and never push to GitHub/remote without explicit approval).
 - Keep `package-lock.json` synchronized with dependency changes; do not overwrite unrelated user changes.
 - Use feature branches, PRs, and meaningful commit messages.
 - **Never perform without explicit APVR approval:** deploying to production, publishing production changes, changing DNS/hosting/production services, purchasing paid services, or irreversible operations.

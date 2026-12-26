@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   HiOutlineArrowRight,
@@ -6,62 +6,58 @@ import {
   HiOutlineChevronDown,
   HiOutlineXMark,
 } from 'react-icons/hi2';
-import { primaryNavigation, siteConfig } from '../../data/site';
-import {
-  navigateToLandingSection,
-  useSectionNavigation,
-} from '../../lib/sectionNavigation';
-import { MOTION_EASE_CONTROL } from '../motion/motionConfig';
-import GooeyNav, { type GooeyNavItem } from '../ui/GooeyNav';
+import { primaryNavigation, serviceDropdownGroups, siteConfig } from '../../data/site';
 
 interface HeaderNavProps {
   currentPath: string;
 }
 
-const hrefToLandingSectionId = (href: string): string | null => {
-  if (href === '/') return 'home';
-  if (href.startsWith('/#')) return href.slice(2);
-  return null;
+const normalizePath = (path: string) => {
+  if (!path || path === '/') return '/';
+  return path.replace(/\/+$/, '');
 };
 
 export default function HeaderNav({ currentPath }: HeaderNavProps) {
-  const { isHome, activeNavHref } = useSectionNavigation(currentPath);
-
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
+  const [activePath, setActivePath] = useState(() => normalizePath(currentPath));
 
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeTimeoutRef = useRef<number | null>(null);
   const hoverOpenedAtRef = useRef<number>(0);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
   const dropdownId = useId();
   const mobileMenuId = useId();
 
   useEffect(() => {
-    setHydrated(true);
-
-    const closeMenusOnRoute = () => {
+    const syncPath = () => {
+      setActivePath(normalizePath(window.location.pathname));
       setDropdownOpen(false);
       setMobileOpen(false);
       setMobileServicesOpen(false);
     };
 
-    document.addEventListener('astro:after-swap', closeMenusOnRoute);
-    document.addEventListener('astro:page-load', closeMenusOnRoute);
-    window.addEventListener('popstate', closeMenusOnRoute);
+    syncPath();
+    document.addEventListener('astro:after-swap', syncPath);
+    document.addEventListener('astro:page-load', syncPath);
+    window.addEventListener('popstate', syncPath);
     return () => {
-      document.removeEventListener('astro:after-swap', closeMenusOnRoute);
-      document.removeEventListener('astro:page-load', closeMenusOnRoute);
-      window.removeEventListener('popstate', closeMenusOnRoute);
+      document.removeEventListener('astro:after-swap', syncPath);
+      document.removeEventListener('astro:page-load', syncPath);
+      window.removeEventListener('popstate', syncPath);
     };
   }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setDropdownOpen(false);
+        if (dropdownOpen) {
+          setDropdownOpen(false);
+          triggerRef.current?.focus();
+        }
         if (mobileOpen) {
           setMobileOpen(false);
           menuButtonRef.current?.focus();
@@ -69,7 +65,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
       }
     };
 
-    const handleClickOutside = (event: MouseEvent | globalThis.MouseEvent) => {
+    const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setDropdownOpen(false);
       }
@@ -82,7 +78,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
       document.removeEventListener('mousedown', handleClickOutside);
       if (closeTimeoutRef.current) window.clearTimeout(closeTimeoutRef.current);
     };
-  }, [mobileOpen]);
+  }, [dropdownOpen, mobileOpen]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
@@ -91,168 +87,183 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
     };
   }, [mobileOpen]);
 
+  const isRouteActive = (href: string) => {
+    const normalized = normalizePath(href);
+    if (normalized === '/') return activePath === '/';
+    return activePath === normalized || activePath.startsWith(`${normalized}/`);
+  };
+
   const openDropdownByHover = () => {
     if (closeTimeoutRef.current) window.clearTimeout(closeTimeoutRef.current);
     hoverOpenedAtRef.current = Date.now();
     setDropdownOpen(true);
   };
 
-  const handleServicesButtonClick = () => {
-    if (Date.now() - hoverOpenedAtRef.current < 400) {
+  const scheduleCloseDropdown = () => {
+    if (closeTimeoutRef.current) window.clearTimeout(closeTimeoutRef.current);
+    closeTimeoutRef.current = window.setTimeout(() => {
+      hoverOpenedAtRef.current = 0;
+      setDropdownOpen(false);
+    }, 150);
+  };
+
+  const handleServicesClick = () => {
+    if (Date.now() - hoverOpenedAtRef.current < 350) {
       setDropdownOpen(true);
       return;
     }
     setDropdownOpen((prev) => !prev);
   };
 
-  const scheduleCloseDropdown = () => {
-    closeTimeoutRef.current = window.setTimeout(() => {
-      hoverOpenedAtRef.current = 0;
-      setDropdownOpen(false);
-    }, 140);
-  };
+  return (
+    <MotionConfig reducedMotion="user">
+      {/* Desktop Navigation */}
+      <nav
+        aria-label="Primary navigation"
+        className="gooey-nav-root hidden lg:flex items-center gap-1"
+      >
+        {primaryNavigation.map((item) => {
+          const active = isRouteActive(item.href);
 
-  const handleNavClick = (event: MouseEvent<HTMLElement>, href: string) => {
-    const sectionId = isHome ? hrefToLandingSectionId(href) : null;
-    if (sectionId) {
-      event.preventDefault();
-      navigateToLandingSection(sectionId);
-      setMobileOpen(false);
-    }
-  };
+          if (item.groups) {
+            return (
+              <div
+                key={item.label}
+                ref={dropdownRef}
+                className="relative"
+                onMouseEnter={openDropdownByHover}
+                onMouseLeave={scheduleCloseDropdown}
+              >
+                <button
+                  ref={triggerRef}
+                  type="button"
+                  aria-expanded={dropdownOpen}
+                  aria-controls={dropdownId}
+                  onClick={handleServicesClick}
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    active || dropdownOpen
+                      ? 'text-[var(--gn-ink)] bg-[var(--gn-hover)] font-semibold'
+                      : 'text-[var(--gn-muted)] hover:text-[var(--gn-ink)] hover:bg-[var(--gn-hover)]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <motion.span
+                    animate={{ rotate: dropdownOpen ? 180 : 0 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-flex"
+                  >
+                    <HiOutlineChevronDown className="h-4 w-4" aria-hidden="true" />
+                  </motion.span>
+                </button>
 
-  const activeNavIndex = useMemo(
-    () => primaryNavigation.findIndex((item) => item.href === activeNavHref),
-    [activeNavHref]
-  );
-
-  const isActive = (href: string) => activeNavHref === href;
-
-  const gooeyItems = useMemo<GooeyNavItem[]>(
-    () =>
-      primaryNavigation.map((item) => {
-        if (item.children) {
-          return {
-            id: item.label,
-            label: item.label,
-            href: item.href,
-            isButton: true,
-            expanded: dropdownOpen,
-            controlsId: dropdownId,
-            onMouseEnter: openDropdownByHover,
-            onMouseLeave: scheduleCloseDropdown,
-            onItemClick: handleServicesButtonClick,
-            renderAdornment: () => (
-              <HiOutlineChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-              />
-            ),
-            renderPortal: () => (
-              <div ref={dropdownRef} className="absolute left-0 top-full z-50">
                 <AnimatePresence>
                   {dropdownOpen && (
                     <motion.div
                       id={dropdownId}
                       role="region"
-                      aria-label="Services submenu"
+                      aria-label="Services menu"
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.24, ease: MOTION_EASE_CONTROL }}
-                      onMouseEnter={openDropdownByHover}
-                      onMouseLeave={scheduleCloseDropdown}
-                      className="mt-2 w-[380px] rounded-xl border border-border-token bg-white/95 p-3 shadow-[var(--shadow-nav)]"
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute left-1/2 top-full z-50 mt-2 w-[680px] -translate-x-1/2 rounded-[14px] border border-border-token bg-white p-5 text-left shadow-[var(--shadow-nav)]"
                     >
-                      <div className="mb-2 flex items-center justify-between border-b border-border-token px-2.5 pb-2">
-                        <span className="text-xs font-semibold text-muted">
-                          Core Capabilities
+                      <div className="mb-4 flex items-center justify-between border-b border-border-token pb-3">
+                        <span className="type-label text-muted">
+                          Data, AI &amp; Digital Engineering Capabilities
                         </span>
                         <a
                           href="/services"
                           onClick={() => setDropdownOpen(false)}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-primary-accessible transition-colors hover:text-primary-hover"
+                          className="group inline-flex items-center gap-1.5 text-xs font-semibold text-primary-hover transition-colors hover:text-navy"
                         >
-                          View All
-                          <HiOutlineArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>View all services</span>
+                          <HiOutlineArrowRight
+                            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
                         </a>
                       </div>
-                      <ul className="space-y-0.5">
-                        {item.children?.map((subItem) => (
-                          <li key={subItem.label}>
-                            <a
-                              href={subItem.href}
-                              onClick={() => setDropdownOpen(false)}
-                              className="block rounded-lg px-3 py-2 transition-colors hover:bg-surface-soft/80 focus:bg-surface-soft"
-                            >
-                              <div className="text-sm font-semibold text-navy">{subItem.label}</div>
-                              <div className="text-xs text-muted">{subItem.description}</div>
-                            </a>
-                          </li>
+
+                      <div className="grid grid-cols-3 gap-5">
+                        {serviceDropdownGroups.map((group) => (
+                          <div key={group.groupLabel} className="space-y-2">
+                            <p className="px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                              {group.groupLabel}
+                            </p>
+                            <ul className="space-y-1">
+                              {group.items.map((subItem) => {
+                                const subActive = isRouteActive(subItem.href);
+                                return (
+                                  <li key={subItem.href}>
+                                    <a
+                                      href={subItem.href}
+                                      onClick={() => setDropdownOpen(false)}
+                                      aria-current={subActive ? 'page' : undefined}
+                                      className={`block rounded-lg px-2.5 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+                                        subActive
+                                          ? 'bg-surface-soft text-primary-hover'
+                                          : 'hover:bg-surface-soft/75'
+                                      }`}
+                                    >
+                                      <span className="block text-sm font-semibold text-navy">
+                                        {subItem.label}
+                                      </span>
+                                      <span className="mt-0.5 block text-xs leading-snug text-muted">
+                                        {subItem.description}
+                                      </span>
+                                    </a>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
                         ))}
-                      </ul>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
-            ),
-          };
-        }
+            );
+          }
 
-        return {
-          id: item.label,
-          label: item.label,
-          href: item.href,
-          onItemClick: (event) => handleNavClick(event, item.href),
-        };
-      }),
-    [dropdownId, dropdownOpen, isHome]
-  );
+          return (
+            <a
+              key={item.label}
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              className={`inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                active
+                  ? 'text-[var(--gn-ink)] bg-[var(--gn-hover)] font-semibold'
+                  : 'text-[var(--gn-muted)] hover:text-[var(--gn-ink)] hover:bg-[var(--gn-hover)]'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
 
-  return (
-    <MotionConfig reducedMotion="user">
-      {/* Desktop Navigation powered by React Bits Gooey Nav */}
-      <div className="hidden lg:flex items-center">
-        <GooeyNav
-          items={gooeyItems}
-          activeIndex={activeNavIndex}
-          ariaLabel="Primary navigation"
-          hydrated={hydrated}
-          color="#2563EB"
-          activeTextColor="#FFFFFF"
-          colors={['#2563EB', '#3B82F6', '#38BDF8']}
-          hoverColor="rgba(56, 189, 248, 0.16)"
-          size="md"
-          animationTime={520}
-          particleCount={9}
-          timeVariance={180}
-          spread={28}
-          gooeyness={0.44}
-          wobble={0.28}
-        />
-      </div>
-
-      {/* Desktop CTA */}
-      <div className="hidden lg:flex items-center gap-3">
-        <a
-          href={siteConfig.headerCta.href}
-          className="specular-btn inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold"
-        >
+      {/* Desktop Primary CTA */}
+      <div className="hidden lg:flex items-center shrink-0">
+        <a href={siteConfig.headerCta.href} className="btn-primary group">
           <span>{siteConfig.headerCta.label}</span>
-          <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
+          <HiOutlineArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </a>
       </div>
 
-      {/* Mobile Menu Trigger */}
+      {/* Mobile Menu Trigger (>= 44x44px tap target) */}
       <button
         ref={menuButtonRef}
         type="button"
-        data-hydrated={hydrated ? 'true' : 'false'}
         aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
         aria-expanded={mobileOpen}
         aria-controls={mobileMenuId}
         onClick={() => setMobileOpen((prev) => !prev)}
-        className="header-mobile-trigger specular-btn specular-btn--circle inline-flex lg:hidden items-center justify-center rounded-lg p-2"
+        className="header-mobile-trigger inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-token bg-white text-navy transition-colors hover:border-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
       >
         {mobileOpen ? (
           <HiOutlineXMark className="h-5 w-5" aria-hidden="true" />
@@ -269,71 +280,93 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: MOTION_EASE_CONTROL }}
-            className="fixed inset-x-0 top-[var(--header-height)] bottom-0 z-50 overflow-y-auto border-t border-border-token bg-white px-5 py-6 lg:hidden"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-0 top-[var(--header-height-mobile)] bottom-0 z-50 overflow-y-auto border-t border-border-token bg-white px-5 py-6 md:top-[var(--header-height)] lg:hidden"
           >
-            <nav aria-label="Mobile links" className="flex flex-col gap-1">
+            <nav aria-label="Mobile navigation links" className="flex flex-col gap-1.5">
               {primaryNavigation.map((item) => {
-                if (item.children) {
-                  const active = isActive(item.href);
+                const active = isRouteActive(item.href);
+
+                if (item.groups) {
                   return (
-                    <div key={item.label} className="rounded-lg border border-border-token bg-surface-subtle p-2">
+                    <div
+                      key={item.label}
+                      className="rounded-xl border border-border-token bg-surface-subtle/70 p-2"
+                    >
                       <button
                         type="button"
                         aria-expanded={mobileServicesOpen}
                         onClick={() => setMobileServicesOpen((prev) => !prev)}
-                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-base font-semibold ${
-                          active ? 'text-primary-accessible' : 'text-navy'
+                        className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-base font-semibold ${
+                          active ? 'text-primary-hover' : 'text-navy'
                         }`}
                       >
                         <span>{item.label}</span>
-                        <HiOutlineChevronDown
-                          className={`h-4 w-4 transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`}
-                          aria-hidden="true"
-                        />
+                        <motion.span
+                          animate={{ rotate: mobileServicesOpen ? 180 : 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="inline-flex"
+                        >
+                          <HiOutlineChevronDown className="h-4 w-4" aria-hidden="true" />
+                        </motion.span>
                       </button>
-                      {mobileServicesOpen && (
-                        <ul className="mt-1 space-y-1 border-t border-border-token pt-2">
-                          <li>
-                            <a
-                              href="/services"
-                              onClick={() => setMobileOpen(false)}
-                              className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary-accessible"
-                            >
-                              All Services Overview
-                            </a>
-                          </li>
-                          {item.children.map((subItem) => (
-                            <li key={subItem.label}>
+
+                      <AnimatePresence initial={false}>
+                        {mobileServicesOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.22 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-2 space-y-4 border-t border-border-token px-1 pt-3 pb-1">
                               <a
-                                href={subItem.href}
+                                href="/services"
                                 onClick={() => setMobileOpen(false)}
-                                className="block rounded-lg px-3 py-2 text-sm font-medium text-body hover:bg-white"
+                                className="flex min-h-[44px] items-center rounded-lg px-2.5 text-sm font-semibold text-primary-hover hover:bg-white"
                               >
-                                {subItem.label}
+                                All Services Overview
                               </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+
+                              {serviceDropdownGroups.map((group) => (
+                                <div key={group.groupLabel} className="space-y-1">
+                                  <p className="px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                                    {group.groupLabel}
+                                  </p>
+                                  <ul className="space-y-0.5">
+                                    {group.items.map((subItem) => (
+                                      <li key={subItem.href}>
+                                        <a
+                                          href={subItem.href}
+                                          onClick={() => setMobileOpen(false)}
+                                          className="flex min-h-[44px] items-center rounded-lg px-2.5 text-sm font-medium text-body hover:bg-white hover:text-navy"
+                                        >
+                                          {subItem.label}
+                                        </a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   );
                 }
 
-                const active = isActive(item.href);
                 return (
                   <a
                     key={item.label}
                     href={item.href}
-                    onClick={(event) => {
-                      handleNavClick(event, item.href);
-                      setMobileOpen(false);
-                    }}
+                    onClick={() => setMobileOpen(false)}
                     aria-current={active ? 'page' : undefined}
-                    className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                    className={`flex min-h-[44px] items-center rounded-lg px-4 text-base font-medium transition-colors ${
                       active
                         ? 'bg-surface-soft font-semibold text-primary-hover'
                         : 'text-navy hover:bg-surface-soft/60'
@@ -345,24 +378,33 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
               })}
             </nav>
 
-            <div className="mt-6 border-t border-border-token pt-6 space-y-3">
+            <div className="mt-6 space-y-5 border-t border-border-token pt-6">
               <a
                 href={siteConfig.headerCta.href}
                 onClick={() => setMobileOpen(false)}
-                className="specular-btn flex w-full items-center justify-center gap-2 rounded-[10px] px-4 py-3 text-sm font-semibold"
+                className="btn-primary w-full"
               >
                 <span>{siteConfig.headerCta.label}</span>
                 <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <div className="border-t border-border-token pt-4 text-xs text-body space-y-1.5">
-                <p className="font-semibold text-navy">Direct Contact</p>
+
+              <div className="space-y-1.5 text-sm text-body">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  Direct Contact
+                </p>
                 <p>
-                  <a href={siteConfig.contact.emailHref} className="underline hover:text-primary-accessible">
+                  <a
+                    href={siteConfig.contact.emailHref}
+                    className="inline-flex min-h-[44px] items-center underline underline-offset-2 hover:text-primary-hover"
+                  >
                     {siteConfig.contact.email}
                   </a>
                 </p>
                 <p>
-                  <a href={siteConfig.contact.phoneHref} className="underline hover:text-primary-accessible">
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="inline-flex min-h-[44px] items-center underline underline-offset-2 hover:text-primary-hover"
+                  >
                     {siteConfig.contact.phoneDisplay}
                   </a>
                 </p>

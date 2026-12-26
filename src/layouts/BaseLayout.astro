@@ -9,7 +9,6 @@ import '../styles/global.css';
 import { ClientRouter, fade } from 'astro:transitions';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import SectionProgress from '../components/layout/SectionProgress';
 import { siteConfig } from '../data/site';
 import { buildCanonicalUrl, buildOrganizationSchema, buildWebSiteSchema } from '../lib/seo';
 
@@ -70,18 +69,22 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
 
     <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-body selection:bg-primary/15 selection:text-navy">
-    <SectionProgress client:load transition:persist initialPath={Astro.url.pathname} />
+  <body class="flex min-h-screen flex-col bg-[var(--surface-page)] text-body selection:bg-primary/15 selection:text-navy">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
     >
       Skip to main content
     </a>
 
     <Header currentPath={Astro.url.pathname} tone={headerTone} />
 
-    <main id="main-content" data-header-tone={headerTone} class="flex-1" transition:animate={fade({ duration: '0.5s' })}>
+    <main
+      id="main-content"
+      data-header-tone={headerTone}
+      class="flex-1"
+      transition:animate={fade({ duration: '0.28s' })}
+    >
       <slot />
     </main>
 
@@ -101,7 +104,7 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
           const tone = main?.getAttribute('data-header-tone') || 'light';
           header.setAttribute('data-header-tone', tone);
           const scrollTop = window.scrollY || document.documentElement.scrollTop;
-          if (scrollTop > 20) header.setAttribute('data-scrolled', 'true');
+          if (scrollTop > 16) header.setAttribute('data-scrolled', 'true');
           else header.removeAttribute('data-scrolled');
         };
 
@@ -116,25 +119,6 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
         window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
         window.addEventListener('resize', scheduleHeaderUpdate, { passive: true });
         document.addEventListener('astro:page-load', updateHeaderScroll);
-
-        // Single delegated pointer tracker for CSS .specular-btn rim highlights (zero extra WebGL contexts)
-        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        if (!reduceMotion) {
-          document.addEventListener(
-            'pointermove',
-            (event) => {
-              if (event.pointerType === 'touch') return;
-              const target = event.target instanceof Element ? event.target.closest('.specular-btn') : null;
-              if (!(target instanceof HTMLElement)) return;
-              const rect = target.getBoundingClientRect();
-              const x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-              const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
-              target.style.setProperty('--sb-mx', `${x.toFixed(1)}%`);
-              target.style.setProperty('--sb-my', `${y.toFixed(1)}%`);
-            },
-            { passive: true }
-          );
-        }
 
         updateHeaderScroll();
       })();
