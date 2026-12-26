@@ -29,6 +29,7 @@ import { serviceDetails } from '../data/services';
         {serviceDetails.map((service, idx) => (
           <article
             id={service.slug}
+            data-reveal
             class="card-surface scroll-mt-24 p-6 sm:p-8"
           >
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">

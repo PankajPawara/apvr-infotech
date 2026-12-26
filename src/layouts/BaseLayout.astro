@@ -70,6 +70,13 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
     ))}
 
     <ClientRouter />
+    <script is:inline>
+      (() => {
+        if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('apvr-anim');
+        }
+      })();
+    </script>
   </head>
   <body class="flex min-h-screen flex-col bg-[var(--surface-page)] text-body selection:bg-primary/15 selection:text-navy">
     <a
@@ -98,6 +105,8 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
         window.__apvrHeaderInitialized = true;
 
         let rafId = null;
+        let revealObserver = null;
+        let revealNodes = [];
 
         const updateHeaderScroll = () => {
           const header = document.getElementById('site-header');
@@ -110,19 +119,80 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
           else header.removeAttribute('data-scrolled');
         };
 
-        const scheduleHeaderUpdate = () => {
+        const checkPendingReveals = () => {
+          if (!revealNodes.length) return;
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          const remaining = [];
+          for (const el of revealNodes) {
+            if (el.classList.contains('is-visible')) continue;
+            if (el.getBoundingClientRect().top < vh * 1.05) {
+              el.classList.add('is-visible');
+              revealObserver?.unobserve(el);
+            } else {
+              remaining.push(el);
+            }
+          }
+          revealNodes = remaining;
+        };
+
+        const onScroll = () => {
+          updateHeaderScroll();
           if (rafId !== null) return;
           rafId = window.requestAnimationFrame(() => {
             rafId = null;
-            updateHeaderScroll();
+            checkPendingReveals();
           });
         };
 
-        window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
-        window.addEventListener('resize', scheduleHeaderUpdate, { passive: true });
-        document.addEventListener('astro:page-load', updateHeaderScroll);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('scrollend', checkPendingReveals, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+
+        // GPU-only scroll reveal observer (re-binds cleanly after Astro client navigation)
+        const initScrollReveals = () => {
+          revealObserver?.disconnect();
+          revealObserver = null;
+
+          const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+          if (reduced || !('IntersectionObserver' in window)) {
+            nodes.forEach((el) => el.classList.add('is-visible'));
+            revealNodes = [];
+            return;
+          }
+
+          revealObserver = new IntersectionObserver(
+            (entries, obs) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              }
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealNodes = [];
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          nodes.forEach((el) => {
+            if (el.classList.contains('is-visible')) return;
+            if (el.getBoundingClientRect().top < vh * 0.98) {
+              el.classList.add('is-visible');
+            } else {
+              revealNodes.push(el);
+              revealObserver.observe(el);
+            }
+          });
+        };
+
+        document.addEventListener('astro:page-load', () => {
+          updateHeaderScroll();
+          initScrollReveals();
+        });
 
         updateHeaderScroll();
+        initScrollReveals();
       })();
     </script>
   </body>

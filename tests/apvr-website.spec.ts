@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
   test('homepage renders locked 15-section order, 5-node hero diagram, 3 service groups, FAQ, and zero console errors', async ({
     page,
+    isMobile,
   }) => {
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
@@ -63,10 +64,16 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     await expect(prevBtn).toBeDisabled();
     await expect(page.getByRole('tablist', { name: 'Services slide pagination' })).toBeVisible();
 
-    // Selected Work carousel controls & bottom pagination dots present
+    // Selected Work carousel controls present; scroll into view to trigger hydration before checking dots
+    await page.locator('#work').scrollIntoViewIfNeeded();
     await expect(page.getByRole('button', { name: 'Previous selected work' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Next selected work' })).toBeVisible();
-    await expect(page.getByRole('tablist', { name: 'Selected work slide pagination' })).toBeVisible();
+    const workDots = page.getByRole('tablist', { name: 'Selected work slide pagination' });
+    if (isMobile) {
+      await expect(workDots).toBeVisible();
+    } else {
+      await expect(workDots).toHaveCount(0);
+    }
 
     // 5 exact Business Problems
     const problems = await page.locator('#problems h3').allTextContents();
@@ -174,6 +181,52 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     await expect(page.getByRole('status')).toContainText(
       'Thank you for reaching out. Your enquiry has been submitted.'
     );
+  });
+
+  test('scroll reveals, header scroll state, reduced motion, and mobile carousel sizing work cleanly', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/');
+
+    // Mobile Services carousel card should fill the container width (not squeezed into 3 columns)
+    const firstCardWidth = await page.evaluate(() => {
+      const card = document.querySelector('#services article');
+      return card ? card.getBoundingClientRect().width : 0;
+    });
+    expect(firstCardWidth).toBeGreaterThan(280);
+
+    // Header stays crisp dark-hero tone at top, flips scrolled after scrolling down, resets at top
+    const header = page.locator('#site-header');
+    await expect(header).not.toHaveAttribute('data-scrolled', 'true');
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+    await expect(header).toHaveAttribute('data-scrolled', 'true');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(header).not.toHaveAttribute('data-scrolled', 'true');
+
+    // Scrolling through the page reveals every [data-reveal] node
+    await page.evaluate(async () => {
+      for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+        window.scrollTo({ top: y, behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    const hiddenReveals = await page.evaluate(
+      () => document.querySelectorAll('[data-reveal]:not(.is-visible)').length
+    );
+    expect(hiddenReveals).toBe(0);
+
+    // Reduced-motion users see all reveal content immediately at opacity 1
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const invisibleReduced = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('[data-reveal]')).filter(
+        (el) => parseFloat(getComputedStyle(el).opacity) < 1
+      ).length
+    );
+    expect(invisibleReduced).toBe(0);
   });
 
   test('Phase 1 routes pass axe-core WCAG 2.0/2.1 AA checks', async ({ page }) => {

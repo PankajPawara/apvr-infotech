@@ -55,7 +55,7 @@ const pageDescription =
   <DeliveryProcess />
 
   <!-- 10. Technology Expertise (moving LogoLoop marquee retained per CR-05) -->
-  <TechMarquee client:visible={{ rootMargin: '250px' }} />
+  <TechMarquee client:idle={{ timeout: 300 }} />
 
   <!-- 11. Testimonials (conditional — auto-collapses when empty) -->
   <Testimonials />
@@ -67,7 +67,7 @@ const pageDescription =
   <section id="faq" class="apvr-section border-b border-border-token bg-surface-soft/55">
     <div class="apvr-container">
       <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="flex flex-col gap-6 lg:col-span-5">
+        <div data-reveal class="flex flex-col gap-6 lg:col-span-5">
           <SectionHeading
             eyebrow={faqData.eyebrow}
             heading={faqData.heading}
@@ -86,7 +86,7 @@ const pageDescription =
           </div>
         </div>
 
-        <div class="lg:col-span-7">
+        <div data-reveal data-reveal-delay="1" class="lg:col-span-7">
           <FAQ client:idle={{ timeout: 400 }} />
         </div>
       </div>

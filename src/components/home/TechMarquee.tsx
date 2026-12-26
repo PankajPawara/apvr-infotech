@@ -30,21 +30,18 @@ export default function TechMarquee() {
     <section
       id="technologies"
       aria-label="Technology expertise across APVR capabilities"
-      class="border-b border-border-token bg-white py-14 sm:py-16 lg:py-20"
+      className="border-b border-border-token bg-white py-14 sm:py-16 lg:py-20"
     >
-      <div class="apvr-container mb-8 flex flex-col gap-3">
-        <p class="type-label inline-flex self-start rounded-full border border-border-token bg-surface-soft px-3.5 py-1 text-primary-hover">
+      <div className="apvr-container mb-8 flex flex-col gap-3">
+        <p className="type-label inline-flex self-start rounded-full border border-border-token bg-surface-soft px-3.5 py-1 text-primary-hover">
           Technology Expertise
         </p>
-        <h2 class="type-section-h2 text-heading">
-          Technologies across data, AI, cloud, and application engineering
+        <h2 className="type-section-h2 text-heading">
+          Technologies used everyday
         </h2>
-        <p class="type-lead max-w-[62ch] text-body">
-          Data Engineering, Analytics &amp; BI, AI &amp; ML, Cloud &amp; DevOps, Application Engineering, and Integration &amp; APIs.
-        </p>
       </div>
 
-      <div class="apvr-container">
+      <div className="apvr-container">
         <LogoLoop
           logos={logoItems}
           speed={85}
@@ -66,7 +63,7 @@ export default function TechMarquee() {
           muted={0}
           labels="below"
           draggable={true}
-          intro={true}
+          intro={false}
           ariaLabel="APVR Infotech technology stack"
           className="text-navy"
         />

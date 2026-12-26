@@ -300,13 +300,15 @@
    ========================================================================= */
 #site-header {
   height: var(--header-height-mobile);
-  background-color: transparent;
-  border-bottom-color: transparent;
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--border-default);
   box-shadow: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition:
-    background-color 240ms var(--m-ease),
-    border-bottom-color 240ms var(--m-ease),
-    box-shadow 240ms var(--m-ease);
+    background-color 200ms var(--m-ease),
+    border-bottom-color 200ms var(--m-ease),
+    box-shadow 200ms var(--m-ease);
 }
 
 @media (min-width: 768px) {
@@ -315,8 +317,14 @@
   }
 }
 
+#site-header[data-header-tone="dark"]:not([data-scrolled="true"]) {
+  background-color: rgba(11, 30, 58, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
 #site-header[data-scrolled="true"] {
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(255, 255, 255, 0.97);
   border-bottom-color: var(--border-default);
   box-shadow: var(--shadow-nav);
 }
@@ -589,5 +597,99 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* =========================================================================
+   Lightweight GPU-only Scroll Reveal System (JS-gated + Reduced-Motion Safe)
+   ========================================================================= */
+html.apvr-anim [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.apvr-anim [data-reveal="scale"] {
+  transform: translate3d(0, 14px, 0) scale(0.985);
+}
+
+html.apvr-anim [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.apvr-anim [data-reveal-delay="1"] { transition-delay: 60ms; }
+html.apvr-anim [data-reveal-delay="2"] { transition-delay: 120ms; }
+html.apvr-anim [data-reveal-delay="3"] { transition-delay: 180ms; }
+html.apvr-anim [data-reveal-delay="4"] { transition-delay: 240ms; }
+html.apvr-anim [data-reveal-delay="5"] { transition-delay: 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.apvr-anim [data-reveal],
+  html.apvr-anim [data-reveal="scale"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Pure CSS responsive carousel card widths (prevents SSR/mobile 3-up squeeze!) */
+.apvr-carousel-track {
+  --visible-count: 1;
+  --slide-index: 0;
+  display: flex;
+  transform: translate3d(calc(var(--slide-index) * -100% / var(--visible-count)), 0, 0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apvr-carousel-slide {
+  flex: 0 0 calc(100% / var(--visible-count));
+  max-width: calc(100% / var(--visible-count));
+  display: flex;
+  padding-inline: 0.625rem;
+}
+
+@media (min-width: 768px) {
+  .apvr-carousel-track {
+    --visible-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .apvr-carousel-track {
+    --visible-count: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apvr-carousel-track {
+    transition: none;
+  }
+}
+
+/* Subtle Hero right-column entrance (Hero H1 & CTAs stay opacity:1 for instant LCP) */
+@keyframes heroPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-panel-enter {
+  animation: heroPanelIn 560ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

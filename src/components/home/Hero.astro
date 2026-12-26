@@ -15,7 +15,7 @@ import HeroConnectedVisual from './HeroConnectedVisual';
     style="background: radial-gradient(circle at 82% 24%, rgba(60, 114, 252, 0.16) 0%, transparent 46%);"
   ></div>
 
-  <div class="apvr-container relative z-10 flex min-h-[600px] items-center pt-[calc(var(--header-height-mobile)+2.5rem)] pb-14 md:pt-[calc(var(--header-height)+3rem)] md:pb-16 lg:pb-20">
+  <div class="apvr-container relative z-10 flex items-center pt-[calc(var(--header-height-mobile)+1.75rem)] pb-11 md:pt-[calc(var(--header-height)+3rem)] md:pb-16 lg:min-h-[600px] lg:pb-20">
     <div class="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <!-- Left Column (~48%): Exact Eyebrow -> H1 -> Body -> Primary CTA -> Secondary CTA -->
       <div class="flex flex-col items-start gap-5 lg:col-span-6 lg:max-w-[540px]">
@@ -31,22 +31,22 @@ import HeroConnectedVisual from './HeroConnectedVisual';
           {heroData.body}
         </p>
 
-        <div class="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center">
-          <a href={heroData.primaryCta.href} class="btn-primary group w-full sm:w-auto">
+        <div class="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center xl:flex-nowrap">
+          <a href={heroData.primaryCta.href} class="btn-primary group w-full whitespace-nowrap sm:w-auto lg:px-5 xl:px-6">
             <span>{heroData.primaryCta.label}</span>
             <HiOutlineArrowRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </a>
 
           <a
             href={heroData.secondaryCta.href}
-            class="btn-secondary btn-secondary--dark group w-full sm:w-auto"
+            class="btn-secondary btn-secondary--dark group w-full whitespace-nowrap sm:w-auto lg:px-5 xl:px-6"
           >
             <span>{heroData.secondaryCta.label}</span>
             <HiOutlineArrowDown
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
               aria-hidden="true"
             />
           </a>
@@ -54,7 +54,7 @@ import HeroConnectedVisual from './HeroConnectedVisual';
       </div>
 
       <!-- Right Column (~52%): 5-node connected sequence diagram -->
-      <div class="lg:col-span-6">
+      <div class="hero-panel-enter lg:col-span-6">
         <HeroConnectedVisual client:visible={{ rootMargin: '100px' }} />
       </div>
     </div>

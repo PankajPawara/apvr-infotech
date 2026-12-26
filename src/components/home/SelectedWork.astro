@@ -17,13 +17,17 @@ const shouldRender = visibleProjects.length > 0;
 {shouldRender && (
   <section id="work" class="apvr-section border-b border-border-token bg-white">
     <div class="apvr-container flex flex-col gap-8 lg:gap-10">
-      <SectionHeading
-        eyebrow={selectedWorkData.eyebrow}
-        heading={selectedWorkData.heading}
-        supportingCopy={selectedWorkData.supportingCopy}
-      />
+      <div data-reveal>
+        <SectionHeading
+          eyebrow={selectedWorkData.eyebrow}
+          heading={selectedWorkData.heading}
+          supportingCopy={selectedWorkData.supportingCopy}
+        />
+      </div>
 
-      <SelectedWorkCarousel client:visible={{ rootMargin: '200px' }} projects={visibleProjects} />
+      <div data-reveal data-reveal-delay="1">
+        <SelectedWorkCarousel client:visible={{ rootMargin: '200px' }} projects={visibleProjects} />
+      </div>
     </div>
   </section>
 )}

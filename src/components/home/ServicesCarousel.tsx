@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   HiOutlineArrowRight,
   HiOutlineChartBarSquare,
@@ -40,12 +40,12 @@ function getVisibleCount(width: number): number {
 
 /**
  * Un-grouped Services Carousel:
- * - Shows 3 cards on desktop (2 tablet, 1 mobile).
- * - Circular Prev/Next buttons sit half-in / half-out of the edge cards on sm+ (inside edge on 360px mobile to avoid overflow).
+ * - Pure CSS responsive slide widths (`1` mobile, `2` tablet, `3` desktop) — zero SSR squeeze!
+ * - Circular edge-straddling Prev/Next buttons disabled strictly at start/end.
  * - Centered dotted pagination indicator below the cards.
  */
 export default function ServicesCarousel() {
-  const [visibleCount, setVisibleCount] = useState(3);
+  const [visibleCount, setVisibleCount] = useState(1);
   const [startIndex, setStartIndex] = useState(0);
 
   useEffect(() => {
@@ -66,27 +66,18 @@ export default function ServicesCarousel() {
   const isAtEnd = clampedIndex >= maxIndex;
   const pageCount = maxIndex + 1;
 
-  const trackStyle = useMemo(
-    () => ({
-      transform: `translate3d(-${(clampedIndex * 100) / ALL_SERVICES.length}%, 0, 0)`,
-      width: `${(ALL_SERVICES.length / visibleCount) * 100}%`,
-    }),
-    [clampedIndex, visibleCount]
-  );
-
   const handlePrev = () => setStartIndex((prev) => Math.max(0, prev - 1));
   const handleNext = () => setStartIndex((prev) => Math.min(maxIndex, prev + 1));
 
   return (
     <div>
-      {/* Slider container with half-in / half-out circular arrow controls */}
       <div className="relative">
         <button
           type="button"
           onClick={handlePrev}
           disabled={isAtStart}
           aria-label="Previous services"
-          className="absolute top-1/2 left-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-muted disabled:opacity-45 disabled:hover:border-border-default disabled:hover:bg-white/90 disabled:hover:text-muted sm:left-0 sm:-translate-x-1/2"
+          className="absolute top-[100px] left-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-muted disabled:opacity-45 disabled:hover:border-border-default disabled:hover:bg-white/90 disabled:hover:text-muted md:top-1/2 md:left-0 md:-translate-x-1/2"
         >
           <HiOutlineChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -96,24 +87,20 @@ export default function ServicesCarousel() {
           onClick={handleNext}
           disabled={isAtEnd}
           aria-label="Next services"
-          className="absolute top-1/2 right-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-muted disabled:opacity-45 disabled:hover:border-border-default disabled:hover:bg-white/90 disabled:hover:text-muted sm:right-0 sm:translate-x-1/2"
+          className="absolute top-[100px] right-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-white/90 disabled:text-muted disabled:opacity-45 disabled:hover:border-border-default disabled:hover:bg-white/90 disabled:hover:text-muted md:top-1/2 md:right-0 md:translate-x-1/2"
         >
           <HiOutlineChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
 
         <div className="-mx-2.5 overflow-hidden py-1">
           <div
-            className="flex transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-            style={trackStyle}
+            className="apvr-carousel-track"
+            style={{ '--slide-index': clampedIndex } as React.CSSProperties}
           >
             {ALL_SERVICES.map((card) => {
               const Icon = iconMap[card.icon];
               return (
-                <div
-                  key={card.title}
-                  className="flex shrink-0 px-2.5"
-                  style={{ width: `${100 / ALL_SERVICES.length}%` }}
-                >
+                <div key={card.title} className="apvr-carousel-slide">
                   <article className="card-surface card-surface-interactive group flex w-full flex-col overflow-hidden">
                     <div
                       className={`relative aspect-[16/10] w-full overflow-hidden border-b border-navy/20 bg-navy ${
@@ -125,7 +112,7 @@ export default function ServicesCarousel() {
                         alt={card.imageAlt}
                         width="560"
                         height="350"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className={`relative z-10 h-full w-full transition-transform duration-300 ease-out ${
                           card.imageFit === 'cover'

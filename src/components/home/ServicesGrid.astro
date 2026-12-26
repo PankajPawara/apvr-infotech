@@ -9,12 +9,16 @@ import ServicesCarousel from './ServicesCarousel';
   class="apvr-section border-b border-border-token bg-surface-soft/55"
 >
   <div class="apvr-container flex flex-col gap-8 lg:gap-10">
-    <SectionHeading
-      eyebrow={servicesData.eyebrow}
-      heading={servicesData.heading}
-      supportingCopy={servicesData.supportingCopy}
-    />
+    <div data-reveal>
+      <SectionHeading
+        eyebrow={servicesData.eyebrow}
+        heading={servicesData.heading}
+        supportingCopy={servicesData.supportingCopy}
+      />
+    </div>
 
-    <ServicesCarousel client:visible={{ rootMargin: '200px' }} />
+    <div data-reveal data-reveal-delay="1">
+      <ServicesCarousel client:visible={{ rootMargin: '200px' }} />
+    </div>
   </div>
 </section>
