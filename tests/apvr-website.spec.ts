@@ -37,11 +37,8 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     });
     expect(orderValid).toBe(true);
 
-    // 3 labelled Services groups with all 6 entries
-    for (const group of ['DATA & INTELLIGENCE', 'AI APPLICATIONS', 'DIGITAL PRODUCTS']) {
-      await expect(page.locator('#services').getByText(group, { exact: true })).toBeVisible();
-    }
-    const serviceTitles = await page.locator('#services h4').allTextContents();
+    // Separate un-grouped Services carousel: 6 cards, 3 visible default, Prev disabled at start / Next disables at end
+    const serviceTitles = await page.locator('#services h3').allTextContents();
     expect(serviceTitles).toEqual([
       'Data Engineering',
       'Data Analytics & BI',
@@ -50,6 +47,20 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
       'Website & Mobile Development',
       'Custom Software & SaaS',
     ]);
+    const prevBtn = page.getByRole('button', { name: 'Previous services' });
+    const nextBtn = page.getByRole('button', { name: 'Next services' });
+    await page.locator('#services').scrollIntoViewIfNeeded();
+    await expect(prevBtn).toBeDisabled();
+    await expect(nextBtn).toBeEnabled();
+    await nextBtn.click();
+    await expect(prevBtn).toBeEnabled();
+    await nextBtn.click();
+    await nextBtn.click();
+    await expect(nextBtn).toBeDisabled();
+    await prevBtn.click();
+    await prevBtn.click();
+    await prevBtn.click();
+    await expect(prevBtn).toBeDisabled();
 
     // 5 exact Business Problems
     const problems = await page.locator('#problems h3').allTextContents();
