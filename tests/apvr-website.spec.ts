@@ -228,7 +228,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
         await new Promise((r) => setTimeout(r, 80));
       }
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
-      await new Promise((r) => setTimeout(r, 900));
+      await new Promise((r) => setTimeout(r, 1500));
     });
     const acCount = await page.locator('[data-animated-content]').count();
     expect(acCount).toBeGreaterThan(8);
