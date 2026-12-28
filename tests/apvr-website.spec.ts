@@ -80,20 +80,16 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     await expect(nextBtn).toBeVisible();
     await expect(page.getByRole('tablist', { name: 'Services slide pagination' })).toBeVisible();
 
-    // Selected Work carousel: hide arrows & dots whenever all items fit on screen
+    // Selected Work asymmetric Lead + stacked pair showcase (Canva Slide 7 architecture)
     await page.locator('#work').scrollIntoViewIfNeeded();
-    const prevWorkBtn = page.getByRole('button', { name: 'Previous selected work' });
-    const nextWorkBtn = page.getByRole('button', { name: 'Next selected work' });
-    const workDots = page.getByRole('tablist', { name: 'Selected work slide pagination' });
-    if (isMobile) {
-      await expect(prevWorkBtn).toHaveCount(0);
-      await expect(nextWorkBtn).toBeVisible();
-      await expect(workDots).toBeVisible();
-    } else {
-      await expect(prevWorkBtn).toHaveCount(0);
-      await expect(nextWorkBtn).toHaveCount(0);
-      await expect(workDots).toHaveCount(0);
-    }
+    const workTitles = await page.locator('#work h3').allTextContents();
+    expect(workTitles).toEqual([
+      'Executive KPI & Knowledge Copilot',
+      'Oxford School of English',
+      'Max Healthcare',
+    ]);
+    await expect(page.locator('#work').getByText('Concept Demonstration').first()).toBeVisible();
+    await expect(page.locator('#work article img')).toHaveCount(3);
 
     // 5 exact Business Problems
     const problems = await page.locator('#problems h3').allTextContents();
