@@ -36,8 +36,8 @@ export const insightArticles: InsightArticle[] = [
     author: 'APVR Engineering Team (Draft)',
     publishDate: 'Draft — Pending Publish Date',
     readTime: '5 min read',
-    image: '/images/insights/insight-data-foundation.jpg',
-    imageAlt: 'Isometric diagram of raw data sources flowing through pipelines into a structured data warehouse foundation',
+    image: '/images/editorial/insight-analytics-u.webp',
+    imageAlt: 'Laptop displaying illustrative analytics charts and trend graphs for data foundation planning',
     relatedServiceSlugs: ['data-engineering', 'generative-ai'],
     isDraft: true,
     sections: [
@@ -75,8 +75,8 @@ export const insightArticles: InsightArticle[] = [
     author: 'APVR Engineering Team (Draft)',
     publishDate: 'Draft — Pending Publish Date',
     readTime: '6 min read',
-    image: '/images/insights/insight-genai-rag.jpg',
-    imageAlt: 'Isometric illustration of indexed business documents passing through retrieval checks into a citation-backed assistant',
+    image: '/images/editorial/security-lock-u.webp',
+    imageAlt: 'Digital padlock illustration representing secure access controls and grounded AI governance',
     relatedServiceSlugs: ['generative-ai', 'data-engineering'],
     isDraft: true,
     sections: [
@@ -107,8 +107,8 @@ export const insightArticles: InsightArticle[] = [
     author: 'APVR Engineering Team (Draft)',
     publishDate: 'Draft — Pending Publish Date',
     readTime: '4 min read',
-    image: '/images/insights/insight-fast-websites.jpg',
-    imageAlt: 'Isometric desktop, tablet, and mobile responsive website wireframes with speed arc motif',
+    image: '/images/editorial/insight-web-u.webp',
+    imageAlt: 'Responsive web and mobile storefront layouts displayed on a laptop and smartphone',
     relatedServiceSlugs: ['website-development', 'custom-software-saas'],
     isDraft: true,
     sections: [

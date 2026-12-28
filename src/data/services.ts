@@ -54,8 +54,8 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         ctaLabel: 'Explore Data Engineering',
         href: '/services#data-engineering',
         icon: 'database',
-        image: '/images/editorial/service-data-eng.jpg',
-        imageAlt: 'Modern enterprise server aisle with organized fiber-optic cabling and rack hardware',
+        image: '/images/editorial/service-data-eng-u.webp',
+        imageAlt: 'Server racks and structured data pipeline infrastructure visual',
         imageFit: 'cover',
       },
       {
@@ -65,8 +65,8 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         ctaLabel: 'Explore Data Analytics',
         href: '/services#data-analytics-bi',
         icon: 'bar-chart',
-        image: '/images/editorial/service-analytics.jpg',
-        imageAlt: 'Analyst reviewing clean blue and slate performance charts on an ultrawide monitor',
+        image: '/images/editorial/service-analytics-u.webp',
+        imageAlt: 'Illustrative analytics dashboard displaying sample traffic and performance charts',
         imageFit: 'cover',
       },
     ],
@@ -81,8 +81,8 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         ctaLabel: 'Explore Generative AI',
         href: '/services#generative-ai',
         icon: 'sparkles',
-        image: '/images/editorial/service-genai.jpg',
-        imageAlt: 'Software engineer working across dual monitors with structured document search and comparison views',
+        image: '/images/editorial/service-genai-u.webp',
+        imageAlt: 'Close-up of modern generative AI assistant applications on a smartphone screen (illustrative reference)',
         imageFit: 'cover',
       },
       {
@@ -92,8 +92,8 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         ctaLabel: 'Explore AI & ML',
         href: '/services#ai-machine-learning',
         icon: 'cpu',
-        image: '/images/editorial/service-ai-ml.webp',
-        imageAlt: 'Close-up of clean backend application code on a dark editor screen',
+        image: '/images/editorial/service-ai-ml-u.webp',
+        imageAlt: 'Blue-lit data corridor illustrating artificial intelligence and machine learning systems',
         imageFit: 'cover',
       },
     ],
@@ -109,8 +109,8 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         href: '/services#website-development',
         secondaryHref: '/services#mobile-app-development',
         icon: 'globe',
-        image: '/images/editorial/service-web-mobile.jpg',
-        imageAlt: 'Laptop and smartphone side by side showing responsive web and mobile interface layouts',
+        image: '/images/editorial/service-web-mobile-u.webp',
+        imageAlt: 'Developer workspace showing responsive website code across desktop, tablet, and smartphone screens',
         imageFit: 'cover',
       },
       {
@@ -120,8 +120,8 @@ export const homepageServiceGroups: HomepageServiceGroup[] = [
         ctaLabel: 'Explore Custom Software',
         href: '/services#custom-software-saas',
         icon: 'layers',
-        image: '/images/editorial/service-custom-saas.webp',
-        imageAlt: 'Modular React and web application codebase visible on a dark monitor',
+        image: '/images/editorial/service-custom-saas-u.webp',
+        imageAlt: 'Person interacting with a laptop illustrating custom SaaS software and workflow modules',
         imageFit: 'cover',
       },
     ],
@@ -138,8 +138,8 @@ export const serviceDetails: ServiceRecord[] = [
     intro:
       'We design ingestion workflows, ETL/ELT pipelines, orchestration, data quality checks, and structured warehouses or lakehouses so teams trust the data powering BI and AI.',
     ctaLabel: 'Discuss Your Data Platform',
-    image: '/images/editorial/service-data-eng.jpg',
-    imageAlt: 'Modern enterprise server aisle with organized fiber-optic cabling and rack hardware',
+    image: '/images/editorial/service-data-eng-u.webp',
+    imageAlt: 'Server racks and structured data pipeline infrastructure visual',
     capabilities: [
       'Data ingestion from operational databases, CRMs, ERPs, and third-party APIs',
       'Batch and incremental ETL / ELT pipelines with clear transformation layers',
@@ -179,8 +179,8 @@ export const serviceDetails: ServiceRecord[] = [
     intro:
       'We transform raw operational records into clean SQL metric layers, executive KPI dashboards, and practical reporting built around decisions your teams actually make.',
     ctaLabel: 'Discuss Your Analytics Needs',
-    image: '/images/editorial/service-analytics.jpg',
-    imageAlt: 'Analyst reviewing clean blue and slate performance charts on an ultrawide monitor',
+    image: '/images/editorial/service-analytics-u.webp',
+    imageAlt: 'Illustrative analytics dashboard displaying sample traffic and performance charts',
     capabilities: [
       'KPI definition workshops aligned to revenue, retention, and operations',
       'SQL analytics and reusable semantic data modelling',
@@ -220,8 +220,8 @@ export const serviceDetails: ServiceRecord[] = [
     intro:
       'We design bounded, grounded LLM workflows—knowledge search, document intelligence, and internal copilots—complete with citations, permission boundaries, and evaluation checks.',
     ctaLabel: 'Explore a GenAI Use Case',
-    image: '/images/editorial/service-genai.jpg',
-    imageAlt: 'Software engineer working across dual monitors with structured document search and comparison views',
+    image: '/images/editorial/service-genai-u.webp',
+    imageAlt: 'Close-up of modern generative AI assistant applications on a smartphone screen (illustrative reference)',
     capabilities: [
       'Retrieval-Augmented Generation (RAG) assistants grounded in internal docs',
       'Permission-aware enterprise knowledge search with source citations',
@@ -261,8 +261,8 @@ export const serviceDetails: ServiceRecord[] = [
     intro:
       'Where historical data quality and business value align, we apply practical machine learning—forecasting, classification, and scoring—with disciplined baseline evaluation.',
     ctaLabel: 'Assess ML Feasibility',
-    image: '/images/editorial/service-ai-ml.webp',
-    imageAlt: 'Close-up of clean backend application code on a dark editor screen',
+    image: '/images/editorial/service-ai-ml-u.webp',
+    imageAlt: 'Blue-lit data corridor illustrating artificial intelligence and machine learning systems',
     capabilities: [
       'Feasibility assessment of historical data coverage and label quality',
       'Demand/trend forecasting, classification, and lead/risk scoring models',
@@ -302,8 +302,8 @@ export const serviceDetails: ServiceRecord[] = [
     intro:
       'We build responsive, accessible, search-ready corporate websites, landing pages, and e-commerce storefronts engineered for clarity, speed, and qualified enquiries.',
     ctaLabel: 'Discuss Your Website',
-    image: '/images/editorial/service-web-mobile.jpg',
-    imageAlt: 'Laptop and smartphone side by side showing responsive web and mobile interface layouts',
+    image: '/images/editorial/service-web-mobile-u.webp',
+    imageAlt: 'Developer workspace showing responsive website code across desktop, tablet, and smartphone screens',
     capabilities: [
       'Corporate websites and B2B marketing platforms (Astro, React, Next.js)',
       'E-commerce storefronts and conversion-focused landing experiences',
@@ -343,8 +343,8 @@ export const serviceDetails: ServiceRecord[] = [
     intro:
       'We design and engineer reliable Android, iOS, and cross-platform mobile applications with thoughtful onboarding, crisp UX, and dependable API integrations.',
     ctaLabel: 'Discuss Your Mobile App',
-    image: '/images/editorial/service-web-mobile.jpg',
-    imageAlt: 'Laptop and smartphone side by side showing responsive web and mobile interface layouts',
+    image: '/images/editorial/service-web-mobile-u.webp',
+    imageAlt: 'Developer workspace showing responsive website code across desktop, tablet, and smartphone screens',
     capabilities: [
       'Cross-platform Android and iOS apps (React Native / Flutter where appropriate)',
       'Intuitive onboarding, navigation, account management, and workflow UX',
@@ -384,8 +384,8 @@ export const serviceDetails: ServiceRecord[] = [
     intro:
       'We build custom web applications, multi-tenant SaaS products, internal portals, and API integrations engineered for maintainability, security, and clear workflows.',
     ctaLabel: 'Discuss Your Software Build',
-    image: '/images/editorial/service-custom-saas.webp',
-    imageAlt: 'Modular React and web application codebase visible on a dark monitor',
+    image: '/images/editorial/service-custom-saas-u.webp',
+    imageAlt: 'Person interacting with a laptop illustrating custom SaaS software and workflow modules',
     capabilities: [
       'Custom web applications, customer portals, and internal operations tools',
       'Multi-tenant SaaS MVP architecture, billing, and role-based access control',
