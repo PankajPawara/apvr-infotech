@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AnimatedContent from '../components/ui/AnimatedContent';
 import { siteConfig } from '../data/site';
 ---
 
@@ -9,34 +8,24 @@ import { siteConfig } from '../data/site';
   description="Terms of Service placeholder for APVR Infotech pending final legal review prior to production release."
   canonicalPath="/terms"
   noindex={true}
+  headerTone="light"
 >
-  <section class="pt-[calc(var(--header-height)+3.5rem)] pb-14 sm:pt-[calc(var(--header-height)+4.5rem)] sm:pb-20">
-    <AnimatedContent
-      client:idle={{ timeout: 500 }}
-      distance={36}
-      direction="vertical"
-      duration={0.7}
-      ease="power3.out"
-      initialOpacity={0}
-      animateOpacity={true}
-      trigger="mount"
-    >
-    <div class="mx-auto max-w-3xl px-5 sm:px-8 space-y-6">
+  <section class="border-b border-border-token bg-white pt-[calc(var(--header-height-mobile)+3rem)] pb-16 md:pt-[calc(var(--header-height)+4rem)] md:pb-24">
+    <div class="apvr-container max-w-3xl space-y-6">
       <div class="rounded-xl border border-primary/30 bg-surface-soft p-4 text-xs font-medium text-navy">
         <strong>Internal Draft Placeholder:</strong> These Terms of Service must be reviewed and approved by the APVR Infotech business/legal owner before production publication.
       </div>
-      <h1 class="font-[var(--font-heading)] text-3xl font-bold text-navy">Terms of Service</h1>
-      <p class="text-sm leading-relaxed text-body">
+      <h1 class="type-section-h2 text-heading">Terms of Service</h1>
+      <p class="text-base leading-[1.65] text-body">
         Information published on {siteConfig.name}&apos;s website is provided for general overview and business enquiry purposes. Project scopes, deliverables, timelines, and intellectual property terms are governed exclusively by signed client agreements.
       </p>
-      <p class="text-sm leading-relaxed text-body">
+      <p class="text-base leading-[1.65] text-body">
         Contact{' '}
-        <a href={siteConfig.contact.emailHref} className="font-semibold text-primary-accessible underline">
+        <a href={siteConfig.contact.emailHref} class="font-semibold text-primary-hover underline underline-offset-2">
           {siteConfig.contact.email}
         </a>{' '}
         for official engagement documentation.
       </p>
     </div>
-    </AnimatedContent>
   </section>
 </BaseLayout>

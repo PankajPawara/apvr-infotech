@@ -1,62 +1,57 @@
 ---
-import {
-  HiOutlineArrowRight,
-  HiOutlineChatBubbleOvalLeftEllipsis,
-  HiOutlineSparkles,
-} from 'react-icons/hi2';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { finalCtaData } from '../../data/home';
-import { siteConfig } from '../../data/site';
+import AnimatedContent from '../ui/AnimatedContent';
 ---
 
-<section class="bg-gradient-dark-tech relative overflow-x-clip border-t border-white/10 py-16 text-white sm:py-20 lg:py-24">
-  <div class="glass-mesh-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="engineering-grid-dark pointer-events-none absolute inset-0 opacity-85" aria-hidden="true"></div>
+<!-- SEC-14 Final CTA: single primary CTA ("Discuss Your Project") per Decision Q6 -->
+<section class="apvr-section bg-white">
+  <div class="apvr-container">
+    <AnimatedContent
+      client:visible={{ rootMargin: '120px' }}
+      distance={24}
+      scale={0.98}
+      duration={0.65}
+    >
+      <div class="grid items-center gap-10 rounded-[16px] border border-primary/25 bg-surface-soft/75 p-7 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+      <div class="flex flex-col items-start gap-5 lg:col-span-7">
+        <p class="type-label text-primary-hover">
+          Start a Conversation
+        </p>
 
-  <div class="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-10">
-    <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-      <div class="max-w-2xl space-y-4">
-        <h2 class="font-[var(--font-heading)] text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.5rem]">
+        <h2 class="type-section-h2 text-heading">
           {finalCtaData.heading}
         </h2>
-        <p class="text-base leading-relaxed text-footer-text sm:text-lg">
+
+        <p class="type-lead max-w-[54ch] text-body">
           {finalCtaData.body}
         </p>
+
+        <div class="pt-1">
+          <a href={finalCtaData.ctaHref} class="btn-primary group">
+            <span>{finalCtaData.ctaLabel}</span>
+            <HiOutlineArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
       </div>
 
-      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row shrink-0">
-        <a
-          href={finalCtaData.ctaHref}
-          class="animated-btn inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-white hover:bg-primary-hover"
-        >
-          <span>{finalCtaData.ctaLabel}</span>
-          <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
-        </a>
-
-        <a
-          href={siteConfig.contact.whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="animated-btn inline-flex items-center justify-center gap-2 rounded-lg border border-blue-soft/45 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/20"
-        >
-          <HiOutlineChatBubbleOvalLeftEllipsis className="h-4 w-4 text-accent" aria-hidden="true" />
-          <span>Chat on WhatsApp</span>
-        </a>
+      <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-[12px] border border-border-token bg-navy">
+          <img
+            src="/images/editorial/cta-collaborate.jpg"
+            alt="Two engineers reviewing a project roadmap and laptop together in a studio at dusk"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] h-auto w-full object-cover"
+          />
+        </div>
       </div>
-    </div>
-
-    <!-- Frosted full-pill anchor strip with docked icon badge (Pin 2 inspired) -->
-    <div class="glass-pill-bar flex flex-col items-start gap-3 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-5 sm:py-3">
-      <div class="flex items-center gap-3">
-        <span class="dark-icon-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
-          <HiOutlineSparkles className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <p class="text-sm font-medium text-white">
-          Trusted data platforms, practical AI, and scalable digital products built under one engineering partner.
-        </p>
       </div>
-      <span class="shrink-0 pl-12 text-xs font-semibold text-accent sm:pl-0">
-        Build, scale, and evolve
-      </span>
-    </div>
+    </AnimatedContent>
   </div>
 </section>

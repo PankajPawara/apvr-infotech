@@ -9,7 +9,6 @@ import '../styles/global.css';
 import { ClientRouter, fade } from 'astro:transitions';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import SectionProgress from '../components/layout/SectionProgress';
 import { siteConfig } from '../data/site';
 import { buildCanonicalUrl, buildOrganizationSchema, buildWebSiteSchema } from '../lib/seo';
 
@@ -60,9 +59,11 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={buildCanonicalUrl('/images/og-default.jpg')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={buildCanonicalUrl('/images/og-default.jpg')} />
 
     {schemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -70,18 +71,22 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
 
     <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-body selection:bg-primary/15 selection:text-navy">
-    <SectionProgress client:load transition:persist initialPath={Astro.url.pathname} />
+  <body class="flex min-h-screen flex-col bg-[var(--surface-page)] text-body selection:bg-primary/15 selection:text-navy">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
     >
       Skip to main content
     </a>
 
     <Header currentPath={Astro.url.pathname} tone={headerTone} />
 
-    <main id="main-content" data-header-tone={headerTone} class="flex-1" transition:animate={fade({ duration: '0.5s' })}>
+    <main
+      id="main-content"
+      data-header-tone={headerTone}
+      class="flex-1"
+      transition:animate={fade({ duration: '0.28s' })}
+    >
       <slot />
     </main>
 
@@ -92,8 +97,6 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
         if (window.__apvrHeaderInitialized) return;
         window.__apvrHeaderInitialized = true;
 
-        let rafId = null;
-
         const updateHeaderScroll = () => {
           const header = document.getElementById('site-header');
           if (!header) return;
@@ -101,20 +104,12 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
           const tone = main?.getAttribute('data-header-tone') || 'light';
           header.setAttribute('data-header-tone', tone);
           const scrollTop = window.scrollY || document.documentElement.scrollTop;
-          if (scrollTop > 20) header.setAttribute('data-scrolled', 'true');
+          if (scrollTop > 16) header.setAttribute('data-scrolled', 'true');
           else header.removeAttribute('data-scrolled');
         };
 
-        const scheduleHeaderUpdate = () => {
-          if (rafId !== null) return;
-          rafId = window.requestAnimationFrame(() => {
-            rafId = null;
-            updateHeaderScroll();
-          });
-        };
-
-        window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
-        window.addEventListener('resize', scheduleHeaderUpdate, { passive: true });
+        window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+        window.addEventListener('resize', updateHeaderScroll, { passive: true });
         document.addEventListener('astro:page-load', updateHeaderScroll);
 
         updateHeaderScroll();

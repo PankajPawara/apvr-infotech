@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AnimatedContent from '../components/ui/AnimatedContent';
 import { siteConfig } from '../data/site';
 ---
 
@@ -9,34 +8,24 @@ import { siteConfig } from '../data/site';
   description="Privacy Policy placeholder for APVR Infotech pending final legal review prior to production release."
   canonicalPath="/privacy-policy"
   noindex={true}
+  headerTone="light"
 >
-  <section class="pt-[calc(var(--header-height)+3.5rem)] pb-14 sm:pt-[calc(var(--header-height)+4.5rem)] sm:pb-20">
-    <AnimatedContent
-      client:idle={{ timeout: 500 }}
-      distance={36}
-      direction="vertical"
-      duration={0.7}
-      ease="power3.out"
-      initialOpacity={0}
-      animateOpacity={true}
-      trigger="mount"
-    >
-    <div class="mx-auto max-w-3xl px-5 sm:px-8 space-y-6">
+  <section class="border-b border-border-token bg-white pt-[calc(var(--header-height-mobile)+3rem)] pb-16 md:pt-[calc(var(--header-height)+4rem)] md:pb-24">
+    <div class="apvr-container max-w-3xl space-y-6">
       <div class="rounded-xl border border-primary/30 bg-surface-soft p-4 text-xs font-medium text-navy">
         <strong>Internal Draft Placeholder:</strong> This Privacy Policy text must be reviewed and approved by the APVR Infotech business/legal owner before production publication.
       </div>
-      <h1 class="font-[var(--font-heading)] text-3xl font-bold text-navy">Privacy Policy</h1>
-      <p class="text-sm leading-relaxed text-body">
-        {siteConfig.name} collects enquiry information (name, business email, company, service interest, and project message) solely to respond to legitimate business enquiries submitted through this website.
+      <h1 class="type-section-h2 text-heading">Privacy Policy</h1>
+      <p class="text-base leading-[1.65] text-body">
+        {siteConfig.name} collects enquiry information (name, work email, company, area of interest, optional budget/timeline, and project challenge) solely to respond to legitimate business enquiries submitted through this website.
       </p>
-      <p class="text-sm leading-relaxed text-body">
+      <p class="text-base leading-[1.65] text-body">
         For privacy questions or data removal requests, contact{' '}
-        <a href={siteConfig.contact.emailHref} class="font-semibold text-primary-accessible underline">
+        <a href={siteConfig.contact.emailHref} class="font-semibold text-primary-hover underline underline-offset-2">
           {siteConfig.contact.email}
         </a>
         .
       </p>
     </div>
-    </AnimatedContent>
   </section>
 </BaseLayout>

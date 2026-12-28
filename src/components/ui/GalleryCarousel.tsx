@@ -7,9 +7,17 @@ interface GalleryCarouselProps<T> {
   items: T[];
   label: string;
   renderItem: (item: T, index: number) => ReactNode;
+  viewportClassName?: string;
+  arrowPositionClassName?: string;
 }
 
-export default function GalleryCarousel<T>({ items, label, renderItem }: GalleryCarouselProps<T>) {
+export default function GalleryCarousel<T>({
+  items,
+  label,
+  renderItem,
+  viewportClassName = 'px-1 py-2',
+  arrowPositionClassName = '',
+}: GalleryCarouselProps<T>) {
   const [visibleCount, setVisibleCount] = useState(3);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -63,14 +71,14 @@ export default function GalleryCarousel<T>({ items, label, renderItem }: Gallery
               type="button"
               onClick={prev}
               aria-label={`Previous ${label} slide`}
-              className="absolute -left-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border-token bg-white text-navy shadow-sm transition-colors duration-200 hover:border-primary-accessible hover:bg-primary-accessible hover:text-white active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-primary-accessible sm:-left-5"
+              className={`specular-btn specular-btn--circle absolute -left-2 z-20 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary-accessible sm:-left-5 ${arrowPositionClassName}`}
             >
               <HiOutlineChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
 
           {/* Sliding Viewport */}
-          <div className="w-full overflow-hidden px-1 py-2">
+          <div className={`w-full overflow-hidden ${viewportClassName}`}>
             <motion.div
               className="flex items-stretch"
               animate={{ x: `-${(safeIndex * 100) / visibleCount}%` }}
@@ -94,7 +102,7 @@ export default function GalleryCarousel<T>({ items, label, renderItem }: Gallery
               type="button"
               onClick={next}
               aria-label={`Next ${label} slide`}
-              className="absolute -right-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border-token bg-white text-navy shadow-sm transition-colors duration-200 hover:border-primary-accessible hover:bg-primary-accessible hover:text-white active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-primary-accessible sm:-right-5"
+              className={`specular-btn specular-btn--circle absolute -right-2 z-20 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary-accessible sm:-right-5 ${arrowPositionClassName}`}
             >
               <HiOutlineChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

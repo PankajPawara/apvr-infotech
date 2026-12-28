@@ -1,70 +1,46 @@
 ---
-import { HiOutlineStar } from 'react-icons/hi2';
 import { testimonialsData } from '../../data/home';
+import { filterVerified } from '../../lib/env';
 import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
+import TestimonialsCarousel from './TestimonialsCarousel';
+
+/**
+ * SEC-11 Testimonials — CONDITIONAL (Decision D5 / CR-04).
+ * - Kept visible locally for preview (`needsConsent: true`) in a smooth horizontal carousel.
+ * - Auto-collapses completely with zero blank space when PUBLISH_ONLY_VERIFIED=true or empty.
+ */
+const visibleTestimonials = filterVerified(testimonialsData.items);
+const shouldRender = visibleTestimonials.length > 0;
 ---
 
-<section id="testimonials" class="overflow-x-clip border-b border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-12">
-    <SectionHeading
-      eyebrow={testimonialsData.eyebrow}
-      heading={testimonialsData.heading}
-    />
+{shouldRender && (
+  <section
+    id="testimonials"
+    class="apvr-section border-b border-border-token bg-surface-soft/55"
+  >
+    <div class="apvr-container flex flex-col gap-10 lg:gap-12">
+      <AnimatedContent
+        client:visible={{ rootMargin: '120px' }}
+        distance={24}
+        duration={0.6}
+        className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <SectionHeading
+          eyebrow={testimonialsData.eyebrow}
+          heading={testimonialsData.heading}
+        />
+        {visibleTestimonials.some((item) => item.needsConsent) && (
+          <p class="text-[11px] font-medium text-muted">
+            Preview entries — verify consent or remove before production deploy
+          </p>
+        )}
+      </AnimatedContent>
 
-    <!-- Side-by-side open editorial quotes (no enclosing card boxes) -->
-    <AnimatedContent
-      client:visible={{ rootMargin: '250px' }}
-      distance={52}
-      direction="vertical"
-      duration={0.8}
-      stagger={0.12}
-      ease="power3.out"
-      initialOpacity={0}
-      animateOpacity={true}
-      threshold={0.1}
-      once={true}
-    >
-      <div class="grid gap-10 md:grid-cols-2 md:gap-14">
-        {testimonialsData.items.map((item) => (
-          <figure class="flex flex-col justify-between border-t-2 border-navy/20 pt-7">
-            <div class="space-y-5">
-              <div class="flex items-center gap-0.5" role="img" aria-label={`${item.rating} out of 5 rating`}>
-                {Array.from({ length: item.rating }).map(() => (
-                  <HiOutlineStar className="h-4 w-4 fill-star text-star" aria-hidden="true" />
-                ))}
-              </div>
-
-              <blockquote class="font-[var(--font-heading)] text-lg font-medium leading-relaxed text-navy sm:text-xl">
-                &ldquo;{item.quote}&rdquo;
-              </blockquote>
-            </div>
-
-            <figcaption class="mt-7 flex items-center gap-3.5 border-t border-navy/10 pt-5">
-              {item.avatar && (
-                <img
-                  src={item.avatar}
-                  alt={`${item.name}, ${item.role}`}
-                  width="48"
-                  height="48"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-12 w-12 shrink-0 rounded-full border border-border-token object-cover object-top"
-                />
-              )}
-              <div>
-                <p class="font-[var(--font-heading)] text-sm font-bold text-navy">
-                  {item.name}
-                </p>
-                <p class="text-xs text-muted">
-                  {item.role}, {item.company}
-                  {item.needsConsent && ' (Preview)'}
-                </p>
-              </div>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </AnimatedContent>
-  </div>
-</section>
+      <TestimonialsCarousel
+        client:visible={{ rootMargin: '200px' }}
+        items={visibleTestimonials}
+      />
+    </div>
+  </section>
+)}

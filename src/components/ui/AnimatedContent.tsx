@@ -91,11 +91,11 @@ const WIPES: Record<string, string> = {
 const AnimatedContent = ({
   children,
   container,
-  distance = 100,
+  distance = 44,
   direction = 'vertical',
   reverse = false,
-  duration = 0.8,
-  ease = 'power3.out',
+  duration = 1.05,
+  ease = 'power2.out',
   initialOpacity = 0,
   animateOpacity = true,
   scale = 1,
@@ -103,7 +103,7 @@ const AnimatedContent = ({
   rotate = 0,
   tilt = 0,
   wipe = 'none',
-  threshold = 0.1,
+  threshold = 0.18,
   delay = 0,
   stagger = 0,
   staggerFrom = 'start',
@@ -150,13 +150,26 @@ const AnimatedContent = ({
 
       gsap.set(el, { visibility: 'visible' });
 
+      const markSettled = () => {
+        el.setAttribute('data-ac-state', 'visible');
+      };
+
       if (reduce) {
+        gsap.set(targets, { opacity: 1, clearProps: mask ? 'filter,transform,maskImage,webkitMaskImage' : 'filter,transform' });
+        markSettled();
         callbacksRef.current.onComplete?.();
         return;
       }
 
+      el.setAttribute('data-ac-state', 'ready');
+
+      const effectiveDuration = scrub ? duration : Math.max(duration, 1.05);
+      const effectiveDistance = scrub ? distance : Math.max(distance, 40);
+      const effectiveThreshold = Math.max(threshold, 0.16);
+      const effectiveEase = ease === 'power3.out' ? 'power2.out' : ease;
+
       const from: gsap.TweenVars = {
-        [axis]: distance * sign,
+        [axis]: effectiveDistance * sign,
         scale,
         opacity: animateOpacity ? initialOpacity : 1
       };
@@ -164,8 +177,8 @@ const AnimatedContent = ({
         [axis]: 0,
         scale: 1,
         opacity: 1,
-        duration,
-        ease
+        duration: effectiveDuration,
+        ease: effectiveEase
       };
 
       if (blur > 0) {
@@ -217,6 +230,7 @@ const AnimatedContent = ({
         onComplete: () => {
           callbacksRef.current.onComplete?.();
           settle();
+          markSettled();
           if (once && !scrub) disappear();
         }
       });
@@ -227,7 +241,7 @@ const AnimatedContent = ({
         return;
       }
 
-      const start = `top ${(1 - threshold) * 100}%`;
+      const start = `top ${(1 - effectiveThreshold) * 100}%`;
 
       if (scrub) {
         ScrollTrigger.create({
@@ -241,12 +255,20 @@ const AnimatedContent = ({
         return;
       }
 
-      ScrollTrigger.create({
+      const st = ScrollTrigger.create({
         trigger: el,
         scroller,
         start,
         once,
         onEnter: () => tl.play(),
+        onEnterBack: once ? () => tl.play() : undefined,
+        onLeave: once
+          ? () => {
+              tl.progress(1);
+              settle();
+              markSettled();
+            }
+          : undefined,
         onLeaveBack: once
           ? undefined
           : () => {
@@ -254,6 +276,17 @@ const AnimatedContent = ({
               tl.reverse();
             }
       });
+
+      // Never leave content hidden if already scrolled past or inside the viewport on mount
+      const rect = el.getBoundingClientRect();
+      const triggerY = window.innerHeight * (1 - effectiveThreshold);
+      if (rect.bottom <= 0 || st.progress >= 1) {
+        tl.progress(1);
+        settle();
+        markSettled();
+      } else if (rect.top <= triggerY) {
+        tl.play();
+      }
     }, el);
 
     return () => {
@@ -287,7 +320,7 @@ const AnimatedContent = ({
   ]);
 
   return (
-    <div ref={ref} className={className || undefined} style={style} {...props}>
+    <div ref={ref} data-animated-content className={className || undefined} style={style} {...props}>
       {children}
     </div>
   );

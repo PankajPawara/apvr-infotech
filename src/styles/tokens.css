@@ -1,29 +1,73 @@
 :root {
-  /* APVR-INFOTECH — Modern Premium Blue Technology Design System */
-  --color-navy: #0B1F3A;            /* Deep Navy — primary dark, footer, dark bands */
-  --color-navy-deep: #0B1F3A;       /* Unified Deep Navy anchor */
-  --color-navy-mid: #0B2545;        /* Dark technology gradient midpoint */
-  --color-blue-900: #1E40AF;        /* Dark technology gradient highlight */
-  --color-primary: #2563EB;         /* Royal Blue — main brand, buttons, icons */
-  --color-primary-accessible: #2563EB; /* 5.17:1 contrast with white */
-  --color-primary-hover: #1D4ED8;   /* Blue 700 — button hover */
-  --color-blue-500: #3B82F6;        /* Supporting Blue 500 */
-  --color-accent: #38BDF8;          /* Sky Cyan — accent, dark highlights, footer links */
-  --color-blue-soft: #93C5FD;       /* Blue 300 — card hover border, soft dark ink */
-  --color-surface-soft: #DBEAFE;    /* Blue 100 — soft tint surface */
-  --color-surface-subtle: #F5F9FF;  /* Ice White — bright secondary surface */
-  --color-bg: #FFFFFF;              /* Pure White */
+  /* =========================================================================
+     APVR Infotech — v2.3 Locked Brand Palette (26 Dec 2026 Handoff)
+     Light-first theme + Deep Navy (#0B1E3A) Hero, Why APVR & Footer
+     ========================================================================= */
+  --brand-navy: #0B1E3A;
+  --brand-navy-mid: #10284A;
+  --brand-blue: #3C72FC;
+  --brand-blue-hover: #2B5CE0;
+  --brand-blue-soft: #93B4FE;
+  --brand-pale-blue: #EAF2FC;
+  --brand-white: #FFFFFF;
+  --brand-ink-body: #344256;
+  --brand-ink-muted: #526277;
+  --brand-border: #DCE4EF;
+  --brand-border-strong: #C3CFE0;
 
-  /* Neutral & Text Tokens */
-  --color-heading: #0F172A;         /* Primary headings on light (17.9:1 on white) */
-  --color-text-body: #475569;       /* Body copy on light (7.6:1 on white) */
-  --color-text-muted: #64748B;      /* Slate secondary text (4.76:1 on white, AA) */
-  --color-footer-text: #E2E8F0;     /* Crisp light text on Deep Navy */
-  --color-footer-muted: #94A3B8;    /* Muted text for dark surfaces only (6.3:1 on #0B1F3A) */
-  --color-border: #E8EEF6;          /* Light Grey hairlines */
-  --color-border-strong: #CBD5E1;   /* Defined light borders */
+  /* =========================================================================
+     Semantic Theme Tokens (future Dark/Light mode ready via [data-theme="dark"])
+     ========================================================================= */
+  --surface-page: var(--brand-white);
+  --surface-card: var(--brand-white);
+  --surface-soft: var(--brand-pale-blue);
+  --surface-subtle: #F4F8FD;
+  --surface-elevated: var(--brand-white);
+  --surface-navy: var(--brand-navy);
+  --surface-navy-card: #12294A;
+  --surface-navy-border: rgba(147, 180, 254, 0.22);
+
+  --ink-heading: var(--brand-navy);
+  --ink-body: var(--brand-ink-body);
+  --ink-muted: var(--brand-ink-muted);
+  --ink-on-navy: #F8FAFC;
+  --ink-on-navy-body: #E2E8F0;
+  --ink-on-navy-muted: #9FB1C8;
+
+  --border-default: var(--brand-border);
+  --border-strong: var(--brand-border-strong);
+
+  --accent-primary: var(--brand-blue);
+  --accent-primary-hover: var(--brand-blue-hover);
+  --accent-btn-bg: #2B5CE0; /* WCAG AA 5.4:1 contrast with #FFFFFF text */
+  --accent-btn-hover: #1E49BE;
+  --accent-on-dark: #7AA2FF;
+
+  /* Legacy alias mapping (keeps existing components aligned until Chunks 2–5) */
+  --color-navy: var(--surface-navy);
+  --color-navy-deep: var(--surface-navy);
+  --color-navy-mid: var(--brand-navy-mid);
+  --color-blue-900: #1E40AF;
+  --color-primary: var(--accent-primary);
+  --color-primary-accessible: var(--accent-primary-hover);
+  --color-primary-hover: var(--accent-primary-hover);
+  --color-blue-500: #5584FF;
+  --color-accent: var(--accent-on-dark);
+  --color-blue-soft: var(--brand-blue-soft);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-bg: var(--surface-page);
+
+  --color-heading: var(--ink-heading);
+  --color-text-body: var(--ink-body);
+  --color-text-muted: var(--ink-muted);
+  --color-footer-text: var(--ink-on-navy-body);
+  --color-footer-muted: var(--ink-on-navy-muted);
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
   --color-star: #F59E0B;
 
+  /* Semantic Status */
   --color-success: #15803D;
   --color-success-bg: #DCFCE7;
   --color-success-text: #14532D;
@@ -31,79 +75,85 @@
   --color-error-bg: #FEE2E2;
   --color-error-text: #7F1D1D;
 
-  /* Official Gradient System */
-  --gradient-brand: linear-gradient(135deg, #0B1F3A 0%, #1D4ED8 55%, #38BDF8 100%);
-  --gradient-soft: linear-gradient(180deg, #DBEAFE 0%, #F5F9FF 52%, #FFFFFF 100%);
-  --gradient-dark-tech: linear-gradient(135deg, #0F172A 0%, #0B2545 55%, #1E40AF 100%);
+  /* Restrained Gradients & Washes */
+  --gradient-brand: linear-gradient(135deg, #0B1E3A 0%, #2B5CE0 60%, #3C72FC 100%);
+  --gradient-soft: linear-gradient(180deg, #EAF2FC 0%, #F4F8FD 56%, #FFFFFF 100%);
+  --gradient-dark-tech: linear-gradient(135deg, #0B1E3A 0%, #10284A 100%);
 
-  /* Atmospheric Wash & Edge Fade Tokens */
-  --wash-light: radial-gradient(circle at 16% 12%, rgba(37, 99, 235, 0.11) 0%, transparent 45%),
-    radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.12) 0%, transparent 42%);
-  --wash-navy: radial-gradient(circle at 84% 16%, rgba(56, 189, 248, 0.18) 0%, transparent 44%),
-    radial-gradient(circle at 14% 88%, rgba(37, 99, 235, 0.28) 0%, transparent 46%);
+  /* Legacy preview glass/mesh tokens kept temporarily for un-migrated sections */
+  --wash-light: radial-gradient(circle at 16% 12%, rgba(60, 114, 252, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 86% 24%, rgba(60, 114, 252, 0.06) 0%, transparent 42%);
+  --wash-navy: radial-gradient(circle at 84% 16%, rgba(122, 162, 255, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(60, 114, 252, 0.2) 0%, transparent 46%);
+  --glass-light-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 248, 253, 0.92) 100%);
+  --glass-pillar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 248, 253, 0.94) 100%);
+  --glass-dark-bg: rgba(18, 41, 74, 0.85);
+  --glass-border-light: var(--border-default);
+  --glass-border-blue: var(--border-default);
+  --glass-border-dark: var(--surface-navy-border);
+  --glass-pill-bg: rgba(255, 255, 255, 0.08);
+  --glass-pill-border: rgba(147, 180, 254, 0.26);
+  --hero-glass-mesh: none;
+  --about-glass-mesh: linear-gradient(180deg, #F4F8FD 0%, #EAF2FC 100%);
+  --dark-glass-mesh: radial-gradient(circle at 85% 20%, rgba(60, 114, 252, 0.16) 0%, transparent 45%);
 
-  /* True Frosted Glass Tokens (visible refraction + crisp specular rims) */
-  --glass-light-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(219, 234, 254, 0.44) 100%);
-  --glass-pillar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(245, 249, 255, 0.56) 52%, rgba(219, 234, 254, 0.34) 100%);
-  --glass-dark-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(56, 189, 248, 0.06) 55%, rgba(37, 99, 235, 0.08) 100%);
-  --glass-border-light: rgba(255, 255, 255, 0.85);
-  --glass-border-blue: rgba(255, 255, 255, 0.75);
-  --glass-border-dark: rgba(147, 197, 253, 0.32);
-  --glass-pill-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(56, 189, 248, 0.10) 55%, rgba(255, 255, 255, 0.10) 100%);
-  --glass-pill-border: rgba(255, 255, 255, 0.32);
-
-  /* Luminous Mesh Backdrops (placed behind frosted glass so refraction reads clearly) */
-  --hero-glass-mesh:
-    radial-gradient(circle at 68% 36%, rgba(56, 189, 248, 0.48) 0%, transparent 32%),
-    radial-gradient(circle at 86% 68%, rgba(37, 99, 235, 0.42) 0%, transparent 34%),
-    radial-gradient(circle at 52% 78%, rgba(29, 78, 216, 0.28) 0%, transparent 30%),
-    radial-gradient(circle at 12% 16%, rgba(147, 197, 253, 0.36) 0%, transparent 38%);
-  --about-glass-mesh:
-    radial-gradient(circle at 18% 82%, rgba(37, 99, 235, 0.42) 0%, transparent 34%),
-    radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.46) 0%, transparent 36%),
-    radial-gradient(circle at 84% 78%, rgba(29, 78, 216, 0.40) 0%, transparent 34%),
-    linear-gradient(180deg, #F5F9FF 0%, #DBEAFE 58%, #BFDBFE 100%);
-  --dark-glass-mesh:
-    radial-gradient(circle at 15% 40%, rgba(56, 189, 248, 0.30) 0%, transparent 34%),
-    radial-gradient(circle at 55% 78%, rgba(37, 99, 235, 0.36) 0%, transparent 36%),
-    radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.26) 0%, transparent 32%);
-
-  /* Typography */
+  /* Typography — CR-02: Poppins (headings) + Inter (body/UI) */
   --font-heading: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Shadows & Radii */
-  --shadow-card: 0 4px 20px -4px rgba(11, 31, 58, 0.06);
-  --shadow-card-hover: 0 14px 32px -8px rgba(37, 99, 235, 0.14);
-  --shadow-glass:
-    0 20px 50px -16px rgba(11, 31, 58, 0.20),
-    0 4px 16px -4px rgba(37, 99, 235, 0.12),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
-    inset 1px 0 0 0 rgba(255, 255, 255, 0.68),
-    inset 0 -1px 0 0 rgba(147, 197, 253, 0.45);
-  --shadow-glass-dark:
-    0 18px 40px -16px rgba(7, 21, 43, 0.55),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 0 rgba(56, 189, 248, 0.18);
-  --shadow-nav: 0 8px 28px -8px rgba(11, 31, 58, 0.10);
+  /* Shadows (prefer 1px border before shadow) */
+  --shadow-card: 0 2px 10px -2px rgba(11, 30, 58, 0.04);
+  --shadow-card-hover: 0 10px 26px -10px rgba(11, 30, 58, 0.10);
+  --shadow-glass: 0 8px 24px -12px rgba(11, 30, 58, 0.08);
+  --shadow-glass-dark: 0 12px 28px -14px rgba(2, 6, 23, 0.45);
+  --shadow-nav: 0 4px 20px -8px rgba(11, 30, 58, 0.08);
 
-  --radius-btn: 0.5rem;
-  --radius-card: 1rem;
-  --radius-panel: 1.5rem;
+  /* Radii & Controls (8px rhythm) */
+  --radius-btn: 0.5rem;      /* 8px */
+  --radius-input: 0.5rem;    /* 8px */
+  --radius-card: 0.875rem;   /* 14px (consistent family within 12–16px) */
+  --radius-panel: 1rem;      /* 16px */
 
-  /* Spacing & Layout */
-  --header-height: 4.5rem;
-  --container-max: 75rem;
+  --control-btn-height: 3rem;      /* 48px */
+  --control-input-height: 3.25rem; /* 52px */
+  --control-textarea-min: 8.75rem; /* 140px */
 
-  /* Unified Motion Tokens (slow, smooth, zero bounce) */
-  --m-out-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  /* Layout & Grid */
+  --header-height: 4.5rem;          /* 72px desktop */
+  --header-height-mobile: 4rem;     /* 64px mobile */
+  --container-max: 75rem;           /* 1200px max content width */
+  --section-space-mobile: 3.5rem;   /* 56px */
+  --section-space-tablet: 4.5rem;   /* 72px */
+  --section-space-desktop: 6rem;    /* 96px */
+
+  /* Unified Motion Tokens (restrained, GPU-only) */
+  --m-out-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --m-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --m-in: 280ms;
-  --m-out: 340ms;
-  --m-press: 160ms;
-  --m-state: 380ms;
-  --m-close: 300ms;
-  --m-reveal: 1250ms;
-  --m-faq-open: 620ms;
-  --m-faq-close: 480ms;
+  --m-in: 220ms;
+  --m-out: 260ms;
+  --m-press: 140ms;
+  --m-state: 240ms;
+  --m-close: 220ms;
+  --m-reveal: 550ms;
+  --m-faq-open: 280ms;
+  --m-faq-close: 220ms;
+}
+
+/* Prepared semantic dark-theme override (no toggle UI enabled in v2) */
+[data-theme="dark"] {
+  --surface-page: #071426;
+  --surface-card: #0E203B;
+  --surface-soft: #12294A;
+  --surface-subtle: #0B1B33;
+  --surface-elevated: #142E52;
+
+  --ink-heading: #F8FAFC;
+  --ink-body: #D6E0EC;
+  --ink-muted: #9FB1C8;
+
+  --border-default: rgba(147, 180, 254, 0.18);
+  --border-strong: rgba(147, 180, 254, 0.32);
+
+  --accent-primary: #5584FF;
+  --accent-primary-hover: #7AA2FF;
 }

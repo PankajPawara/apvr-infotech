@@ -1,9 +1,31 @@
 ---
-import { HiOutlineCheck } from 'react-icons/hi2';
-import { proofCommitments, proofMetrics } from '../../data/home';
+import {
+  HiOutlineCalendarDays,
+  HiOutlineCheckBadge,
+  HiOutlineRocketLaunch,
+  HiOutlineUserGroup,
+} from 'react-icons/hi2';
+import { proofMetrics } from '../../data/home';
+import { filterVerified } from '../../lib/env';
 import CountUp from '../ui/CountUp';
 
-const cleanCommitment = (text: string) => text.replace(/\s*•\s*/g, ', ');
+/**
+ * SEC-03 Proof Strip — CONDITIONAL (Decision D5 / CR-04).
+ * - Clean inline horizontal pale-blue band (#EAF2FC) with outlined blue icons,
+ *   bold first-view CountUp numerals, crisp labels, and hairline vertical dividers.
+ * - Contained inside `apvr-container` (not full-width edge-to-edge).
+ * - Auto-collapses completely when `PUBLISH_ONLY_VERIFIED=true` or when empty.
+ */
+const visibleMetrics = filterVerified(proofMetrics);
+const hasPreviewMetrics = visibleMetrics.some((item) => item.needsConsent);
+const shouldRender = visibleMetrics.length > 0;
+
+const metricIconMap = {
+  briefcase: HiOutlineRocketLaunch,
+  calendar: HiOutlineCalendarDays,
+  award: HiOutlineUserGroup,
+  users: HiOutlineCheckBadge,
+} as const;
 
 function parseMetricValue(raw: string) {
   const match = raw.trim().match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
@@ -17,56 +39,56 @@ function parseMetricValue(raw: string) {
 }
 ---
 
-<section aria-label="Company overview and proof points" class="border-b border-border-token bg-white">
-  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
-    <!-- Open Horizontal Metric Ledger (zero boxes, zero icon squares) -->
-    <div class="grid grid-cols-2 sm:grid-cols-4">
-      {proofMetrics.map((metric, idx) => {
-        const parsed = parseMetricValue(metric.value);
-        const borderClasses = [
-          idx < 2 ? 'border-b border-border-token sm:border-b-0' : '',
-          idx % 2 === 0 ? 'border-r border-border-token sm:border-r-0' : '',
-          idx > 0 ? 'sm:border-l sm:border-border-token' : '',
-        ]
-          .filter(Boolean)
-          .join(' ');
-        return (
-          <div class={`px-4 py-8 sm:px-6 sm:py-10 lg:px-8 ${borderClasses}`}>
-            <p class="tabular-figures font-[var(--font-heading)] text-3xl font-bold tracking-[-0.03em] text-navy sm:text-4xl lg:text-[2.75rem]">
-              {parsed ? (
-                <CountUp
-                  client:visible
-                  from={0}
-                  to={parsed.target}
-                  prefix={parsed.prefix}
-                  suffix={parsed.suffix}
-                  decimals={parsed.decimals}
-                  duration={1.8}
-                  delay={idx * 0.1}
-                  easing="easeOut"
-                  trigger="view"
-                  replayOnHover={true}
-                />
-              ) : (
-                metric.value
-              )}
-            </p>
-            <p class="mt-1.5 text-sm font-medium text-muted">
-              {metric.label}
-            </p>
-          </div>
-        );
-      })}
-    </div>
+{shouldRender && (
+  <section
+    aria-label="Verified credentials and delivery commitments"
+    class="border-b border-border-token bg-surface-soft py-6 sm:py-7"
+  >
+    <div class="apvr-container">
+      <div class="grid grid-cols-2 gap-y-6 gap-x-4 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-navy/15">
+        {visibleMetrics.map((metric, idx) => {
+          const Icon = metricIconMap[metric.icon];
+          const parsed = parseMetricValue(metric.value);
+          return (
+            <div class="flex items-center justify-center gap-3 px-2 lg:px-6">
+              <Icon
+                className="h-8 w-8 shrink-0 text-primary-hover sm:h-9 sm:w-9"
+                aria-hidden="true"
+              />
+              <div class="min-w-0 text-left">
+                <p class="tabular-figures font-[var(--font-heading)] text-xl font-extrabold leading-tight tracking-[-0.025em] text-navy sm:text-2xl lg:text-[1.65rem]">
+                  {parsed ? (
+                    <CountUp
+                      client:visible
+                      from={0}
+                      to={parsed.target}
+                      prefix={parsed.prefix}
+                      suffix={parsed.suffix}
+                      decimals={parsed.decimals}
+                      duration={1.5}
+                      delay={idx * 0.08}
+                      easing="easeOut"
+                      trigger="view"
+                      replayOnHover={false}
+                    />
+                  ) : (
+                    metric.value
+                  )}
+                </p>
+                <p class="text-[11px] font-medium leading-snug text-body sm:text-xs">
+                  {metric.label}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
 
-    <!-- Unboxed Positioning Commitments Row -->
-    <div class="grid gap-3 border-t border-border-token py-5 text-sm text-navy sm:grid-cols-3 sm:gap-6">
-      {proofCommitments.map((item) => (
-        <div class="flex items-start gap-2.5">
-          <HiOutlineCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary-accessible" aria-hidden="true" />
-          <span>{cleanCommitment(item)}</span>
-        </div>
-      ))}
+      {hasPreviewMetrics && (
+        <p class="mt-4 text-center text-[11px] font-medium text-muted">
+          Preview figures — verify or remove before production deploy
+        </p>
+      )}
     </div>
-  </div>
-</section>
+  </section>
+)}

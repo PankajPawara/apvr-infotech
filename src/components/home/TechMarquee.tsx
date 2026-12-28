@@ -4,15 +4,15 @@ import LogoLoop, { type LogoItem } from '../ui/LogoLoop';
 import { marqueeTechnologies, techBrandColorMap, techIconMap } from './techIcons';
 
 /**
- * Core engineering stack section powered by React Bits LogoLoop (CSS variant).
- * Uses the user-supplied LogoLoop configuration with APVR's authentic technology stack.
+ * SEC-10 Technology Expertise — Moving LogoLoop marquee retained per CR-05.
+ * All 6 capability groups confirmed by APVR on 26 Dec 2026.
  */
 export default function TechMarquee() {
   const logoItems = useMemo<LogoItem[]>(
     () =>
       marqueeTechnologies.map((tech) => {
         const Icon = techIconMap[tech] ?? HiOutlineServerStack;
-        const brandColor = techBrandColorMap[tech] ?? '#2563EB';
+        const brandColor = techBrandColorMap[tech] ?? '#3C72FC';
         return {
           node: (
             <span style={{ color: brandColor }} className="inline-flex items-center justify-center">
@@ -28,39 +28,43 @@ export default function TechMarquee() {
 
   return (
     <section
-      aria-label="Core engineering technology ecosystem"
-      className="border-b border-border-token bg-surface-subtle py-8 sm:py-10"
+      id="technologies"
+      aria-label="Technology expertise across APVR capabilities"
+      className="border-b border-border-token bg-white py-14 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
-        <p className="mb-5 text-xs font-medium text-muted">
-          Core engineering stack across data, AI, and web platforms
+      <div className="apvr-container mb-8 flex flex-col gap-3">
+        <p className="type-label inline-flex self-start rounded-full border border-border-token bg-surface-soft px-3.5 py-1 text-primary-hover">
+          Technology Expertise
         </p>
+        <h2 className="type-section-h2 text-heading">
+          Technologies used everyday
+        </h2>
       </div>
 
-      <div className="mx-auto max-w-[var(--container-max)] md:pl-14 md:pr-5 lg:pl-16 xl:px-8">
+      <div className="apvr-container">
         <LogoLoop
           logos={logoItems}
-          speed={100}
+          speed={85}
           direction="left"
-          logoHeight={48}
-          gap={56}
+          logoHeight={44}
+          gap={52}
           hoverSpeed={0}
           scaleOnHover={true}
           layout="line"
-          bend={0.5}
+          bend={0}
           focus={0}
           magnify={0}
           tiltX={0}
           tiltY={0}
           fadeOut={true}
-          fadeOutWidth={0.12}
+          fadeOutWidth={0.1}
           scrollBoost={0}
           step={false}
           muted={0}
           labels="below"
           draggable={true}
-          intro={true}
-          ariaLabel="Core engineering technologies"
+          intro={false}
+          ariaLabel="APVR Infotech technology stack"
           className="text-navy"
         />
       </div>

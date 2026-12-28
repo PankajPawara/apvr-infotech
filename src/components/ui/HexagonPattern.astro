@@ -1,0 +1,35 @@
+---
+/**
+ * Subtle geometric SVG hexagon honeycomb background (zero-JS SSR).
+ * Tuned to APVR Royal Blue at ultra-low opacity so foreground content stays primary.
+ */
+interface Props {
+  className?: string;
+  strokeClass?: string;
+  idSuffix?: string;
+}
+
+const {
+  className = '',
+  strokeClass = 'stroke-primary/9',
+  idSuffix = 'default',
+} = Astro.props;
+const patternId = `hex-pattern-${idSuffix}`;
+---
+
+<svg
+  aria-hidden="true"
+  class={`pointer-events-none absolute inset-0 h-full w-full fill-none ${strokeClass} ${className}`}
+>
+  <defs>
+    <pattern id={patternId} width="56" height="96.995" patternUnits="userSpaceOnUse">
+      <path
+        d="M28 0L56 16.166V48.497L28 64.663L0 48.497V16.166Z M28 48.497L56 64.663V96.995L28 113.16L0 96.995V64.663Z M0 48.497L-28 64.663M56 48.497L84 64.663"
+        stroke-width="0.9"
+      />
+      <circle cx="28" cy="32.33" r="1.2" class="fill-primary/14" stroke="none" />
+      <circle cx="0" cy="80.83" r="1.2" class="fill-primary/10" stroke="none" />
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+</svg>

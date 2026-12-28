@@ -1,64 +1,133 @@
 ---
-import { HiOutlineArrowUpRight } from 'react-icons/hi2';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { problemsData } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
+
+const problemPhotoMap: Record<string, { src: string; alt: string; w: number; h: number }> = {
+  'disconnected-data': {
+    src: '/images/editorial/problem-disconnected-data.jpg',
+    alt: 'Unplugged Ethernet cables, USB cords, and separate external drives spread across a grey desk',
+    w: 1280,
+    h: 720,
+  },
+  'unclear-performance': {
+    src: '/images/editorial/problem-unclear-performance-u.webp',
+    alt: 'Laptop displaying illustrative analytics charts highlighting unclear reporting across metrics',
+    w: 1280,
+    h: 800,
+  },
+  'manual-workflows': {
+    src: '/images/editorial/problem-manual-workflows-u.webp',
+    alt: 'Team member sorting through printed documents and manual paperwork at a desk',
+    w: 600,
+    h: 375,
+  },
+  'hard-to-find-knowledge': {
+    src: '/images/editorial/problem-hard-to-find-knowledge-u.webp',
+    alt: 'Professional pausing thoughtfully while reviewing scattered papers beside a laptop',
+    w: 600,
+    h: 375,
+  },
+  'digital-product-limitations': {
+    src: '/images/editorial/problem-digital-product-limitations-u.webp',
+    alt: 'User concentrating closely on a laptop screen illustrating digital workflow friction',
+    w: 408,
+    h: 255,
+  },
+};
 ---
 
-<section id="problems" class="border-y border-border-token bg-surface-subtle py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-12">
-    <SectionHeading
-      eyebrow={problemsData.eyebrow}
-      heading={problemsData.heading}
-      supportingCopy={problemsData.supportingCopy}
-    />
+<!-- SEC-06 Business Problems We Solve: Single-column stacked rows (one challenge per row) with real-life editorial photos (blue palette, zero red) -->
+<section id="problems" class="apvr-section border-b border-border-token bg-white">
+  <div class="apvr-container flex flex-col gap-10 lg:gap-12">
+    <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
+      <SectionHeading
+        eyebrow={problemsData.eyebrow}
+        heading={problemsData.heading}
+        supportingCopy={problemsData.supportingCopy}
+      />
+    </AnimatedContent>
 
-    <!-- Precision hairline-divided specification matrix (zero boxed cards) -->
+    <!-- Full-width hairline-divided rows: strictly one challenge per row -->
     <AnimatedContent
-      client:visible={{ rootMargin: '250px' }}
-      distance={56}
-      direction="vertical"
-      duration={0.8}
-      stagger={0.07}
-      ease="power3.out"
-      initialOpacity={0}
-      animateOpacity={true}
-      threshold={0.1}
-      once={true}
+      client:visible={{ rootMargin: '120px' }}
+      distance={24}
+      duration={0.55}
     >
-      <div class="grid border-t border-l border-navy/15 bg-white md:grid-cols-2 lg:grid-cols-6">
+      <div class="flex flex-col">
         {problemsData.items.map((item, index) => {
-          const colSpan = index < 2 ? 'lg:col-span-3' : 'lg:col-span-2';
+          const photo = problemPhotoMap[item.id];
           return (
             <a
               href={item.href}
-              class={`group flex flex-col justify-between border-r border-b border-border-token p-7 transition-colors duration-300 hover:bg-surface-soft/50 sm:p-8 ${colSpan}`}
+              class="group grid grid-cols-1 items-center gap-6 border-t border-border-token py-7 transition-colors duration-200 hover:border-t-primary hover:bg-surface-subtle/50 sm:py-8 md:grid-cols-12 md:gap-8 md:px-3 lg:gap-10 lg:px-4 lg:py-9 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
             >
-              <div>
-                <div class="mb-5 flex items-center justify-between gap-4">
-                  <span class="tabular-figures text-xs font-semibold text-muted">
-                    0{index + 1}
-                  </span>
-                  <HiOutlineArrowUpRight
-                    className="h-4 w-4 text-muted transition-colors duration-200 group-hover:text-primary-accessible"
-                    aria-hidden="true"
+              {photo && (
+                <div class="overflow-hidden rounded-[6px] border border-border-token bg-surface-subtle md:col-span-5 lg:col-span-4">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.w}
+                    height={photo.h}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[16/10] h-auto w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
+              )}
 
-                <h3 class="font-[var(--font-heading)] text-xl font-bold tracking-[-0.015em] text-navy transition-colors duration-200 group-hover:text-primary-accessible">
-                  {item.title}
-                </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-body">
-                  {item.description}
-                </p>
+              <div class="flex min-w-0 flex-col justify-between gap-4 md:col-span-7 lg:col-span-8 lg:flex-row lg:items-center lg:gap-8">
+                <div class="min-w-0 flex-1 space-y-2.5">
+                  <div class="flex items-start gap-3">
+                    <span class="tabular-figures mt-1 shrink-0 font-[var(--font-body)] text-xs font-semibold tracking-[0.06em] text-primary-accessible">
+                      0{index + 1}
+                    </span>
+                    <h3 class="type-card-h3 text-navy transition-colors duration-200 group-hover:text-primary-accessible lg:text-[1.375rem]">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <p class="max-w-[56ch] pl-7 text-[0.9375rem] leading-[1.6] text-body">
+                    {item.description}
+                  </p>
+                </div>
+
+                <span class="inline-flex w-fit shrink-0 items-center gap-1.5 pl-7 text-sm font-semibold text-primary-accessible lg:pl-0">
+                  <span>{item.solutionLabel}</span>
+                  <HiOutlineArrowRight
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
               </div>
-
-              <p class="mt-6 text-xs font-semibold text-primary-accessible">
-                {item.solutionLabel}
-              </p>
             </a>
           );
         })}
+
+        <!-- Full-width closing CTA row at the end of the challenges list -->
+        <div class="flex flex-col items-start justify-between gap-6 border-t-2 border-t-primary border-b border-b-border-token bg-surface-subtle/85 px-6 py-7 sm:px-8 sm:py-8 md:flex-row md:items-center md:gap-10 lg:px-10 lg:py-9">
+          <div class="max-w-[58ch] space-y-2">
+            <p class="type-label text-primary-accessible">
+              Need a practical second look?
+            </p>
+            <p class="font-[var(--font-heading)] text-[1.375rem] font-semibold leading-[1.22] tracking-[-0.02em] text-navy sm:text-[1.625rem]">
+              Facing a problem in your business?
+            </p>
+            <p class="text-[0.9375rem] leading-[1.6] text-body">
+              Share the bottleneck you are running into. We&apos;ll help you explore a practical, grounded next step across data, AI, or software.
+            </p>
+          </div>
+          <div class="w-full shrink-0 md:w-auto">
+            <a
+              href="/#contact"
+              class="btn-primary w-full whitespace-nowrap md:w-auto"
+            >
+              <span>Let&apos;s Discuss Your Problem</span>
+              <HiOutlineArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
     </AnimatedContent>
   </div>

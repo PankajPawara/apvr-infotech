@@ -1,17 +1,202 @@
 ---
+import { HiOutlineArrowUpRight } from 'react-icons/hi2';
 import { selectedWorkData } from '../../data/home';
+import { caseStudies } from '../../data/work';
+import { filterVerified } from '../../lib/env';
+import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
-import SelectedWorkCarousel from './SelectedWorkCarousel';
+
+/**
+ * SEC-08 Selected Work — Canva Slide 7 Asymmetric Showcase (APVR Blue palette).
+ * - Desktop (`lg+`): 7-col Lead card on left + 5-col stacked horizontal pair on right.
+ * - Tablet (`md`): Full-width Lead card on top + balanced 2-up pair side by side below.
+ * - Mobile: Clean single-column vertical stack preserving all labels and badges.
+ * - Auto-collapses completely if zero items remain when PUBLISH_ONLY_VERIFIED=true.
+ */
+const visibleProjects = filterVerified(caseStudies);
+const shouldRender = visibleProjects.length > 0;
+const leadProject = visibleProjects[0];
+const secondaryProjects = visibleProjects.slice(1, 3);
+const extraProjects = visibleProjects.slice(3);
 ---
 
-<section id="work" class="overflow-x-clip border-y border-border-token bg-surface-soft/45 py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 space-y-10">
-    <SectionHeading
-      eyebrow={selectedWorkData.eyebrow}
-      heading={selectedWorkData.heading}
-      supportingCopy={selectedWorkData.supportingCopy}
-    />
+{shouldRender && (
+  <section id="work" class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container flex flex-col gap-8 lg:gap-10">
+      <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
+        <SectionHeading
+          eyebrow={selectedWorkData.eyebrow}
+          heading={selectedWorkData.heading}
+          supportingCopy={selectedWorkData.supportingCopy}
+        />
+      </AnimatedContent>
 
-    <SelectedWorkCarousel client:visible={{ rootMargin: '250px' }} />
-  </div>
-</section>
+      <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+          {/* Left: Featured Lead Project (7 cols desktop, full-width tablet/mobile) */}
+          {leadProject && (
+            <article class="group flex flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary lg:col-span-7">
+              <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)]">
+                {leadProject.image && (
+                  <img
+                    src={leadProject.image}
+                    alt={leadProject.imageAlt}
+                    width="960"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  />
+                )}
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between gap-5 p-6 sm:p-7 lg:p-8">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="type-label text-primary-accessible">
+                      {leadProject.isConceptDemo ? 'Concept Demonstration' : leadProject.category}
+                    </span>
+                    {leadProject.isConceptDemo && (
+                      <span class="text-xs font-medium text-muted">
+                        &middot; {leadProject.category}
+                      </span>
+                    )}
+                    {leadProject.needsConsent && (
+                      <span class="border border-border-token bg-surface-subtle px-2 py-0.5 text-[11px] font-semibold text-muted">
+                        Preview
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 class="font-[var(--font-heading)] text-[1.375rem] font-semibold leading-[1.2] tracking-[-0.02em] text-navy sm:text-[1.625rem]">
+                    {leadProject.title}
+                  </h3>
+
+                  <p class="max-w-[58ch] text-[0.9375rem] leading-[1.6] text-body">
+                    {leadProject.challenge}
+                  </p>
+
+                  <p class="pt-1 text-xs leading-snug text-muted">
+                    <span class="font-semibold text-navy">APVR Role:</span> {leadProject.role}
+                  </p>
+                </div>
+
+                <div class="border-t border-border-token pt-4">
+                  {leadProject.externalUrl ? (
+                    <a
+                      href={leadProject.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary-accessible transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      <span>Visit Live Preview</span>
+                      <HiOutlineArrowUpRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : (
+                    <span class="inline-flex min-h-[36px] items-center text-xs font-medium text-muted">
+                      Reference blueprint — full write-up in Phase 2
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          )}
+
+          {/* Right: Stacked horizontal split cards on desktop, balanced 2-up pair on tablet */}
+          {secondaryProjects.length > 0 && (
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-6">
+              {secondaryProjects.map((project) => (
+                <article class="group flex flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary lg:grid lg:grid-cols-12">
+                  <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)] lg:col-span-5 lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
+                    {project.image && (
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width="640"
+                        height="400"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      />
+                    )}
+                  </div>
+
+                  <div class="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6 lg:col-span-7">
+                    <div class="space-y-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="type-label text-primary-accessible">
+                          {project.needsConsent ? 'Preview' : project.category}
+                        </span>
+                        {project.needsConsent && (
+                          <span class="text-[11px] font-medium text-muted">
+                            &middot; {project.category}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 class="type-card-h3 text-navy">
+                        {project.title}
+                      </h3>
+
+                      <p class="line-clamp-3 text-sm leading-[1.55] text-body">
+                        {project.challenge}
+                      </p>
+                    </div>
+
+                    <div class="border-t border-border-token pt-3">
+                      {project.externalUrl ? (
+                        <a
+                          href={project.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-primary-accessible transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        >
+                          <span>Visit Live Preview</span>
+                          <HiOutlineArrowUpRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : (
+                        <span class="inline-flex min-h-[36px] items-center text-xs font-medium text-muted">
+                          Full case study in Phase 2
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {/* Overflow cards if more than 3 verified projects exist */}
+          {extraProjects.map((project) => (
+            <article class="group flex flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary lg:col-span-4">
+              <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)]">
+                {project.image && (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-top"
+                  />
+                )}
+              </div>
+              <div class="flex flex-1 flex-col gap-2 p-5">
+                <span class="type-label text-primary-accessible">{project.category}</span>
+                <h3 class="type-card-h3 text-navy">{project.title}</h3>
+                <p class="text-sm leading-relaxed text-body">{project.challenge}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </AnimatedContent>
+    </div>
+  </section>
+)}

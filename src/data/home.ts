@@ -63,7 +63,7 @@ export interface TestimonialItem {
   company: string;
   quote: string;
   avatar?: string;
-  rating: number;
+  rating?: number;
   /** Flagged for client consent verification prior to production launch */
   needsConsent: boolean;
 }
@@ -87,7 +87,7 @@ export const heroData = {
   headlineLead: 'Turn Your Data Into Decisions. Build Digital Products for ',
   headlineAccent: "What's Next.",
   body: 'APVR Infotech helps businesses build reliable data platforms, gain actionable insights, apply AI to real workflows and create scalable digital products — from modern data engineering to web and mobile applications.',
-  primaryCta: { label: 'Discuss Your Project', href: '/contact' },
+  primaryCta: { label: 'Discuss Your Project', href: '/#contact' },
   secondaryCta: { label: 'Explore Our Capabilities', href: '#services' },
 };
 
@@ -142,7 +142,7 @@ export const aboutPreviewData = {
     'We engineer mobile applications focused on customer engagement and retention.',
     'We connect application engineering with reliable data pipelines and practical AI.',
   ],
-  cta: { label: 'About APVR', href: '/contact#about-enquiry' },
+  cta: { label: 'About APVR', href: '/#why-apvr' },
 };
 
 export const servicesData = {
@@ -245,7 +245,7 @@ export const problemsData = {
       title: 'Unclear Performance',
       description: 'Create dashboards and KPIs that help teams understand what is happening.',
       solutionLabel: 'Data Analytics & BI',
-      href: '/services#data-analytics',
+      href: '/services#data-analytics-bi',
       icon: 'line-chart',
     },
     {
@@ -253,7 +253,7 @@ export const problemsData = {
       title: 'Manual Workflows',
       description: 'Connect systems and automate repetitive processes where it makes business sense.',
       solutionLabel: 'Custom Software & Automation',
-      href: '/services#custom-software',
+      href: '/services#custom-software-saas',
       icon: 'workflow',
     },
     {
@@ -269,7 +269,7 @@ export const problemsData = {
       title: 'Digital Product Limitations',
       description: 'Build or improve websites, apps and platforms around real user and business needs.',
       solutionLabel: 'Website, Mobile & SaaS Engineering',
-      href: '/services#website-mobile',
+      href: '/services#website-development',
       icon: 'layout-grid',
     },
   ] satisfies ProblemItem[],
@@ -468,6 +468,30 @@ export const testimonialsData = {
       rating: 5,
       needsConsent: true,
     },
+    {
+      name: 'Sample Client 3 (Preview)',
+      role: 'Operations Lead',
+      company: 'Replace with Verified Client',
+      quote:
+        'Placeholder testimonial slot for carousel layout preview. Replace with an approved client quote and written permission before production release.',
+      needsConsent: true,
+    },
+    {
+      name: 'Sample Client 4 (Preview)',
+      role: 'Head of Engineering',
+      company: 'Replace with Verified Client',
+      quote:
+        'Placeholder testimonial slot for carousel layout preview. Replace with an approved client quote and written permission before production release.',
+      needsConsent: true,
+    },
+    {
+      name: 'Sample Client 5 (Preview)',
+      role: 'Founder',
+      company: 'Replace with Verified Client',
+      quote:
+        'Placeholder testimonial slot for carousel layout preview. Replace with an approved client quote and written permission before production release.',
+      needsConsent: true,
+    },
   ] satisfies TestimonialItem[],
 };
 
@@ -573,5 +597,5 @@ export const finalCtaData = {
   heading: 'Have a Data, AI or Digital Product Challenge?',
   body: "Tell us what you're trying to achieve. We'll help you explore a practical technology approach.",
   ctaLabel: 'Discuss Your Project',
-  ctaHref: '/contact',
+  ctaHref: '/#contact',
 };

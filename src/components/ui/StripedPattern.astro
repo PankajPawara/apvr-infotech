@@ -1,0 +1,39 @@
+---
+/**
+ * Adapted from Magic UI StripedPattern (zero-JS Astro SVG pattern):
+ * https://magicui.design/docs/components/striped-pattern
+ */
+interface Props {
+  direction?: 'left' | 'right';
+  width?: number;
+  height?: number;
+  className?: string;
+}
+
+const { direction = 'left', width = 18, height = 18, className = '' } = Astro.props;
+const patternId = `striped-pattern-${direction}-${width}-${height}`;
+---
+
+<svg
+  aria-hidden="true"
+  class={`pointer-events-none absolute inset-0 h-full w-full stroke-primary/8 stroke-[0.75] ${className}`}
+>
+  <defs>
+    <pattern id={patternId} width={width} height={height} patternUnits="userSpaceOnUse">
+      {direction === 'left' ? (
+        <>
+          <line x1="0" y1={height} x2={width} y2="0" />
+          <line x1={-width} y1={height} x2="0" y2="0" />
+          <line x1={width} y1={height} x2={width * 2} y2="0" />
+        </>
+      ) : (
+        <>
+          <line x1="0" y1="0" x2={width} y2={height} />
+          <line x1={-width} y1="0" x2="0" y2={height} />
+          <line x1={width} y1="0" x2={width * 2} y2={height} />
+        </>
+      )}
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+</svg>

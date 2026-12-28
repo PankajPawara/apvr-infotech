@@ -22,6 +22,7 @@ export const LANDING_SECTIONS: readonly LandingSectionConfig[] = [
   { id: 'testimonials', label: 'Testimonials', href: '/#testimonials', navHref: '/#work' },
   { id: 'insights', label: 'Insights', href: '/#insights', navHref: '/#insights' },
   { id: 'faq', label: 'FAQ', href: '/#faq', navHref: '/#insights' },
+  { id: 'contact', label: 'Contact', href: '/#contact', navHref: '/#contact' },
 ] as const;
 
 export interface SectionNavSnapshot {
@@ -44,9 +45,6 @@ const getSectionIndexById = (id: string) =>
 const resolveRouteNavHref = (normalizedPath: string): string | null => {
   if (normalizedPath === '/services' || normalizedPath.startsWith('/services/')) {
     return '/services';
-  }
-  if (normalizedPath === '/contact' || normalizedPath.startsWith('/contact/')) {
-    return '/contact';
   }
   return null;
 };
