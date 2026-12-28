@@ -12,6 +12,8 @@ interface WorkflowStage {
 const START_ANGLE = -68;
 const SWEEP_DEG = 316;
 const INTRO_DURATION_MS = 2000;
+const RETURN_PAUSE_MS = 260;
+const RETURN_DURATION_MS = 950;
 
 const WORKFLOW_STAGES: readonly WorkflowStage[] = [
   {
@@ -264,7 +266,7 @@ export default function HowWeWorkDial() {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       hasPlayedRef.current = true;
-      setProgress(100);
+      setProgress(0);
       setActiveStage(1);
       setMaxRevealed(WORKFLOW_STAGES.length);
       setIntroDone(true);
@@ -275,24 +277,44 @@ export default function HowWeWorkDial() {
       if (hasPlayedRef.current) return;
       hasPlayedRef.current = true;
       const startTime = performance.now();
+      const totalReturnStart = INTRO_DURATION_MS + RETURN_PAUSE_MS;
+      const totalEnd = totalReturnStart + RETURN_DURATION_MS;
 
       const step = (now: number) => {
-        const t = Math.min(1, (now - startTime) / INTRO_DURATION_MS);
-        // Smooth vehicle tachometer ease-out curve
-        const eased = 1 - Math.pow(1 - t, 2.2);
-        const pct = eased * 100;
-        const reached = percentToStage(pct);
+        const elapsed = now - startTime;
 
-        setProgress(pct);
-        setActiveStage(reached);
-        setMaxRevealed((prev) => Math.max(prev, reached));
+        if (elapsed < INTRO_DURATION_MS) {
+          // Phase 1: sweep up 0 -> 100%, revealing stages 1 -> 8 one by one
+          const t = Math.min(1, elapsed / INTRO_DURATION_MS);
+          const eased = 1 - Math.pow(1 - t, 2.2);
+          const pct = eased * 100;
+          const reached = percentToStage(pct);
 
-        if (t < 1) {
+          setProgress(pct);
+          setActiveStage(reached);
+          setMaxRevealed((prev) => Math.max(prev, reached));
           introRafRef.current = window.requestAnimationFrame(step);
-        } else {
-          introRafRef.current = null;
+        } else if (elapsed < totalReturnStart) {
+          // Phase 2: brief pause at 100% with all 8 stages revealed
           setProgress(100);
           setActiveStage(8);
+          setMaxRevealed(WORKFLOW_STAGES.length);
+          introRafRef.current = window.requestAnimationFrame(step);
+        } else if (elapsed < totalEnd) {
+          // Phase 3: smooth tachometer return sweep 100% -> 0% (all 8 stages stay visible)
+          const rt = Math.min(1, (elapsed - totalReturnStart) / RETURN_DURATION_MS);
+          const easedBack = rt < 0.5 ? 2 * rt * rt : 1 - Math.pow(-2 * rt + 2, 2) / 2;
+          const pct = (1 - easedBack) * 100;
+
+          setProgress(pct);
+          setActiveStage(percentToStage(pct));
+          setMaxRevealed(WORKFLOW_STAGES.length);
+          introRafRef.current = window.requestAnimationFrame(step);
+        } else {
+          // Rest at 0% / Stage 1 with all 8 stages visible & interactive
+          introRafRef.current = null;
+          setProgress(0);
+          setActiveStage(1);
           setMaxRevealed(WORKFLOW_STAGES.length);
           setIntroDone(true);
         }
