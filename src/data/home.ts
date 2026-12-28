@@ -87,7 +87,7 @@ export const heroData = {
   headlineLead: 'Turn Your Data Into Decisions. Build Digital Products for ',
   headlineAccent: "What's Next.",
   body: 'APVR Infotech helps businesses build reliable data platforms, gain actionable insights, apply AI to real workflows and create scalable digital products — from modern data engineering to web and mobile applications.',
-  primaryCta: { label: 'Discuss Your Project', href: '/contact' },
+  primaryCta: { label: 'Discuss Your Project', href: '/#contact' },
   secondaryCta: { label: 'Explore Our Capabilities', href: '#services' },
 };
 
@@ -597,5 +597,5 @@ export const finalCtaData = {
   heading: 'Have a Data, AI or Digital Product Challenge?',
   body: "Tell us what you're trying to achieve. We'll help you explore a practical technology approach.",
   ctaLabel: 'Discuss Your Project',
-  ctaHref: '/contact',
+  ctaHref: '/#contact',
 };

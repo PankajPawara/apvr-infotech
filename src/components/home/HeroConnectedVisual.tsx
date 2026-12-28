@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react';
+import { useRef } from 'react';
 import {
   HiOutlineChartBarSquare,
   HiOutlineCircleStack,
@@ -9,6 +9,7 @@ import {
 } from 'react-icons/hi2';
 import { AnimatedBeam } from '../magicui/animated-beam';
 import { BorderBeam } from '../magicui/border-beam';
+import { Ripple } from '../magicui/ripple';
 import { siteConfig } from '../../data/site';
 
 interface EcosystemNode {
@@ -141,116 +142,38 @@ function EcosystemCard({
 }
 
 /**
- * Stacked isometric hexagonal APVR hub (replaces plain card diagram, zero brain/orb cliché).
+ * Clean circular APVR hub centered with APVR logo (no hexagon, no stacked square/rectangle background layers).
  */
-function ApvrHexHub({ hubRef }: { hubRef?: React.RefObject<HTMLDivElement | null> }) {
-  const uid = useId().replace(/:/g, '');
-  const faceId = `${uid}-hex-face`;
-  const strokeId = `${uid}-hex-stroke`;
-  const slabId = `${uid}-slab`;
-
+function ApvrCircleHub({ hubRef }: { hubRef?: React.RefObject<HTMLDivElement | null> }) {
   return (
     <div
       ref={hubRef}
-      className="relative z-10 mx-auto flex h-[184px] w-[148px] shrink-0 flex-col items-center justify-center pb-3 sm:h-[212px] sm:w-[172px]"
+      className="relative z-10 mx-auto flex h-[142px] w-[142px] shrink-0 items-center justify-center rounded-full border-2 border-[#38BDF8]/75 bg-[radial-gradient(circle_at_35%_30%,#17386A_0%,#0B1E3A_72%)] shadow-[0_0_0_1px_rgba(60,114,252,0.28),0_18px_40px_-14px_rgba(11,30,58,0.85)] sm:h-[164px] sm:w-[164px]"
       aria-label="APVR Infotech central engineering hub"
     >
-      {/* Subtle grounded pedestal ring */}
-      <div
+      {/* Subtle single inner hairline ring */}
+      <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-4 h-11 w-[142px] rounded-full border border-[#38BDF8]/40 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.22)_0%,rgba(11,30,58,0)_72%)] sm:w-[164px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-7 h-7 w-[116px] rounded-full border border-[#3C72FC]/55 bg-[#0D2140]/90 sm:w-[132px]"
+        className="pointer-events-none absolute inset-[9px] rounded-full border border-[#7DD3FC]/30"
       />
 
-      {/* Stacked lower isometric hexagon layers */}
-      <svg
-        viewBox="0 0 180 210"
-        className="relative h-full w-full overflow-visible"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id={faceId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#16325C" />
-            <stop offset="55%" stopColor="#0D203E" />
-            <stop offset="100%" stopColor="#0B1E3A" />
-          </linearGradient>
-          <linearGradient id={strokeId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="50%" stopColor="#3C72FC" />
-            <stop offset="100%" stopColor="#60A5FA" />
-          </linearGradient>
-          <linearGradient id={slabId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#1D4ED8" stopOpacity="0.85" />
-            <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#2B5CE0" stopOpacity="0.85" />
-          </linearGradient>
-        </defs>
-
-        {/* Bottom slab */}
-        <polygon
-          points="90,152 148,172 90,192 32,172"
-          fill="#0F264A"
-          stroke={`url(#${slabId})`}
-          strokeWidth="1.5"
-        />
-        {/* Middle slab */}
-        <polygon
-          points="90,130 144,149 90,168 36,149"
-          fill="#13305C"
-          stroke="#38BDF8"
-          strokeOpacity="0.7"
-          strokeWidth="1.25"
-        />
-        {/* Vertical stem connector */}
-        <line x1="90" y1="126" x2="90" y2="148" stroke="#38BDF8" strokeOpacity="0.65" strokeWidth="1.5" />
-
-        {/* Main central hexagon badge */}
-        <polygon
-          points="90,14 152,48 152,110 90,144 28,110 28,48"
-          fill={`url(#${faceId})`}
-          stroke={`url(#${strokeId})`}
-          strokeWidth="2.5"
-        />
-        {/* Subtle inner bevel */}
-        <polygon
-          points="90,23 144,53 144,105 90,135 36,105 36,53"
-          fill="none"
-          stroke="#7DD3FC"
-          strokeOpacity="0.28"
-          strokeWidth="1"
-        />
-      </svg>
-
-      {/* APVR logo + crisp label centered inside hexagon face */}
-      <div className="pointer-events-none absolute top-[28px] flex flex-col items-center justify-center gap-1 sm:top-[34px]">
-        <img
-          src={siteConfig.logoLight}
-          alt="APVR Infotech"
-          width="76"
-          height="42"
-          loading="eager"
-          decoding="sync"
-          className="h-7 w-auto object-contain sm:h-8"
-        />
-        <span className="font-[var(--font-heading)] text-[9.5px] font-semibold tracking-[0.14em] text-[#E2E8F0] uppercase sm:text-[10px]">
-          Ecosystem
-        </span>
-      </div>
-
-      {/* Pedestal tagline cleanly below outer ring */}
-      <span className="pointer-events-none absolute bottom-0 text-[9px] font-semibold tracking-[0.12em] text-[#93C5FD] uppercase whitespace-nowrap">
-        Build · Scale · Evolve
-      </span>
+      {/* APVR logo strictly dead center */}
+      <img
+        src={siteConfig.logoLight}
+        alt="APVR Infotech"
+        width="104"
+        height="58"
+        loading="eager"
+        decoding="sync"
+        className="relative z-10 h-10 w-auto max-w-[100px] object-contain sm:h-12 sm:max-w-[116px]"
+      />
     </div>
   );
 }
 
 /**
  * Interactive APVR Digital Engineering Ecosystem visual powered by Magic UI
- * AnimatedBeam + BorderBeam (pure APVR Navy/Blue/Cyan, zero purple slop).
+ * Ripple + AnimatedBeam + BorderBeam (pure APVR Navy/Blue/Cyan).
  */
 export default function HeroConnectedVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -267,8 +190,8 @@ export default function HeroConnectedVisual() {
 
   return (
     <div className="relative w-full">
-      {/* Ruled Ecosystem Header matching reference */}
-      <div className="mb-5 flex items-center gap-3">
+      {/* Ruled Ecosystem Header */}
+      <div className="relative z-10 mb-5 flex items-center gap-3">
         <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent via-[#38BDF8]/35 to-[#38BDF8]/50" />
         <p className="shrink-0 font-[var(--font-heading)] text-[11px] font-semibold tracking-[0.14em] text-[#C7D9FF] uppercase sm:text-xs">
           The APVR Digital Engineering Ecosystem
@@ -276,41 +199,48 @@ export default function HeroConnectedVisual() {
         <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent via-[#38BDF8]/35 to-[#38BDF8]/50" />
       </div>
 
-      {/* Desktop 3-column connected hub with Magic UI AnimatedBeam connectors */}
+      {/* Desktop 3-column connected hub with Magic UI Ripple background + AnimatedBeams */}
       <div
         ref={containerRef}
-        className="relative hidden items-center justify-between gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_148px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_172px_minmax(0,1fr)] xl:gap-5"
+        className="relative hidden min-h-[360px] items-center justify-between gap-3 overflow-hidden py-6 lg:grid lg:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_172px_minmax(0,1fr)] xl:gap-5"
       >
-        <div className="flex flex-col gap-3.5">
+        <Ripple
+          mainCircleSize={170}
+          mainCircleOpacity={0.28}
+          numCircles={7}
+          circleColor="56, 189, 248"
+        />
+
+        <div className="relative z-10 flex flex-col gap-3.5">
           {LEFT_NODES.map((node, i) => (
             <EcosystemCard key={node.id} node={node} cardRef={leftRefs[i]} />
           ))}
         </div>
 
-        <ApvrHexHub hubRef={hubRef} />
+        <ApvrCircleHub hubRef={hubRef} />
 
-        <div className="flex flex-col gap-3.5">
+        <div className="relative z-10 flex flex-col gap-3.5">
           {RIGHT_NODES.map((node, i) => (
             <EcosystemCard key={node.id} node={node} cardRef={rightRefs[i]} />
           ))}
         </div>
 
-        {/* Left -> Hub Magic UI AnimatedBeams */}
+        {/* Left -> Circle Hub Magic UI AnimatedBeams */}
         <AnimatedBeam
           containerRef={containerRef}
           fromRef={l0}
           toRef={hubRef}
-          curvature={-36}
+          curvature={-32}
           pathColor="#38BDF8"
-          pathOpacity={0.22}
+          pathOpacity={0.24}
           pathWidth={1.75}
           gradientStartColor="#38BDF8"
           gradientStopColor="#3C72FC"
           duration={4.8}
           delay={0}
           startXOffset={88}
-          endXOffset={-46}
-          endYOffset={-18}
+          endXOffset={-58}
+          endYOffset={-20}
         />
         <AnimatedBeam
           containerRef={containerRef}
@@ -318,50 +248,50 @@ export default function HeroConnectedVisual() {
           toRef={hubRef}
           curvature={0}
           pathColor="#3C72FC"
-          pathOpacity={0.26}
+          pathOpacity={0.28}
           pathWidth={1.75}
           gradientStartColor="#60A5FA"
           gradientStopColor="#38BDF8"
           duration={4.4}
           delay={0.6}
           startXOffset={88}
-          endXOffset={-54}
-          endYOffset={-4}
+          endXOffset={-70}
+          endYOffset={0}
         />
         <AnimatedBeam
           containerRef={containerRef}
           fromRef={l2}
           toRef={hubRef}
-          curvature={36}
+          curvature={32}
           pathColor="#38BDF8"
-          pathOpacity={0.22}
+          pathOpacity={0.24}
           pathWidth={1.75}
           gradientStartColor="#38BDF8"
           gradientStopColor="#2B5CE0"
           duration={5.2}
           delay={1.1}
           startXOffset={88}
-          endXOffset={-46}
-          endYOffset={14}
+          endXOffset={-58}
+          endYOffset={20}
         />
 
-        {/* Right -> Hub Magic UI AnimatedBeams */}
+        {/* Right -> Circle Hub Magic UI AnimatedBeams */}
         <AnimatedBeam
           containerRef={containerRef}
           fromRef={r0}
           toRef={hubRef}
-          curvature={-36}
+          curvature={-32}
           reverse
           pathColor="#38BDF8"
-          pathOpacity={0.24}
+          pathOpacity={0.26}
           pathWidth={1.75}
           gradientStartColor="#38BDF8"
           gradientStopColor="#3C72FC"
           duration={4.6}
           delay={0.3}
           startXOffset={-88}
-          endXOffset={46}
-          endYOffset={-18}
+          endXOffset={58}
+          endYOffset={-20}
         />
         <AnimatedBeam
           containerRef={containerRef}
@@ -370,39 +300,45 @@ export default function HeroConnectedVisual() {
           curvature={0}
           reverse
           pathColor="#3C72FC"
-          pathOpacity={0.26}
+          pathOpacity={0.28}
           pathWidth={1.75}
           gradientStartColor="#60A5FA"
           gradientStopColor="#38BDF8"
           duration={4.3}
           delay={0.9}
           startXOffset={-88}
-          endXOffset={54}
-          endYOffset={-4}
+          endXOffset={70}
+          endYOffset={0}
         />
         <AnimatedBeam
           containerRef={containerRef}
           fromRef={r2}
           toRef={hubRef}
-          curvature={36}
+          curvature={32}
           reverse
           pathColor="#38BDF8"
-          pathOpacity={0.22}
+          pathOpacity={0.24}
           pathWidth={1.75}
           gradientStartColor="#38BDF8"
           gradientStopColor="#3C72FC"
           duration={5.0}
           delay={1.4}
           startXOffset={-88}
-          endXOffset={46}
-          endYOffset={14}
+          endXOffset={58}
+          endYOffset={20}
         />
       </div>
 
-      {/* Tablet / Mobile clean responsive stack (zero overflow, crisp tap targets) */}
-      <div className="flex flex-col items-center gap-5 lg:hidden">
-        <ApvrHexHub />
-        <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+      {/* Tablet / Mobile clean responsive stack with subtle Ripple behind circle */}
+      <div className="relative flex flex-col items-center gap-6 overflow-hidden py-4 lg:hidden">
+        <Ripple
+          mainCircleSize={150}
+          mainCircleOpacity={0.26}
+          numCircles={6}
+          circleColor="56, 189, 248"
+        />
+        <ApvrCircleHub />
+        <div className="relative z-10 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
           {[...LEFT_NODES, ...RIGHT_NODES].map((node) => (
             <EcosystemCard key={node.id} node={node} />
           ))}

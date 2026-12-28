@@ -685,3 +685,25 @@
     animation: none !important;
   }
 }
+
+/* Magic UI Ripple background animation (Hero Ecosystem) */
+@keyframes ripple {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+}
+
+.animate-ripple {
+  transform: translate(-50%, -50%) scale(1);
+  animation: ripple var(--duration, 3.2s) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ripple {
+    animation: none !important;
+  }
+}

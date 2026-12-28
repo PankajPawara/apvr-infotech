@@ -48,7 +48,7 @@ export const siteConfig = {
   ] as const,
   headerCta: {
     label: 'Discuss Your Project',
-    href: '/contact',
+    href: '/#contact',
   },
 };
 
@@ -120,7 +120,7 @@ export const primaryNavigation: NavLinkItem[] = [
   },
   { label: 'Our Work', href: '/#work' },
   { label: 'Insights', href: '/#insights' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export const footerCompanyLinks = [
@@ -128,7 +128,7 @@ export const footerCompanyLinks = [
   { label: 'About APVR', href: '/#about' },
   { label: 'Our Work', href: '/#work' },
   { label: 'Insights', href: '/#insights' },
-  { label: 'Contact Us', href: '/contact' },
+  { label: 'Contact Us', href: '/#contact' },
 ];
 
 export const footerServiceLinks = [

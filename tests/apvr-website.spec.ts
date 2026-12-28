@@ -24,9 +24,10 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     await expect(page.getByText('The APVR Digital Engineering Ecosystem')).toBeVisible();
     await expect(page.getByRole('button', { name: /AI core/i })).toHaveCount(0);
 
-    // Locked DOM order across key homepage sections
+    // Header Contact link points directly to /#contact on the landing page
+    await expect(page.locator('header a[href="/#contact"]').first()).toBeVisible();
     const orderValid = await page.evaluate(() => {
-      const ids = ['home', 'about', 'services', 'problems', 'why-apvr', 'work', 'process', 'technologies', 'faq'];
+      const ids = ['home', 'about', 'services', 'problems', 'why-apvr', 'work', 'process', 'technologies', 'faq', 'contact'];
       const els = ids.map((id) => document.getElementById(id));
       if (els.some((el) => !el)) return false;
       for (let i = 0; i < els.length - 1; i++) {
@@ -147,7 +148,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
 
   test('no horizontal overflow across all 7 required viewports', async ({ page }) => {
     const widths = [360, 390, 430, 768, 1024, 1280, 1440];
-    for (const path of ['/', '/services', '/contact']) {
+    for (const path of ['/', '/services']) {
       await page.goto(path);
       for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
@@ -174,26 +175,27 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     }
   });
 
-  test('contact page shows WhatsApp QR, validates required inputs, and submits cleanly', async ({
+  test('landing page contact section validates required inputs and submits cleanly (no standalone contact details/QR cards)', async ({
     page,
   }) => {
-    await page.goto('/contact');
-    await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
-    await expect(page.locator('img[src="/images/whatsapp-qr.svg"]').first()).toBeVisible();
+    await page.goto('/#contact');
+    await expect(page.locator('#contact form[data-hydrated="true"]')).toBeVisible();
+    await expect(page.locator('#contact img[src="/images/whatsapp-qr.svg"]')).toHaveCount(0);
+    await expect(page.locator('#contact').getByText('Direct Contact Details')).toHaveCount(0);
 
-    await page.getByRole('button', { name: /Submit Project Enquiry/i }).click();
-    await expect(page.getByRole('alert')).toContainText("couldn't submit your enquiry");
+    await page.locator('#contact').getByRole('button', { name: /Submit Project Enquiry/i }).click();
+    await expect(page.locator('#contact').getByRole('alert')).toContainText("couldn't submit your enquiry");
 
-    await page.getByLabel(/^Name/i).fill('Aarav Patel');
-    await page.getByLabel(/Work email/i).fill('aarav@example.com');
-    await page.getByLabel(/Company/i).fill('APVR Preview');
-    await page.getByLabel(/Project challenge/i).fill(
+    await page.locator('#contact').getByLabel(/^Name/i).fill('Aarav Patel');
+    await page.locator('#contact').getByLabel(/Work email/i).fill('aarav@example.com');
+    await page.locator('#contact').getByLabel(/Company/i).fill('APVR Preview');
+    await page.locator('#contact').getByLabel(/Project challenge/i).fill(
       'We need automated ETL pipelines connecting our CRM and ERP systems into a unified BI dashboard.'
     );
-    await page.getByRole('checkbox').check();
-    await page.getByRole('button', { name: /Submit Project Enquiry/i }).click();
+    await page.locator('#contact').getByRole('checkbox').check();
+    await page.locator('#contact').getByRole('button', { name: /Submit Project Enquiry/i }).click();
 
-    await expect(page.getByRole('status')).toContainText(
+    await expect(page.locator('#contact').getByRole('status')).toContainText(
       'Thank you for reaching out. Your enquiry has been submitted.'
     );
   });
@@ -249,7 +251,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
 
   test('Phase 1 routes pass axe-core WCAG 2.0/2.1 AA checks', async ({ page }) => {
     test.setTimeout(60000);
-    for (const path of ['/', '/services', '/contact']) {
+    for (const path of ['/', '/services']) {
       await page.goto(path);
       // Scroll through page so AnimatedContent blocks settle before measuring contrast
       await page.evaluate(async () => {
