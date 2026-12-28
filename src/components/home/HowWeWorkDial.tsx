@@ -72,9 +72,9 @@ const WORKFLOW_STAGES: readonly WorkflowStage[] = [
   },
 ];
 
-// Evenly spaced percentage thresholds matching each checkpoint position along the 316° arc
+// Exact float percentage matching each checkpoint position along the 316° arc (1->0%, 2->14.286%, ..., 8->100%)
 const stageThreshold = (step: number): number =>
-  Math.round(((step - 1) / (WORKFLOW_STAGES.length - 1)) * 100);
+  ((step - 1) / (WORKFLOW_STAGES.length - 1)) * 100;
 
 // Exact percent position along the CometDial radius (R=80 inside viewBox 200 -> 40%)
 const checkpointPos = (step: number): { left: string; top: string } => {
@@ -86,15 +86,14 @@ const checkpointPos = (step: number): { left: string; top: string } => {
   };
 };
 
-// Stage -> exact percentage for user hover/click display
-const stageToPercent = (step: number): number =>
-  step === WORKFLOW_STAGES.length ? 100 : Math.round((step / WORKFLOW_STAGES.length) * 100);
+// Stage -> exact percentage so the blue line terminates dead-center on that checkpoint (never ahead!)
+const stageToPercent = (step: number): number => stageThreshold(step);
 
-// Percent -> nearest active stage (1..8)
+// Percent -> active stage (1..8)
 const percentToStage = (pct: number): number => {
   let active = 1;
   for (const s of WORKFLOW_STAGES) {
-    if (pct >= stageThreshold(s.step)) active = s.step;
+    if (pct + 0.01 >= stageThreshold(s.step)) active = s.step;
   }
   return active;
 };
@@ -137,7 +136,7 @@ function DialWithCheckpoints({
         value={progress}
         min={0}
         max={100}
-        step={1}
+        step={0.01}
         label="APVR Infotech delivery progress"
         size={size}
         sweep={SWEEP_DEG}
@@ -158,7 +157,7 @@ function DialWithCheckpoints({
       {WORKFLOW_STAGES.map((stage) => {
         const pos = checkpointPos(stage.step);
         const isActive = activeStage === stage.step;
-        const isPassed = stage.step <= maxRevealed && progress >= stageThreshold(stage.step);
+        const isPassed = stage.step <= maxRevealed && progress + 0.01 >= stageThreshold(stage.step);
 
         return (
           <div
@@ -281,7 +280,7 @@ export default function HowWeWorkDial() {
         const t = Math.min(1, (now - startTime) / INTRO_DURATION_MS);
         // Smooth vehicle tachometer ease-out curve
         const eased = 1 - Math.pow(1 - t, 2.2);
-        const pct = Math.round(eased * 100);
+        const pct = eased * 100;
         const reached = percentToStage(pct);
 
         setProgress(pct);
@@ -336,7 +335,7 @@ export default function HowWeWorkDial() {
 
   const handleDialChange = (pct: number) => {
     cancelIntro();
-    const clampedPct = Math.min(100, Math.max(0, Math.round(pct)));
+    const clampedPct = Math.min(100, Math.max(0, pct));
     setProgress(clampedPct);
     setActiveStage(percentToStage(clampedPct));
   };
