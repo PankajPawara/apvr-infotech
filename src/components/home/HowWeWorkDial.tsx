@@ -382,7 +382,7 @@ export default function HowWeWorkDial() {
                   </div>
 
                   <span
-                    className={`tabular-figures flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border text-base font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ${
+                    className={`tabular-figures flex h-12 w-12 shrink-0 items-center justify-center rounded-full border text-base font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ${
                       isActive
                         ? 'scale-105 border-primary bg-primary text-white shadow-[0_10px_24px_-10px_rgba(60,114,252,0.65)]'
                         : 'border-border-default bg-[var(--surface-card)] text-primary-hover shadow-[0_8px_22px_-14px_rgba(11,30,58,0.3)] group-hover:border-primary'
@@ -396,20 +396,19 @@ export default function HowWeWorkDial() {
           })}
         </ol>
 
-        {/* Center: Live Race-Meter Progress Pill (between 8 & 1) + CometDial with Numbered Checkpoints + Theme-Aware Logo */}
-        <div className="relative mx-auto flex h-[396px] w-[370px] flex-col items-center justify-center pt-5 xl:h-[420px] xl:w-[410px]">
+        {/* Center: Clean bare stage counter (between 8 & 1) + CometDial with Numbered Checkpoints + Theme-Aware Logo */}
+        <div className="relative mx-auto flex h-[404px] w-[370px] flex-col items-center justify-center pt-7 xl:h-[428px] xl:w-[410px]">
           <div
             role="status"
             aria-live="polite"
-            aria-label={`Progress ${progress} percent, Stage ${activeStage} of ${WORKFLOW_STAGES.length}: ${current.title}`}
-            className="tabular-figures absolute top-0 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full border border-primary/35 bg-[var(--surface-card)] px-4 py-1.5 shadow-[0_6px_18px_-8px_rgba(11,30,58,0.22)] whitespace-nowrap"
+            aria-label={`Stage ${activeStage} of ${WORKFLOW_STAGES.length}: ${current.title}`}
+            className="tabular-figures absolute top-0 left-1/2 z-30 flex -translate-x-1/2 items-baseline gap-1 whitespace-nowrap"
           >
-            <span className="font-[var(--font-heading)] text-base font-bold leading-none text-primary-hover">
-              {progress}%
+            <span className="font-[var(--font-heading)] text-[2.25rem] font-bold leading-none text-primary-hover">
+              {activeStage}
             </span>
-            <span aria-hidden="true" className="h-3.5 w-px bg-border-default" />
-            <span className="text-xs font-semibold text-navy">
-              {String(activeStage).padStart(2, '0')} / 08
+            <span className="text-base font-medium leading-none text-muted">
+              / {WORKFLOW_STAGES.length}
             </span>
           </div>
 
@@ -441,7 +440,7 @@ export default function HowWeWorkDial() {
                   className="group flex w-full cursor-pointer items-center justify-start gap-4 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                   <span
-                    className={`tabular-figures flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border text-base font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ${
+                    className={`tabular-figures flex h-12 w-12 shrink-0 items-center justify-center rounded-full border text-base font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ${
                       isActive
                         ? 'scale-105 border-primary bg-primary text-white shadow-[0_10px_24px_-10px_rgba(60,114,252,0.65)]'
                         : 'border-border-default bg-[var(--surface-card)] text-primary-hover shadow-[0_8px_22px_-14px_rgba(11,30,58,0.3)] group-hover:border-primary'
@@ -471,18 +470,18 @@ export default function HowWeWorkDial() {
 
       {/* Tablet & Mobile clean responsive dial + interactive stage cards */}
       <div className="flex flex-col items-center gap-8 lg:hidden">
-        <div className="relative flex flex-col items-center pt-9">
+        <div className="relative flex flex-col items-center pt-10">
           <div
             role="status"
             aria-live="polite"
-            className="tabular-figures absolute top-0 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full border border-primary/35 bg-[var(--surface-card)] px-3.5 py-1 shadow-sm whitespace-nowrap"
+            aria-label={`Stage ${activeStage} of ${WORKFLOW_STAGES.length}: ${current.title}`}
+            className="tabular-figures absolute top-0 left-1/2 z-30 flex -translate-x-1/2 items-baseline gap-1 whitespace-nowrap"
           >
-            <span className="font-[var(--font-heading)] text-base font-bold leading-none text-primary-hover">
-              {progress}%
+            <span className="font-[var(--font-heading)] text-[2rem] font-bold leading-none text-primary-hover">
+              {activeStage}
             </span>
-            <span aria-hidden="true" className="h-3 w-px bg-border-default" />
-            <span className="text-xs font-semibold text-navy">
-              {String(activeStage).padStart(2, '0')} / 08
+            <span className="text-sm font-medium leading-none text-muted">
+              / {WORKFLOW_STAGES.length}
             </span>
           </div>
 
@@ -518,7 +517,7 @@ export default function HowWeWorkDial() {
                   }`}
                 >
                   <span
-                    className={`tabular-figures flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border text-sm font-bold transition-colors duration-200 ${
+                    className={`tabular-figures flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-sm font-bold transition-colors duration-200 ${
                       isActive
                         ? 'border-primary bg-primary text-white'
                         : 'border-border-default bg-surface-soft text-primary-hover'
