@@ -202,15 +202,42 @@ function EcosystemCard({
 }
 
 /**
- * Clean circular APVR hub centered with APVR logo (no hexagon, no stacked square/rectangle background layers).
+ * Clean circular APVR hub centered with pulsing APVR logo.
+ * Clicking the hub emits concentric outward energy waves that fade with distance.
  */
-function ApvrCircleHub({ hubRef }: { hubRef?: React.RefObject<HTMLDivElement | null> }) {
+function ApvrCircleHub({ hubRef }: { hubRef?: React.RefObject<HTMLButtonElement | null> }) {
+  const [waves, setWaves] = useState<number[]>([]);
+  const nextWaveId = useRef(0);
+
+  const emitWave = () => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const id = nextWaveId.current++;
+    setWaves((prev) => [...prev.slice(-5), id]);
+  };
+
+  const removeWave = (id: number) => {
+    setWaves((prev) => prev.filter((item) => item !== id));
+  };
+
   return (
-    <div
+    <button
       ref={hubRef}
-      className="relative z-10 mx-auto flex h-[142px] w-[142px] shrink-0 items-center justify-center rounded-full border-2 border-[#38BDF8]/75 bg-[radial-gradient(circle_at_35%_30%,#17386A_0%,#0B1E3A_72%)] shadow-[0_0_0_1px_rgba(60,114,252,0.28),0_18px_40px_-14px_rgba(11,30,58,0.85)] sm:h-[164px] sm:w-[164px]"
-      aria-label="APVR Infotech central engineering hub"
+      type="button"
+      onClick={emitWave}
+      className="group relative z-20 mx-auto flex h-[142px] w-[142px] shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#38BDF8]/75 bg-[radial-gradient(circle_at_35%_30%,#17386A_0%,#0B1E3A_72%)] shadow-[0_0_0_1px_rgba(60,114,252,0.28),0_18px_40px_-14px_rgba(11,30,58,0.85)] transition-[border-color,transform] duration-200 hover:border-[#7DD3FC] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8] sm:h-[164px] sm:w-[164px]"
+      aria-label="APVR Infotech central engineering hub — click to emit energy wave"
     >
+      {/* Click-triggered outward fading energy waves */}
+      {waves.map((id) => (
+        <span key={id} aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <span className="apvr-hub-energy-wave" />
+          <span
+            className="apvr-hub-energy-wave apvr-hub-energy-wave--echo"
+            onAnimationEnd={() => removeWave(id)}
+          />
+        </span>
+      ))}
+
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-[9px] rounded-full border border-[#7DD3FC]/30"
@@ -223,9 +250,9 @@ function ApvrCircleHub({ hubRef }: { hubRef?: React.RefObject<HTMLDivElement | n
         height="58"
         loading="eager"
         decoding="sync"
-        className="relative z-10 h-10 w-auto max-w-[100px] object-contain sm:h-12 sm:max-w-[116px]"
+        className="apvr-logo-pump relative z-10 h-10 w-auto max-w-[100px] object-contain sm:h-12 sm:max-w-[116px]"
       />
-    </div>
+    </button>
   );
 }
 
@@ -235,7 +262,7 @@ function ApvrCircleHub({ hubRef }: { hubRef?: React.RefObject<HTMLDivElement | n
  */
 export default function HeroConnectedVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const hubRef = useRef<HTMLDivElement>(null);
+  const hubRef = useRef<HTMLButtonElement>(null);
   const l0 = useRef<HTMLAnchorElement>(null);
   const l1 = useRef<HTMLAnchorElement>(null);
   const l2 = useRef<HTMLAnchorElement>(null);

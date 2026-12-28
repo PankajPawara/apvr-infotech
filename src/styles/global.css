@@ -707,3 +707,60 @@
     animation: none !important;
   }
 }
+
+/* Hero APVR hub logo breathing / energy-pump animation */
+@keyframes apvr-logo-pump {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.1);
+  }
+}
+
+.apvr-logo-pump {
+  transform-origin: center;
+  animation: apvr-logo-pump 2.6s ease-in-out infinite;
+}
+
+/* Outward click-triggered energy wave radiating from APVR hub circle */
+@keyframes apvr-hub-energy-wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  100% {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+.apvr-hub-energy-wave {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+  animation: apvr-hub-energy-wave 1.15s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+}
+
+.apvr-hub-energy-wave--echo {
+  border-width: 1.5px;
+  border-color: #7dd3fc;
+  animation-delay: 0.14s;
+  animation-duration: 1.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apvr-logo-pump,
+  .apvr-hub-energy-wave {
+    animation: none !important;
+  }
+  .apvr-hub-energy-wave {
+    display: none !important;
+  }
+}
