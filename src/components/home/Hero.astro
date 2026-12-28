@@ -9,6 +9,7 @@ import {
   HiOutlineUserGroup,
 } from 'react-icons/hi2';
 import { heroData } from '../../data/home';
+import GhostFibers from '../ui/GhostFibers';
 import HeroConnectedVisual from './HeroConnectedVisual';
 
 /**
@@ -26,13 +27,16 @@ const heroCommitments = [
 
 <section
   id="home"
-  class="relative overflow-x-clip border-b border-white/10 bg-[#07152B] text-white"
+  class="relative overflow-hidden border-b border-white/10 bg-[#07152B] text-white"
 >
-  <!-- Restrained Navy -> Blue -> Cyan depth backdrop (zero purple neon) -->
+  <!-- Deepest backward layer (z-0): React Bits Ghost Fibers inspired cyan/light-blue WebGL shader -->
+  <GhostFibers client:idle={{ timeout: 120 }} className="z-0 opacity-90" />
+
+  <!-- Restrained Navy -> Blue -> Cyan depth readability wash -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0"
-    style="background: radial-gradient(ellipse 62% 54% at 72% 44%, rgba(60, 114, 252, 0.24) 0%, rgba(11, 30, 58, 0.12) 52%, transparent 78%), radial-gradient(ellipse 46% 36% at 18% 14%, rgba(56, 189, 248, 0.10) 0%, transparent 65%);"
+    class="pointer-events-none absolute inset-0 z-[1]"
+    style="background: radial-gradient(ellipse 62% 54% at 72% 44%, rgba(60, 114, 252, 0.16) 0%, rgba(11, 30, 58, 0.10) 52%, transparent 78%), linear-gradient(90deg, rgba(7, 21, 43, 0.62) 0%, rgba(7, 21, 43, 0.28) 52%, rgba(7, 21, 43, 0.16) 100%);"
   ></div>
 
   <!-- Subtle architectural dotted wave mesh horizon along bottom edge -->
@@ -40,7 +44,7 @@ const heroCommitments = [
     aria-hidden="true"
     viewBox="0 0 1440 220"
     preserveAspectRatio="none"
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-[140px] w-full opacity-55 sm:h-[180px]"
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[140px] w-full opacity-45 sm:h-[180px]"
   >
     <defs>
       <linearGradient id="apvr-wave-fade" x1="0%" y1="0%" x2="100%" y2="0%">
