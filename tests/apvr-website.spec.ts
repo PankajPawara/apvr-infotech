@@ -264,7 +264,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
         }
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
-      await page.waitForTimeout(850);
+      await page.waitForTimeout(2300);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();

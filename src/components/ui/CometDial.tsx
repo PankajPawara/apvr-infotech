@@ -42,6 +42,7 @@ export interface CometDialProps {
   sweep?: number;
   startAngle?: number;
   showCenterValue?: boolean;
+  showHead?: boolean;
   thickness?: number;
   speed?: number;
   tapBounce?: number;
@@ -117,6 +118,7 @@ const CometDial: React.FC<CometDialProps> = ({
   sweep = 316,
   startAngle,
   showCenterValue = true,
+  showHead = true,
   thickness = 4,
   speed = 28,
   tapBounce = 0.16,
@@ -456,15 +458,17 @@ const CometDial: React.FC<CometDialProps> = ({
             />
           ))}
         </g>
-        <g ref={headRef}>
-          <circle
-            r={gripRadius * 1.9}
-            fill={accent}
-            opacity={dragging ? 0.22 : 0.12}
-            style={{ transition: 'opacity 140ms ease' }}
-          />
-          <circle r={gripRadius} fill={accent} stroke="var(--surface-card)" strokeWidth="2" />
-        </g>
+        {showHead && (
+          <g ref={headRef}>
+            <circle
+              r={gripRadius * 1.9}
+              fill={accent}
+              opacity={dragging ? 0.22 : 0.12}
+              style={{ transition: 'opacity 140ms ease' }}
+            />
+            <circle r={gripRadius} fill={accent} stroke="var(--surface-card)" strokeWidth="2" />
+          </g>
+        )}
       </svg>
 
       {showCenterValue && (
