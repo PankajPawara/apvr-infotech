@@ -63,7 +63,7 @@ export interface TestimonialItem {
   company: string;
   quote: string;
   avatar?: string;
-  rating: number;
+  rating?: number;
   /** Flagged for client consent verification prior to production launch */
   needsConsent: boolean;
 }
@@ -466,6 +466,30 @@ export const testimonialsData = {
         'Working with APVR Infotech was a great experience. Their team is knowledgeable, supportive, and detail-oriented. Our product quality and user experience improved a lot.',
       avatar: '/images/testimonials/vikram-reddy.png',
       rating: 5,
+      needsConsent: true,
+    },
+    {
+      name: 'Sample Client 3 (Preview)',
+      role: 'Operations Lead',
+      company: 'Replace with Verified Client',
+      quote:
+        'Placeholder testimonial slot for carousel layout preview. Replace with an approved client quote and written permission before production release.',
+      needsConsent: true,
+    },
+    {
+      name: 'Sample Client 4 (Preview)',
+      role: 'Head of Engineering',
+      company: 'Replace with Verified Client',
+      quote:
+        'Placeholder testimonial slot for carousel layout preview. Replace with an approved client quote and written permission before production release.',
+      needsConsent: true,
+    },
+    {
+      name: 'Sample Client 5 (Preview)',
+      role: 'Founder',
+      company: 'Replace with Verified Client',
+      quote:
+        'Placeholder testimonial slot for carousel layout preview. Replace with an approved client quote and written permission before production release.',
       needsConsent: true,
     },
   ] satisfies TestimonialItem[],

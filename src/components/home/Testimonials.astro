@@ -1,13 +1,13 @@
 ---
-import { HiOutlineStar } from 'react-icons/hi2';
 import { testimonialsData } from '../../data/home';
 import { filterVerified } from '../../lib/env';
 import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
+import TestimonialsCarousel from './TestimonialsCarousel';
 
 /**
  * SEC-11 Testimonials — CONDITIONAL (Decision D5 / CR-04).
- * - Kept visible locally for preview (`needsConsent: true`).
+ * - Kept visible locally for preview (`needsConsent: true`) in a smooth horizontal carousel.
  * - Auto-collapses completely with zero blank space when PUBLISH_ONLY_VERIFIED=true or empty.
  */
 const visibleTestimonials = filterVerified(testimonialsData.items);
@@ -37,53 +37,10 @@ const shouldRender = visibleTestimonials.length > 0;
         )}
       </AnimatedContent>
 
-      <AnimatedContent
-        client:visible={{ rootMargin: '120px' }}
-        distance={24}
-        duration={0.6}
-        stagger={0.08}
-      >
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {visibleTestimonials.map((item) => (
-            <figure class="card-surface flex h-full flex-col justify-between gap-6 p-6 sm:p-8">
-            <figcaption class="flex items-center gap-4 border-b border-border-token pb-5">
-              {item.avatar && (
-                <img
-                  src={item.avatar}
-                  alt={`${item.name}, ${item.role}`}
-                  width="56"
-                  height="56"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-14 w-14 shrink-0 rounded-xl border border-border-token object-cover object-top"
-                />
-              )}
-              <div class="min-w-0 flex-1 space-y-1">
-                <p class="font-[var(--font-heading)] text-base font-semibold text-navy">
-                  {item.name}
-                </p>
-                <p class="text-xs text-muted">
-                  {item.role}, {item.company}
-                </p>
-                <div
-                  class="flex items-center gap-0.5 pt-0.5"
-                  role="img"
-                  aria-label={`${item.rating} out of 5 rating`}
-                >
-                  {Array.from({ length: item.rating }).map(() => (
-                    <HiOutlineStar className="h-4 w-4 fill-star text-star" aria-hidden="true" />
-                  ))}
-                </div>
-              </div>
-            </figcaption>
-
-            <blockquote class="text-base leading-[1.6] text-body">
-              &ldquo;{item.quote}&rdquo;
-            </blockquote>
-          </figure>
-          ))}
-        </div>
-      </AnimatedContent>
+      <TestimonialsCarousel
+        client:visible={{ rootMargin: '200px' }}
+        items={visibleTestimonials}
+      />
     </div>
   </section>
 )}

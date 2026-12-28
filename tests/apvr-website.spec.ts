@@ -38,7 +38,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     });
     expect(orderValid).toBe(true);
 
-    // Separate un-grouped Services carousel: smooth side-scrolling + arrows hidden when nothing remains on either side
+    // All 6 Services visible in static grid (no tab rail, no carousel)
     const serviceTitles = await page.locator('#services h3').allTextContents();
     expect(serviceTitles).toEqual([
       'Data Engineering',
@@ -48,37 +48,36 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
       'Website & Mobile Development',
       'Custom Software & SaaS',
     ]);
-    const servicesScroller = page.locator('#services .apvr-carousel-scroller');
-    const prevBtn = page.getByRole('button', { name: 'Previous services' });
-    const nextBtn = page.getByRole('button', { name: 'Next services' });
-    await page.locator('#services').scrollIntoViewIfNeeded();
-    await expect(prevBtn).toHaveCount(0);
-    await expect(nextBtn).toBeVisible();
+    await expect(page.locator('#services .apvr-carousel-scroller')).toHaveCount(0);
+    await expect(page.getByRole('navigation', { name: 'Core capabilities index' })).toHaveCount(0);
 
-    const maxServiceScroll = await servicesScroller.evaluate((el) => el.scrollWidth - el.clientWidth);
-    expect(maxServiceScroll).toBeGreaterThan(200);
+    // Testimonials carousel: 5 preview items, smooth side-scrolling, edge arrows auto-hide
+    const testimonialsScroller = page.locator('#testimonials .apvr-carousel-scroller');
+    const prevTestBtn = page.getByRole('button', { name: 'Previous testimonials' });
+    const nextTestBtn = page.getByRole('button', { name: 'Next testimonials' });
+    await page.locator('#testimonials').scrollIntoViewIfNeeded();
+    await expect(page.locator('#testimonials figure')).toHaveCount(5);
+    await expect(prevTestBtn).toHaveCount(0);
+    await expect(nextTestBtn).toBeVisible();
+    await expect(page.getByRole('tablist', { name: 'Testimonials slide pagination' })).toBeVisible();
 
-    // Smooth-scroll forward one slide -> Previous appears
-    await nextBtn.click();
-    await expect(prevBtn).toBeVisible();
+    await nextTestBtn.click();
+    await expect(prevTestBtn).toBeVisible();
     await expect
-      .poll(() => servicesScroller.evaluate((el) => el.scrollLeft))
+      .poll(() => testimonialsScroller.evaluate((el) => el.scrollLeft))
       .toBeGreaterThan(100);
 
-    // Jump smoothly to the end -> Next hides completely, Previous remains visible
-    await servicesScroller.evaluate((el) => {
+    await testimonialsScroller.evaluate((el) => {
       el.scrollTo({ left: el.scrollWidth, behavior: 'instant' });
     });
-    await expect(nextBtn).toHaveCount(0);
-    await expect(prevBtn).toBeVisible();
+    await expect(nextTestBtn).toHaveCount(0);
+    await expect(prevTestBtn).toBeVisible();
 
-    // Jump back to start -> Previous hides completely, Next reappears
-    await servicesScroller.evaluate((el) => {
+    await testimonialsScroller.evaluate((el) => {
       el.scrollTo({ left: 0, behavior: 'instant' });
     });
-    await expect(prevBtn).toHaveCount(0);
-    await expect(nextBtn).toBeVisible();
-    await expect(page.getByRole('tablist', { name: 'Services slide pagination' })).toBeVisible();
+    await expect(prevTestBtn).toHaveCount(0);
+    await expect(nextTestBtn).toBeVisible();
 
     // Selected Work asymmetric Lead + stacked pair showcase (Canva Slide 7 architecture)
     await page.locator('#work').scrollIntoViewIfNeeded();
