@@ -3,9 +3,32 @@ import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { problemsData } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
+
+const problemPhotoMap: Record<string, { src: string; alt: string }> = {
+  'disconnected-data': {
+    src: '/images/editorial/problem-disconnected-data.jpg',
+    alt: 'Unplugged Ethernet cables, USB cords, and separate external drives spread across a grey desk',
+  },
+  'unclear-performance': {
+    src: '/images/editorial/problem-unclear-performance.jpg',
+    alt: 'Overlapping printed blank spreadsheet grids with a blue pen beside a closed laptop',
+  },
+  'manual-workflows': {
+    src: '/images/editorial/problem-manual-workflows.jpg',
+    alt: 'Hands typing on a laptop next to printed forms, a clipboard, and stacked paper binders',
+  },
+  'hard-to-find-knowledge': {
+    src: '/images/editorial/problem-hard-to-find-knowledge.jpg',
+    alt: 'Professional browsing a laptop surrounded by unmarked folders, reference binders, and sticky tabs',
+  },
+  'digital-product-limitations': {
+    src: '/images/editorial/problem-digital-product-limitations.jpg',
+    alt: 'Business user checking a smartphone while leaning toward an older bulky laptop in daylight',
+  },
+};
 ---
 
-<!-- SEC-06 Business Problems We Solve: Architectural hairline-ruled 2-column matrix (blue palette, zero red) -->
+<!-- SEC-06 Business Problems We Solve: Architectural hairline-ruled 2-column matrix with real-life editorial photos (blue palette, zero red) -->
 <section id="problems" class="apvr-section border-b border-border-token bg-white">
   <div class="apvr-container flex flex-col gap-10 lg:gap-12">
     <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
@@ -16,55 +39,75 @@ import SectionHeading from '../ui/SectionHeading.astro';
       />
     </AnimatedContent>
 
-    <!-- Sharp hairline-ruled 2-column Challenge → Solution matrix + balanced final CTA cell -->
+    <!-- Sharp hairline-ruled 2x3 matrix with editorial photography + balanced closing CTA cell -->
     <AnimatedContent
       client:visible={{ rootMargin: '120px' }}
       distance={24}
       duration={0.55}
     >
-      <div class="grid grid-cols-1 gap-x-0 md:grid-cols-2 md:gap-x-10 lg:gap-x-16">
+      <div class="grid grid-cols-1 gap-x-0 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
         {problemsData.items.map((item, index) => {
+          const photo = problemPhotoMap[item.id];
           const isLastItem = index === problemsData.items.length - 1;
           return (
             <a
               href={item.href}
-              class={`group flex flex-col justify-between gap-4 border-t border-border-token py-6 transition-colors duration-200 hover:border-t-primary hover:bg-surface-subtle/60 sm:py-7 md:px-2 lg:flex-row lg:items-stretch lg:gap-6 lg:px-3 lg:py-8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${
+              class={`group flex h-full flex-col gap-5 border-t border-border-token py-6 transition-colors duration-200 hover:border-t-primary hover:bg-surface-subtle/50 sm:py-7 md:px-2 lg:px-3 lg:py-8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${
                 isLastItem ? 'md:border-b md:border-b-border-token' : ''
               }`}
             >
-              <div class="flex min-w-0 items-start gap-3.5 lg:w-[42%] lg:shrink-0">
-                <span class="tabular-figures mt-0.5 shrink-0 font-[var(--font-body)] text-xs font-semibold tracking-[0.06em] text-primary-accessible">
-                  0{index + 1}
-                </span>
-                <h3 class="type-card-h3 text-navy transition-colors duration-200 group-hover:text-primary-accessible">
-                  {item.title}
-                </h3>
-              </div>
-
-              <div class="flex min-w-0 flex-1 flex-col justify-between gap-3 pl-7 lg:pl-0">
-                <p class="text-[0.9375rem] leading-[1.6] text-body">
-                  {item.description}
-                </p>
-                <span class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary-accessible">
-                  <span>{item.solutionLabel}</span>
-                  <HiOutlineArrowRight
-                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
+              {photo && (
+                <div class="overflow-hidden rounded-[6px] border border-border-token bg-surface-subtle">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[16/10] h-auto w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
-                </span>
+                </div>
+              )}
+
+              <div class="flex flex-1 flex-col gap-3">
+                <div class="flex items-start gap-3">
+                  <span class="tabular-figures mt-1 shrink-0 font-[var(--font-body)] text-xs font-semibold tracking-[0.06em] text-primary-accessible">
+                    0{index + 1}
+                  </span>
+                  <h3 class="type-card-h3 text-navy transition-colors duration-200 group-hover:text-primary-accessible">
+                    {item.title}
+                  </h3>
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between gap-3 pl-7">
+                  <p class="text-[0.9375rem] leading-[1.6] text-body">
+                    {item.description}
+                  </p>
+                  <span class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary-accessible">
+                    <span>{item.solutionLabel}</span>
+                    <HiOutlineArrowRight
+                      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
               </div>
             </a>
           );
         })}
 
         <!-- Closing architectural CTA cell balancing the 2x3 matrix on tablet/desktop -->
-        <div class="flex flex-col justify-between gap-5 border-t-2 border-t-primary border-b border-b-border-token bg-surface-subtle/85 px-5 py-6 sm:px-7 sm:py-7 lg:py-8">
-          <div class="space-y-1.5">
-            <p class="font-[var(--font-heading)] text-[1.1875rem] font-semibold leading-[1.25] tracking-[-0.015em] text-navy sm:text-[1.25rem]">
+        <div class="flex h-full flex-col justify-between gap-8 border-t-2 border-t-primary border-b border-b-border-token bg-surface-subtle/85 px-6 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
+          <div class="space-y-3">
+            <p class="type-label text-primary-accessible">
+              Need a practical second look?
+            </p>
+            <p class="font-[var(--font-heading)] text-[1.5rem] font-semibold leading-[1.2] tracking-[-0.02em] text-navy sm:text-[1.75rem]">
               Facing a problem in your business?
             </p>
-            <p class="max-w-[44ch] text-sm leading-[1.6] text-body">
-              Share the bottleneck you are running into. We&apos;ll help you explore a practical, grounded next step.
+            <p class="max-w-[44ch] text-[0.9375rem] leading-[1.6] text-body">
+              Share the bottleneck you are running into. We&apos;ll help you explore a practical, grounded next step across data, AI, or software.
             </p>
           </div>
           <div>
