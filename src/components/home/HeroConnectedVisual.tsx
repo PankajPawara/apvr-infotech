@@ -286,7 +286,7 @@ export default function HeroConnectedVisual() {
       {/* Desktop 3-column connected hub with Magic UI Ripple background + AnimatedBeams */}
       <div
         ref={containerRef}
-        className="relative hidden min-h-[360px] items-center justify-between gap-3 overflow-hidden py-6 lg:grid lg:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_172px_minmax(0,1fr)] xl:gap-5"
+        className="relative hidden min-h-[360px] items-center justify-between gap-3 overflow-visible py-6 lg:grid lg:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_172px_minmax(0,1fr)] xl:gap-5"
       >
         <Ripple
           mainCircleSize={170}
@@ -414,7 +414,7 @@ export default function HeroConnectedVisual() {
       </div>
 
       {/* Tablet / Mobile clean responsive stack with subtle Ripple behind circle */}
-      <div className="relative flex flex-col items-center gap-6 overflow-hidden py-4 lg:hidden">
+      <div className="relative flex flex-col items-center gap-6 overflow-visible py-4 lg:hidden">
         <Ripple
           mainCircleSize={150}
           mainCircleOpacity={0.26}

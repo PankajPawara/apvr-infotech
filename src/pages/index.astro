@@ -32,9 +32,11 @@ const pageDescription =
   headerTone="dark"
   extraSchema={[buildFaqSchema(faqData.items)]}
 >
-  <!-- 02. Hero (Deep Navy #0B1E3A + 5-node connected sequence diagram) -->
+  <!-- 02. Hero (Deep Navy #0B1E3A + sticky curtain reveal on desktop) -->
   <Hero />
 
+  <!-- Curtain wrapper: all following sections glide cleanly over the sticky Hero and reveal it on scroll up -->
+  <div class="relative z-10 bg-white shadow-[0_-18px_48px_-20px_rgba(7,21,43,0.45)]">
   <!-- 03. Proof Strip (compact, conditional — auto-collapses when empty) -->
   <ProofStrip />
 
@@ -107,4 +109,5 @@ const pageDescription =
 
   <!-- 15. Contact Section (moved to end of landing page right above Footer) -->
   <ContactSection headingTag="h2" />
+  </div>
 </BaseLayout>

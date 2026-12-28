@@ -724,14 +724,14 @@
   animation: apvr-logo-pump 2.6s ease-in-out infinite;
 }
 
-/* Outward click-triggered energy wave radiating from APVR hub circle */
+/* Outward click-triggered energy wave radiating freely from APVR hub circle */
 @keyframes apvr-hub-energy-wave {
   0% {
     transform: scale(1);
-    opacity: 0.82;
+    opacity: 0.9;
   }
   100% {
-    transform: scale(3.6);
+    transform: scale(4.2);
     opacity: 0;
   }
 }
@@ -740,19 +740,19 @@
   position: absolute;
   inset: -2px;
   border-radius: 9999px;
-  border: 2px solid #38bdf8;
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  border: 2.25px solid #38bdf8;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.42);
   pointer-events: none;
   opacity: 0;
   transform-origin: center;
-  animation: apvr-hub-energy-wave 1.15s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+  animation: apvr-hub-energy-wave 1.35s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
 }
 
 .apvr-hub-energy-wave--echo {
-  border-width: 1.5px;
+  border-width: 1.75px;
   border-color: #7dd3fc;
-  animation-delay: 0.14s;
-  animation-duration: 1.3s;
+  animation-delay: 0.16s;
+  animation-duration: 1.5s;
 }
 
 @media (prefers-reduced-motion: reduce) {
