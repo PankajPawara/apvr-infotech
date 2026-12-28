@@ -20,8 +20,8 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     await expect(h1).toHaveCount(1);
     await expect(h1).toContainText('Turn Your Data Into Decisions');
 
-    // Hero uses connected 5-node sequence diagram (no legacy AI orb)
-    await expect(page.getByText('Connected Engineering Flow')).toBeVisible();
+    // Hero uses hexagonal APVR ecosystem with 6 locked capability links & Magic UI beams (no legacy AI orb)
+    await expect(page.getByText('The APVR Digital Engineering Ecosystem')).toBeVisible();
     await expect(page.getByRole('button', { name: /AI core/i })).toHaveCount(0);
 
     // Locked DOM order across key homepage sections

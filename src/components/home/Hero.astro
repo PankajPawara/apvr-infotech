@@ -1,33 +1,101 @@
 ---
-import { HiOutlineArrowDown, HiOutlineArrowRight } from 'react-icons/hi2';
+import {
+  HiOutlineArrowPathRoundedSquare,
+  HiOutlineArrowRight,
+  HiOutlineCodeBracket,
+  HiOutlinePlayCircle,
+  HiOutlineShieldCheck,
+  HiOutlineSparkles,
+  HiOutlineUserGroup,
+} from 'react-icons/hi2';
 import { heroData } from '../../data/home';
 import HeroConnectedVisual from './HeroConnectedVisual';
+
+/**
+ * Qualitative engineering commitments matching the reference Hero bottom bar
+ * (zero fabricated metrics, zero prohibited claims).
+ */
+const heroCommitments = [
+  { label: 'Business-First Solutions', Icon: HiOutlineSparkles },
+  { label: 'Modern & Scalable Engineering', Icon: HiOutlineCodeBracket },
+  { label: 'Security by Design', Icon: HiOutlineShieldCheck },
+  { label: 'Founder-Led Delivery', Icon: HiOutlineUserGroup },
+  { label: 'Long-Term Technology Partner', Icon: HiOutlineArrowPathRoundedSquare },
+] as const;
 ---
 
 <section
   id="home"
-  class="relative overflow-x-clip border-b border-white/10 bg-navy text-white"
+  class="relative overflow-x-clip border-b border-white/10 bg-[#07152B] text-white"
 >
-  <!-- Subtle restrained radial accent in corner (no giant orb or distracting noise) -->
+  <!-- Restrained Navy -> Blue -> Cyan depth backdrop (zero purple neon) -->
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-0"
-    style="background: radial-gradient(circle at 82% 24%, rgba(60, 114, 252, 0.16) 0%, transparent 46%);"
+    style="background: radial-gradient(ellipse 62% 54% at 72% 44%, rgba(60, 114, 252, 0.24) 0%, rgba(11, 30, 58, 0.12) 52%, transparent 78%), radial-gradient(ellipse 46% 36% at 18% 14%, rgba(56, 189, 248, 0.10) 0%, transparent 65%);"
   ></div>
 
-  <div class="apvr-container relative z-10 flex items-center pt-[calc(var(--header-height-mobile)+1.75rem)] pb-11 md:pt-[calc(var(--header-height)+3rem)] md:pb-16 lg:min-h-[600px] lg:pb-20">
-    <div class="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12">
-      <!-- Left Column (~48%): Exact Eyebrow -> H1 -> Body -> Primary CTA -> Secondary CTA -->
-      <div class="flex flex-col items-start gap-5 lg:col-span-6 lg:max-w-[540px]">
-        <p class="type-label inline-flex rounded-full border border-[rgba(147,180,254,0.28)] bg-white/5 px-3.5 py-1.5 text-[#C7D9FF]">
+  <!-- Subtle architectural dotted wave mesh horizon along bottom edge -->
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 1440 220"
+    preserveAspectRatio="none"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[140px] w-full opacity-55 sm:h-[180px]"
+  >
+    <defs>
+      <linearGradient id="apvr-wave-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+        <stop offset="50%" stop-color="#3C72FC" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.2" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M0,168 C220,104 420,210 720,148 C1020,86 1220,186 1440,124 L1440,220 L0,220 Z"
+      fill="url(#apvr-wave-fade)"
+      fill-opacity="0.14"
+    />
+    <path
+      d="M0,150 C240,196 460,84 760,156 C1060,228 1240,102 1440,138"
+      fill="none"
+      stroke="#38BDF8"
+      stroke-opacity="0.32"
+      stroke-width="1.25"
+      stroke-dasharray="2 8"
+    />
+    <path
+      d="M0,174 C260,118 520,214 820,142 C1120,70 1280,178 1440,112"
+      fill="none"
+      stroke="#3C72FC"
+      stroke-opacity="0.4"
+      stroke-width="1.5"
+      stroke-dasharray="3 10"
+    />
+    <path
+      d="M0,196 C300,150 560,224 880,166 C1180,112 1320,190 1440,152"
+      fill="none"
+      stroke="#7DD3FC"
+      stroke-opacity="0.25"
+      stroke-width="1"
+      stroke-dasharray="2 6"
+    />
+  </svg>
+
+  <div class="apvr-container relative z-10 flex flex-col justify-center gap-10 pt-[calc(var(--header-height-mobile)+1.75rem)] pb-10 md:pt-[calc(var(--header-height)+2.75rem)] md:pb-12 lg:min-h-[680px] lg:gap-12 lg:pb-12">
+    <div class="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+      <!-- Left Column (~42% on xl): Eyebrow -> H1 -> Body -> Primary CTA -> Secondary CTA -->
+      <div class="flex flex-col items-start gap-5 lg:col-span-5">
+        <p class="type-label inline-flex rounded-full border border-[#38BDF8]/35 bg-[#0F264A]/80 px-3.5 py-1.5 text-[#BAE6FD]">
           {heroData.eyebrow}
         </p>
 
-        <h1 class="type-hero-h1 text-white">
-          {heroData.headlineLead}<span class="text-accent">{heroData.headlineAccent}</span>
+        <h1 class="type-hero-h1 text-white lg:text-[2.75rem] xl:text-[3.15rem]">
+          {heroData.headlineLead}
+          <span class="bg-gradient-to-r from-[#38BDF8] to-[#60A5FA] bg-clip-text text-transparent">
+            {heroData.headlineAccent}
+          </span>
         </h1>
 
-        <p class="type-lead max-w-[58ch] text-[#D8E2F0]">
+        <p class="type-lead max-w-[54ch] text-[#D8E2F0]">
           {heroData.body}
         </p>
 
@@ -44,19 +112,40 @@ import HeroConnectedVisual from './HeroConnectedVisual';
             href={heroData.secondaryCta.href}
             class="btn-secondary btn-secondary--dark group w-full whitespace-nowrap sm:w-auto lg:px-5 xl:px-6"
           >
-            <span>{heroData.secondaryCta.label}</span>
-            <HiOutlineArrowDown
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
+            <HiOutlinePlayCircle
+              className="h-4 w-4 shrink-0 text-[#7DD3FC]"
               aria-hidden="true"
             />
+            <span>{heroData.secondaryCta.label}</span>
           </a>
         </div>
       </div>
 
-      <!-- Right Column (~52%): 5-node connected sequence diagram -->
-      <div class="lg:col-span-6">
+      <!-- Right Column (~58% on xl): Hexagonal APVR Hub + 6 Capability Cards with Magic UI Beams -->
+      <div class="lg:col-span-7">
         <HeroConnectedVisual client:load />
       </div>
     </div>
+
+    <!-- Bottom 5-Item Qualitative Commitment Strip (matches reference rhythm; zero fake numbers) -->
+    <ul
+      aria-label="Engineering commitments"
+      class="grid grid-cols-1 gap-4 border-t border-white/12 pt-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-0"
+    >
+      {heroCommitments.map(({ label, Icon }, idx) => (
+        <li
+          class={`flex items-center gap-3 text-left lg:justify-center lg:px-4 ${
+            idx > 0 ? 'lg:border-l lg:border-white/15' : ''
+          }`}
+        >
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#38BDF8]/30 bg-[#0F264A]/70 text-[#7DD3FC]">
+            <Icon className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <span class="text-xs font-medium leading-snug text-[#E2E8F0]">
+            {label}
+          </span>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
