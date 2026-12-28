@@ -344,6 +344,12 @@
 .header-logo-blue { display: block; }
 .header-logo-white { display: none; }
 
+.apvr-theme-logo-light { display: block; }
+.apvr-theme-logo-dark { display: none; }
+
+[data-theme="dark"] .apvr-theme-logo-light { display: none; }
+[data-theme="dark"] .apvr-theme-logo-dark { display: block; }
+
 #site-header[data-header-tone="dark"]:not([data-scrolled="true"]) .header-logo-blue {
   display: none;
 }

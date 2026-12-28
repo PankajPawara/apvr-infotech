@@ -1,35 +1,8 @@
 ---
-import { HiOutlineCheck } from 'react-icons/hi2';
 import { deliveryProcessData } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
-
-const processIllustrations: Record<string, { src: string; width: number; height: number; alt: string }> = {
-  '01': {
-    src: '/images/illustrations/process-understand.webp',
-    width: 520,
-    height: 486,
-    alt: 'Team clarifying business objectives, users, data, and constraints',
-  },
-  '02': {
-    src: '/images/illustrations/process-design.webp',
-    width: 520,
-    height: 520,
-    alt: 'Architects designing scope, priorities, and success measures',
-  },
-  '03': {
-    src: '/images/illustrations/process-build.webp',
-    width: 520,
-    height: 496,
-    alt: 'Engineers building, integrating, testing, and validating the solution',
-  },
-  '04': {
-    src: '/images/illustrations/process-launch.webp',
-    width: 520,
-    height: 521,
-    alt: 'Team deploying, monitoring, and improving the launched solution',
-  },
-};
+import HowWeWorkDial from './HowWeWorkDial';
 ---
 
 <section
@@ -41,57 +14,10 @@ const processIllustrations: Record<string, { src: string; width: number; height:
       <SectionHeading
         eyebrow={deliveryProcessData.eyebrow}
         heading={deliveryProcessData.heading}
-        supportingCopy={deliveryProcessData.supportingCopy}
+        supportingCopy="Hover, focus, or drag the dial to step through our eight-stage delivery lifecycle — from discovery and architecture to launch and continuous review."
       />
     </AnimatedContent>
 
-    <!-- Desktop: 4 equal steps in a horizontal row | Mobile: clean vertical numbered timeline -->
-    <AnimatedContent
-      client:visible={{ rootMargin: '120px' }}
-      distance={28}
-      duration={0.6}
-      stagger={0.08}
-    >
-      <ol class="relative grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {deliveryProcessData.steps.map((item) => {
-          const art = processIllustrations[item.step];
-          return (
-            <li class="card-surface flex h-full flex-col justify-between gap-5 p-6">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="tabular-figures inline-flex rounded-full bg-surface-soft px-3 py-1 text-xs font-semibold text-primary-hover">
-                  Step {item.step}
-                </span>
-              </div>
-
-              {art && (
-                <div class="mx-auto flex aspect-square w-full max-w-[168px] items-center justify-center">
-                  <img
-                    src={art.src}
-                    alt={art.alt}
-                    width={art.width}
-                    height={art.height}
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-contain"
-                  />
-                </div>
-              )}
-
-              <div class="space-y-2">
-                <h3 class="type-card-h3 text-navy">{item.title}</h3>
-                <p class="text-sm leading-relaxed text-body">{item.description}</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 border-t border-border-token pt-3.5 text-xs font-semibold text-navy">
-              <HiOutlineCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              <span>{item.deliverable}</span>
-            </div>
-          </li>
-          );
-        })}
-      </ol>
-    </AnimatedContent>
+    <HowWeWorkDial client:visible={{ rootMargin: '180px' }} />
   </div>
 </section>
