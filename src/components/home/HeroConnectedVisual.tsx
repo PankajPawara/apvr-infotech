@@ -13,39 +13,46 @@ interface EcosystemNode {
   iconAlt: string;
   accentFrom: string;
   accentTo: string;
-  featured?: boolean;
+  beamDelay: number;
+  beamDuration: number;
 }
 
 const LEFT_NODES: readonly EcosystemNode[] = [
   {
     id: 'web-mobile',
-    title: 'Website & Mobile Development',
-    subtitle: 'Web Apps · Mobile Apps · UI/UX',
+    title: 'Web & Mobile Apps',
+    subtitle: 'Web · iOS/Android · UI/UX',
     href: '/services#website-development',
     iconSrc: '/images/hero-icons/web-mobile.webp',
     iconAlt: 'Globe web and mobile development icon',
     accentFrom: '#38BDF8',
     accentTo: '#3C72FC',
+    beamDelay: 0,
+    beamDuration: 8.5,
   },
   {
     id: 'custom-software',
     title: 'Custom Software & SaaS',
-    subtitle: 'Platforms · SaaS · API Integrations',
+    subtitle: 'Platforms · SaaS · APIs',
     href: '/services#custom-software-saas',
     iconSrc: '/images/hero-icons/custom-software.webp',
     iconAlt: 'Cloud platform and SaaS integrations icon',
-    accentFrom: '#3C72FC',
+    accentFrom: '#60A5FA',
     accentTo: '#38BDF8',
+    beamDelay: 1.4,
+    beamDuration: 9.2,
   },
   {
     id: 'analytics-bi',
     title: 'Data Analytics & BI',
-    subtitle: 'SQL Models · KPI Dashboards · BI',
+    subtitle: 'SQL · Dashboards · KPIs',
     href: '/services#data-analytics-bi',
     iconSrc: '/images/hero-icons/analytics-bi.webp',
     iconAlt: 'Bar and trend line analytics icon',
     accentFrom: '#38BDF8',
     accentTo: '#2B5CE0',
+    beamDelay: 2.8,
+    beamDuration: 8.8,
   },
 ];
 
@@ -59,18 +66,20 @@ const RIGHT_NODES: readonly EcosystemNode[] = [
     iconAlt: 'Database cylinder data engineering icon',
     accentFrom: '#38BDF8',
     accentTo: '#3C72FC',
-    featured: true,
+    beamDelay: 0.7,
+    beamDuration: 8.2,
   },
   {
     id: 'generative-ai',
     title: 'Generative AI',
-    subtitle: 'RAG Assistants · Docs · Copilots',
+    subtitle: 'RAG · Docs · Copilots',
     href: '/services#generative-ai',
     iconSrc: '/images/hero-icons/generative-ai.webp',
     iconAlt: 'AI microchip generative AI icon',
-    accentFrom: '#60A5FA',
-    accentTo: '#38BDF8',
-    featured: true,
+    accentFrom: '#7DD3FC',
+    accentTo: '#3C72FC',
+    beamDelay: 2.1,
+    beamDuration: 8.6,
   },
   {
     id: 'ai-ml',
@@ -80,7 +89,9 @@ const RIGHT_NODES: readonly EcosystemNode[] = [
     iconSrc: '/images/hero-icons/ai-ml.webp',
     iconAlt: 'Neural network brain AI and machine learning icon',
     accentFrom: '#38BDF8',
-    accentTo: '#3C72FC',
+    accentTo: '#60A5FA',
+    beamDelay: 3.5,
+    beamDuration: 9.4,
   },
 ];
 
@@ -166,15 +177,15 @@ function EcosystemCard({
         }}
       />
 
-      {node.featured && (
-        <BorderBeam
-          size={64}
-          duration={9}
-          colorFrom={node.accentFrom}
-          colorTo={node.accentTo}
-          borderWidth={1.25}
-        />
-      )}
+      {/* Moving neon border beam applied to all 6 Hero ecosystem cards only */}
+      <BorderBeam
+        size={72}
+        duration={node.beamDuration}
+        delay={node.beamDelay}
+        colorFrom={node.accentFrom}
+        colorTo={node.accentTo}
+        borderWidth={1.5}
+      />
 
       {/* User-supplied glowing neon glass icon blended seamlessly onto dark metallic surface */}
       <span className="relative z-20 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[10px]">

@@ -14,11 +14,15 @@ import InsightsPreview from '../components/home/InsightsPreview.astro';
 import FAQ from '../components/home/FAQ';
 import FinalCTA from '../components/home/FinalCTA.astro';
 import ContactSection from '../components/home/ContactSection.astro';
+import WaveCurtainEdge from '../components/home/WaveCurtainEdge.astro';
 import AnimatedContent from '../components/ui/AnimatedContent';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 
-import { faqData } from '../data/home';
+import { faqData, proofMetrics } from '../data/home';
+import { filterVerified } from '../lib/env';
 import { buildFaqSchema } from '../lib/seo';
+
+const waveFillColor = filterVerified(proofMetrics).length > 0 ? '#EAF2FC' : '#FFFFFF';
 
 const pageTitle = 'APVR Infotech | Data, AI & Digital Engineering Partner';
 const pageDescription =
@@ -30,13 +34,15 @@ const pageDescription =
   description={pageDescription}
   canonicalPath="/"
   headerTone="dark"
+  enableRubberBand={true}
   extraSchema={[buildFaqSchema(faqData.items)]}
 >
   <!-- 02. Hero (Deep Navy #0B1E3A + sticky curtain reveal on desktop) -->
   <Hero />
 
-  <!-- Curtain wrapper: all following sections glide cleanly over the sticky Hero and reveal it on scroll up -->
-  <div class="relative z-10 bg-white shadow-[0_-18px_48px_-20px_rgba(7,21,43,0.45)]">
+  <!-- Curtain wrapper: rising wave edge + light ray glides cleanly over the sticky Hero and reveals it on scroll up -->
+  <div class="relative z-10 bg-white shadow-[0_22px_50px_-24px_rgba(7,21,43,0.48)]">
+  <WaveCurtainEdge fillColor={waveFillColor} />
   <!-- 03. Proof Strip (compact, conditional — auto-collapses when empty) -->
   <ProofStrip />
 

@@ -1,11 +1,10 @@
 ---
 import {
-  HiOutlineChatBubbleOvalLeftEllipsis,
   HiOutlineEnvelope,
   HiOutlineMapPin,
   HiOutlinePhone,
 } from 'react-icons/hi2';
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import { footerCompanyLinks, footerServiceLinks, siteConfig } from '../../data/site';
 
 const socialIconMap = {
@@ -18,12 +17,47 @@ const socialIconMap = {
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="relative z-10 border-t border-white/10 bg-navy text-white">
-  <div class="apvr-container py-14 lg:py-16">
-    <!-- 4 Clear Link / Contact Groups on Desktop, Stacked on Mobile -->
-    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-      <!-- Group 1: Brand Summary -->
-      <div class="space-y-4 lg:col-span-4">
+<footer
+  id="site-footer"
+  class="relative z-10 overflow-hidden border-t border-white/10 bg-navy text-white lg:sticky lg:bottom-0 lg:z-0"
+>
+  <!-- Distinct Footer Reveal Backdrop: Subtle architectural dot-grid + ambient spotlight (desktop scroll-linked) -->
+  <div
+    id="apvr-footer-backdrop"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300"
+    style="background-image: radial-gradient(rgba(125, 211, 252, 0.22) 1px, transparent 1px), radial-gradient(ellipse 68% 72% at 50% 0%, rgba(56, 189, 248, 0.20) 0%, rgba(60, 114, 252, 0.08) 42%, transparent 74%); background-size: 26px 26px, 100% 100%;"
+  ></div>
+
+  <!-- Diagonal sweeping sheen across footer canvas on uncover/cover -->
+  <div
+    id="apvr-footer-sheen"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-y-0 -left-1/3 z-0 hidden w-2/3 opacity-0 lg:block"
+    style="background: linear-gradient(108deg, transparent 0%, rgba(56, 189, 248, 0.05) 38%, rgba(125, 211, 252, 0.14) 50%, rgba(60, 114, 252, 0.05) 62%, transparent 100%); will-change: transform, opacity;"
+  ></div>
+
+  <!-- Split-shutter top hairline beams converging inward from both edges -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-[2px] lg:block">
+    <span
+      id="apvr-footer-beam-l"
+      class="absolute top-0 left-0 h-full w-1/2 origin-left bg-gradient-to-r from-[#3C72FC]/20 via-[#38BDF8] to-[#E0F2FE]"
+      style="transform: scaleX(0); box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);"
+    ></span>
+    <span
+      id="apvr-footer-beam-r"
+      class="absolute top-0 right-0 h-full w-1/2 origin-right bg-gradient-to-l from-[#3C72FC]/20 via-[#38BDF8] to-[#E0F2FE]"
+      style="transform: scaleX(0); box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);"
+    ></span>
+  </div>
+
+  <!-- Depth-parallax reveal wrapper (kept separate from inner rubber-band wrapper so transforms compose cleanly) -->
+  <div id="apvr-footer-depth" class="relative z-10 origin-bottom will-change-transform">
+    <div data-rubberband-target="bottom" class="apvr-container py-14 will-change-transform lg:py-16">
+      <!-- 4 Clear Link / Contact Groups on Desktop, Stacked on Mobile -->
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+        <!-- Group 1: Brand Summary -->
+        <div data-footer-col="0" class="space-y-4 will-change-transform lg:col-span-4">
         <a
           href="/"
           class="inline-flex items-center rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -32,11 +66,11 @@ const currentYear = new Date().getFullYear();
           <img
             src={siteConfig.logoLight}
             alt="APVR Infotech"
-            width="128"
-            height="72"
+            width="180"
+            height="101"
             loading="eager"
             decoding="sync"
-            class="h-10 w-auto object-contain"
+            class="h-14 w-auto object-contain md:h-16"
           />
         </a>
         <p class="max-w-sm text-sm leading-relaxed text-footer-text">
@@ -57,7 +91,7 @@ const currentYear = new Date().getFullYear();
                   rel="noopener noreferrer"
                   aria-label={item.label}
                   title={item.label}
-                  class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-footer-text transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-footer-text transition-colors duration-200 hover:border-primary-hover hover:bg-primary-hover hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -68,7 +102,7 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <!-- Group 2: Company Links -->
-      <div class="lg:col-span-2">
+      <div data-footer-col="1" class="will-change-transform lg:col-span-2">
         <h3 class="font-[var(--font-heading)] text-sm font-semibold text-white">
           Company
         </h3>
@@ -87,7 +121,7 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <!-- Group 3: Approved Services -->
-      <div class="lg:col-span-3">
+      <div data-footer-col="2" class="will-change-transform lg:col-span-3">
         <h3 class="font-[var(--font-heading)] text-sm font-semibold text-white">
           Services
         </h3>
@@ -106,7 +140,7 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <!-- Group 4: Verified Contact & WhatsApp QR -->
-      <div class="space-y-4 lg:col-span-3">
+      <div data-footer-col="3" class="space-y-4 will-change-transform lg:col-span-3">
         <h3 class="font-[var(--font-heading)] text-sm font-semibold text-white">
           Contact
         </h3>
@@ -165,7 +199,7 @@ const currentYear = new Date().getFullYear();
               rel="noopener noreferrer"
               class="inline-flex min-h-[32px] items-center gap-1.5 text-xs font-semibold text-accent transition-colors hover:text-white"
             >
-              <HiOutlineChatBubbleOvalLeftEllipsis className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <FaWhatsapp className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Chat on WhatsApp</span>
             </a>
           </div>
@@ -173,17 +207,132 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    <!-- Bottom Legal Row -->
-    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-footer-muted sm:flex-row sm:items-center">
-      <p>&copy; {currentYear} {siteConfig.name}. All rights reserved.</p>
-      <div class="flex items-center gap-6">
-        <a href="/privacy-policy" class="inline-flex min-h-[36px] items-center transition-colors duration-200 hover:text-accent">
-          Privacy Policy
-        </a>
-        <a href="/terms" class="inline-flex min-h-[36px] items-center transition-colors duration-200 hover:text-accent">
-          Terms of Service
-        </a>
+      <!-- Bottom Legal Row -->
+      <div data-footer-col="4" class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-footer-muted will-change-transform sm:flex-row sm:items-center">
+        <p>&copy; {currentYear} {siteConfig.name}. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="/privacy-policy" class="inline-flex min-h-[36px] items-center transition-colors duration-200 hover:text-accent">
+            Privacy Policy
+          </a>
+          <a href="/terms" class="inline-flex min-h-[36px] items-center transition-colors duration-200 hover:text-accent">
+            Terms of Service
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  (() => {
+    const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
+    let rafId = 0;
+
+    const resetFooterStyles = () => {
+      const depth = document.getElementById('apvr-footer-depth');
+      const backdrop = document.getElementById('apvr-footer-backdrop');
+      const sheen = document.getElementById('apvr-footer-sheen');
+      const beamL = document.getElementById('apvr-footer-beam-l');
+      const beamR = document.getElementById('apvr-footer-beam-r');
+      const cols = document.querySelectorAll('[data-footer-col]');
+
+      if (depth) {
+        depth.style.transform = '';
+        depth.style.opacity = '';
+      }
+      if (backdrop) backdrop.style.opacity = '0';
+      if (sheen) {
+        sheen.style.opacity = '0';
+        sheen.style.transform = '';
+      }
+      if (beamL) beamL.style.transform = 'scaleX(0)';
+      if (beamR) beamR.style.transform = 'scaleX(0)';
+      cols.forEach((col) => {
+        col.style.transform = '';
+        col.style.opacity = '';
+      });
+    };
+
+    const updateFooterReveal = () => {
+      rafId = 0;
+      const footer = document.getElementById('site-footer');
+      const depth = document.getElementById('apvr-footer-depth');
+      if (!footer || !depth) return;
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isDesktop = window.innerWidth >= 1024;
+
+      if (prefersReduced || !isDesktop) {
+        resetFooterStyles();
+        return;
+      }
+
+      const footerHeight = Math.max(footer.offsetHeight || 420, 260);
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      const remaining = Math.max(0, maxScroll - scrollY);
+
+      // Reveal progress: 0 = fully hidden behind main, 1 = fully uncovered at page bottom
+      const r = clamp(1 - remaining / footerHeight, 0, 1);
+      const eased = easeOutCubic(r);
+
+      const backdrop = document.getElementById('apvr-footer-backdrop');
+      const sheen = document.getElementById('apvr-footer-sheen');
+      const beamL = document.getElementById('apvr-footer-beam-l');
+      const beamR = document.getElementById('apvr-footer-beam-r');
+      const cols = document.querySelectorAll('[data-footer-col]');
+
+      // 1. Subtle parallax rise + micro-scale settle (distinct from Hero's wave arch)
+      const translateY = (1 - eased) * 44;
+      const scale = 0.962 + eased * 0.038;
+      depth.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      depth.style.opacity = (0.35 + eased * 0.65).toFixed(3);
+
+      // 2. Ambient blueprint dot-grid & spotlight breathing in with uncover
+      if (backdrop) {
+        const spotOpacity = clamp(r * 1.15, 0, 1) * 0.95;
+        backdrop.style.opacity = spotOpacity.toFixed(3);
+      }
+
+      // 3. Diagonal light sheen sweeping left-to-right across the dark canvas as it reveals
+      if (sheen) {
+        const sheenX = -15 + r * 175;
+        const sheenAlpha = Math.sin(r * Math.PI);
+        sheen.style.transform = `translate3d(${sheenX.toFixed(1)}%, 0, 0)`;
+        sheen.style.opacity = (sheenAlpha * 0.9).toFixed(3);
+      }
+
+      // 4. Split-shutter top hairline beams converging inward from left & right edges
+      const beamProgress = clamp((r - 0.06) / 0.72, 0, 1);
+      const beamEased = easeOutCubic(beamProgress);
+      if (beamL) beamL.style.transform = `scaleX(${beamEased.toFixed(4)})`;
+      if (beamR) beamR.style.transform = `scaleX(${beamEased.toFixed(4)})`;
+
+      // 5. Staircase column settle (reverses cleanly when scrolling back up)
+      cols.forEach((col, index) => {
+        const start = index * 0.08;
+        const localR = clamp((r - start) / (1 - start), 0, 1);
+        const localEase = easeOutCubic(localR);
+        const colY = (1 - localEase) * (24 + index * 6);
+        col.style.transform = `translate3d(0, ${colY.toFixed(2)}px, 0)`;
+        col.style.opacity = (0.2 + localEase * 0.8).toFixed(3);
+      });
+    };
+
+    const scheduleFooterReveal = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateFooterReveal);
+    };
+
+    if (!window.__apvrFooterRevealBound) {
+      window.__apvrFooterRevealBound = true;
+      window.addEventListener('scroll', scheduleFooterReveal, { passive: true });
+      window.addEventListener('resize', scheduleFooterReveal, { passive: true });
+      document.addEventListener('astro:page-load', scheduleFooterReveal);
+    }
+
+    updateFooterReveal();
+  })();
+</script>

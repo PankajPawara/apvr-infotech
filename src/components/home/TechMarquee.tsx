@@ -33,8 +33,9 @@ export default function TechMarquee() {
       className="border-b border-border-token bg-white py-14 sm:py-16 lg:py-20"
     >
       <div className="apvr-container mb-8 flex flex-col gap-3">
-        <p className="type-label inline-flex self-start rounded-full border border-border-token bg-surface-soft px-3.5 py-1 text-primary-hover">
-          Technology Expertise
+        <p className="type-label inline-flex items-center gap-2.5 self-start text-primary-hover">
+          <span aria-hidden="true" className="apvr-section-bullet"></span>
+          <span>Technology Expertise</span>
         </p>
         <h2 className="type-section-h2 text-heading">
           Technologies used everyday

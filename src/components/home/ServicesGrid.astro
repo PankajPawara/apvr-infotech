@@ -1,26 +1,9 @@
 ---
-import {
-  HiOutlineArrowRight,
-  HiOutlineChartBarSquare,
-  HiOutlineCircleStack,
-  HiOutlineCpuChip,
-  HiOutlineGlobeAlt,
-  HiOutlineSparkles,
-  HiOutlineSquares2X2,
-} from 'react-icons/hi2';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 import { servicesData } from '../../data/home';
 import { homepageServiceGroups } from '../../data/services';
 import AnimatedContent from '../ui/AnimatedContent';
 import SectionHeading from '../ui/SectionHeading.astro';
-
-const iconMap = {
-  database: HiOutlineCircleStack,
-  'bar-chart': HiOutlineChartBarSquare,
-  sparkles: HiOutlineSparkles,
-  cpu: HiOutlineCpuChip,
-  globe: HiOutlineGlobeAlt,
-  layers: HiOutlineSquares2X2,
-} as const;
 
 const allServices = homepageServiceGroups.flatMap((group) =>
   group.cards.map((card) => ({
@@ -46,10 +29,8 @@ const allServices = homepageServiceGroups.flatMap((group) =>
 
     <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.55}>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {allServices.map((card, idx) => {
-          const Icon = iconMap[card.icon];
-          return (
-            <article class="group flex h-full flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary">
+        {allServices.map((card, idx) => (
+          <article class="group flex h-full flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary">
               <div
                 class={`relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-navy ${
                   card.imageFit === 'cover' ? 'p-0' : 'p-4'
@@ -79,12 +60,7 @@ const allServices = homepageServiceGroups.flatMap((group) =>
                     </span>
                   </div>
 
-                  <div class="flex items-center gap-2.5">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center border border-border-token bg-surface-soft text-primary-accessible transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-                      <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                    </span>
-                    <h3 class="type-card-h3 text-navy">{card.title}</h3>
-                  </div>
+                  <h3 class="type-card-h3 text-navy">{card.title}</h3>
 
                   <p class="text-sm leading-relaxed text-body">
                     {card.description}
@@ -113,9 +89,8 @@ const allServices = homepageServiceGroups.flatMap((group) =>
                   )}
                 </div>
               </div>
-            </article>
-          );
-        })}
+          </article>
+        ))}
       </div>
     </AnimatedContent>
   </div>

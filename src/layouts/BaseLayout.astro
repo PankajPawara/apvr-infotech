@@ -19,6 +19,7 @@ interface Props {
   ogType?: 'website' | 'article';
   noindex?: boolean;
   headerTone?: 'light' | 'dark';
+  enableRubberBand?: boolean;
   extraSchema?: Record<string, unknown>[];
 }
 
@@ -29,6 +30,7 @@ const {
   ogType = 'website',
   noindex = false,
   headerTone = 'light',
+  enableRubberBand = false,
   extraSchema = [],
 } = Astro.props;
 
@@ -84,7 +86,8 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
     <main
       id="main-content"
       data-header-tone={headerTone}
-      class="flex-1"
+      data-rubber-band={enableRubberBand ? 'true' : 'false'}
+      class="relative z-10 flex-1 bg-white shadow-[0_22px_50px_-24px_rgba(7,21,43,0.48)]"
       transition:animate={fade({ duration: '0.28s' })}
     >
       <slot />
@@ -113,6 +116,197 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
         document.addEventListener('astro:page-load', updateHeaderScroll);
 
         updateHeaderScroll();
+      })();
+    </script>
+
+    <script is:inline>
+      (() => {
+        if (window.__apvrRubberBandInitialized) return;
+        window.__apvrRubberBandInitialized = true;
+
+        // Subtle content-only elastic pull: keeps Hero/Footer backgrounds locked edge-to-edge
+        // and leaves the fixed navbar completely untouched.
+        const MAX_PULL = 44;
+        const RESISTANCE = 175;
+        let rawPull = 0;
+        let currentOffset = 0;
+        let activeTarget = null;
+        let releaseTimer = null;
+        let springTimer = null;
+        let touchStartY = null;
+        let touchActiveEdge = null;
+
+        const prefersReduced = () =>
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const isEnabled = () => {
+          const main = document.getElementById('main-content');
+          return main?.getAttribute('data-rubber-band') === 'true';
+        };
+
+        const getTarget = (edge) =>
+          document.querySelector(`[data-rubberband-target="${edge}"]`);
+
+        const getMaxScroll = () =>
+          Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+        const toRubberOffset = (raw) => {
+          const sign = raw < 0 ? -1 : 1;
+          const abs = Math.abs(raw);
+          return sign * MAX_PULL * (1 - Math.exp(-abs / RESISTANCE));
+        };
+
+        const clearSpringTimer = () => {
+          if (springTimer !== null) {
+            window.clearTimeout(springTimer);
+            springTimer = null;
+          }
+        };
+
+        const clearTargetStyles = (el) => {
+          if (!el) return;
+          el.style.transition = '';
+          el.style.transform = '';
+          el.style.transformOrigin = '';
+        };
+
+        const applyOffset = (el, edge, offset) => {
+          if (activeTarget && activeTarget !== el) {
+            clearTargetStyles(activeTarget);
+          }
+          activeTarget = el;
+          currentOffset = offset;
+          el.style.transition = 'none';
+          el.style.transformOrigin = edge === 'top' ? 'top center' : 'bottom center';
+          el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+        };
+
+        const springBack = () => {
+          if (releaseTimer !== null) {
+            window.clearTimeout(releaseTimer);
+            releaseTimer = null;
+          }
+          rawPull = 0;
+          const el = activeTarget;
+          if (!el) {
+            currentOffset = 0;
+            return;
+          }
+          if (Math.abs(currentOffset) < 0.25) {
+            currentOffset = 0;
+            activeTarget = null;
+            clearTargetStyles(el);
+            return;
+          }
+          currentOffset = 0;
+          el.style.transition = 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)';
+          el.style.transform = 'translate3d(0, 0, 0)';
+          clearSpringTimer();
+          springTimer = window.setTimeout(() => {
+            springTimer = null;
+            if (currentOffset === 0) {
+              clearTargetStyles(el);
+              if (activeTarget === el) activeTarget = null;
+            }
+          }, 540);
+        };
+
+        const scheduleRelease = (delayMs = 220) => {
+          if (releaseTimer !== null) window.clearTimeout(releaseTimer);
+          releaseTimer = window.setTimeout(springBack, delayMs);
+        };
+
+        window.addEventListener(
+          'wheel',
+          (event) => {
+            if (prefersReduced() || !isEnabled()) return;
+
+            const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+            const maxScroll = getMaxScroll();
+            const atTop = scrollY <= 1;
+            const atBottom = maxScroll > 20 && scrollY >= maxScroll - 2;
+
+            if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+
+            if (atTop && event.deltaY < 0) {
+              const target = getTarget('top');
+              if (!target) return;
+              clearSpringTimer();
+              rawPull = Math.min(rawPull + Math.abs(event.deltaY) * 0.5, 520);
+              applyOffset(target, 'top', toRubberOffset(rawPull));
+              scheduleRelease(220);
+            } else if (atBottom && event.deltaY > 0) {
+              const target = getTarget('bottom');
+              if (!target) return;
+              clearSpringTimer();
+              rawPull = Math.max(rawPull - Math.abs(event.deltaY) * 0.5, -520);
+              applyOffset(target, 'bottom', toRubberOffset(rawPull));
+              scheduleRelease(220);
+            } else if (rawPull !== 0) {
+              springBack();
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'touchstart',
+          (event) => {
+            if (prefersReduced() || !isEnabled() || event.touches.length !== 1) return;
+            touchStartY = event.touches[0].clientY;
+            const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+            const maxScroll = getMaxScroll();
+            if (scrollY <= 1) touchActiveEdge = 'top';
+            else if (maxScroll > 20 && scrollY >= maxScroll - 2) touchActiveEdge = 'bottom';
+            else touchActiveEdge = null;
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'touchmove',
+          (event) => {
+            if (
+              prefersReduced() ||
+              !isEnabled() ||
+              touchStartY === null ||
+              !touchActiveEdge ||
+              event.touches.length !== 1
+            ) {
+              return;
+            }
+            const dy = event.touches[0].clientY - touchStartY;
+            const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+            const maxScroll = getMaxScroll();
+
+            if (touchActiveEdge === 'top' && scrollY <= 1 && dy > 0) {
+              const target = getTarget('top');
+              if (!target) return;
+              clearSpringTimer();
+              rawPull = Math.min(dy * 0.75, 520);
+              applyOffset(target, 'top', toRubberOffset(rawPull));
+            } else if (touchActiveEdge === 'bottom' && scrollY >= maxScroll - 2 && dy < 0) {
+              const target = getTarget('bottom');
+              if (!target) return;
+              clearSpringTimer();
+              rawPull = Math.max(dy * 0.75, -520);
+              applyOffset(target, 'bottom', toRubberOffset(rawPull));
+            } else if (rawPull !== 0) {
+              springBack();
+            }
+          },
+          { passive: true }
+        );
+
+        const endTouch = () => {
+          touchStartY = null;
+          touchActiveEdge = null;
+          if (rawPull !== 0 || currentOffset !== 0) springBack();
+        };
+
+        window.addEventListener('touchend', endTouch, { passive: true });
+        window.addEventListener('touchcancel', endTouch, { passive: true });
+        document.addEventListener('astro:after-swap', springBack);
       })();
     </script>
   </body>

@@ -43,7 +43,7 @@ export default function FAQ() {
                   aria-hidden="true"
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                     isOpen
-                      ? 'border-primary bg-primary text-white'
+                      ? 'border-primary-hover bg-primary-hover text-white'
                       : 'border-border-token bg-surface-soft text-primary-hover'
                   }`}
                 >

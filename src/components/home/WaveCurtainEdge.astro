@@ -1,0 +1,196 @@
+---
+interface Props {
+  /** Solid fill color matching the section immediately below the wave edge */
+  fillColor?: string;
+}
+
+const { fillColor = '#EAF2FC' } = Astro.props;
+---
+
+<div
+  id="apvr-wave-curtain"
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] z-20 h-[120px] overflow-visible opacity-0 sm:h-[170px] lg:h-[220px]"
+>
+  <svg
+    id="apvr-wave-svg"
+    viewBox="0 0 1440 240"
+    preserveAspectRatio="none"
+    class="block h-full w-full overflow-visible"
+  >
+    <defs>
+      <linearGradient id="apvr-wave-ray-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#3C72FC" stop-opacity="0.15" />
+        <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.95" />
+        <stop offset="50%" stop-color="#E0F2FE" stop-opacity="1" />
+        <stop offset="72%" stop-color="#38BDF8" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#3C72FC" stop-opacity="0.15" />
+      </linearGradient>
+
+      <linearGradient id="apvr-wave-aura-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#3C72FC" stop-opacity="0" />
+        <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.55" />
+        <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.95" />
+        <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#3C72FC" stop-opacity="0" />
+      </linearGradient>
+
+      <radialGradient id="apvr-wave-peak-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+        <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.55" />
+        <stop offset="68%" stop-color="#3C72FC" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="#3C72FC" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Soft ambient peak flare rising toward the navbar center -->
+    <ellipse
+      id="apvr-wave-flare"
+      cx="720"
+      cy="240"
+      rx="320"
+      ry="56"
+      fill="url(#apvr-wave-peak-glow)"
+      opacity="0"
+    />
+
+    <!-- Rising mountain/wave curtain fill matching the next section background -->
+    <path
+      id="apvr-wave-fill"
+      d="M 0 240 C 260 240, 420 240, 720 240 C 1020 240, 1180 240, 1440 240 L 1440 244 L 0 244 Z"
+      fill={fillColor}
+    />
+
+    <!-- Wide cyan aura stroke along the mountain crest -->
+    <path
+      id="apvr-wave-ray-aura"
+      d="M 0 240 C 260 240, 420 240, 720 240 C 1020 240, 1180 240, 1440 240"
+      fill="none"
+      stroke="url(#apvr-wave-aura-grad)"
+      stroke-width="26"
+      stroke-linecap="round"
+      opacity="0"
+    />
+
+    <!-- Crisp glowing blue-cyan light ray -->
+    <path
+      id="apvr-wave-ray-mid"
+      d="M 0 240 C 260 240, 420 240, 720 240 C 1020 240, 1180 240, 1440 240"
+      fill="none"
+      stroke="url(#apvr-wave-ray-grad)"
+      stroke-width="7"
+      stroke-linecap="round"
+      opacity="0"
+    />
+
+    <!-- Hot bright core beam along the crest -->
+    <path
+      id="apvr-wave-ray-core"
+      d="M 0 240 C 260 240, 420 240, 720 240 C 1020 240, 1180 240, 1440 240"
+      fill="none"
+      stroke="url(#apvr-wave-ray-grad)"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      opacity="0"
+    />
+  </svg>
+</div>
+
+<script is:inline>
+  (() => {
+    const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
+
+    let rafId = 0;
+
+    const updateWave = () => {
+      rafId = 0;
+      const wrapper = document.getElementById('apvr-wave-curtain');
+      const hero = document.getElementById('home');
+      if (!wrapper || !hero) return;
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        wrapper.style.opacity = '0';
+        return;
+      }
+
+      const fillEl = document.getElementById('apvr-wave-fill');
+      const auraEl = document.getElementById('apvr-wave-ray-aura');
+      const midEl = document.getElementById('apvr-wave-ray-mid');
+      const coreEl = document.getElementById('apvr-wave-ray-core');
+      const flareEl = document.getElementById('apvr-wave-flare');
+      if (!fillEl || !auraEl || !midEl || !coreEl || !flareEl) return;
+
+      const heroHeight = Math.max(hero.offsetHeight || window.innerHeight, 480);
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      const t = clamp(scrollY / (heroHeight * 0.96), 0, 1);
+
+      if (t <= 0.004) {
+        wrapper.style.opacity = '0';
+        return;
+      }
+
+      wrapper.style.opacity = '1';
+
+      // Center leads upward like a mountain arch touching the navbar center first,
+      // then the left & right shoulders sweep outward toward both top corners.
+      const centerRatio = clamp(t / 0.72, 0, 1);
+      const centerProg = 1 - Math.pow(1 - centerRatio, 2.15);
+
+      const shoulderRatio = clamp((t - 0.05) / 0.85, 0, 1);
+      const shoulderProg = Math.pow(shoulderRatio, 1.35);
+
+      const edgeRatio = clamp((t - 0.14) / 0.86, 0, 1);
+      const edgeProg = Math.pow(edgeRatio, 1.75);
+
+      // Gentle flowing wave ripple during mid-scroll
+      const envelope = Math.sin(t * Math.PI);
+      const ripple = Math.sin(t * Math.PI * 2.4) * 20 * envelope;
+
+      const H = 240;
+      const yCenter = +(H * (1 - centerProg)).toFixed(2);
+      const yShoulderL = +(clamp(H * (1 - shoulderProg) + ripple, -12, H)).toFixed(2);
+      const yShoulderR = +(clamp(H * (1 - shoulderProg) - ripple * 0.85, -12, H)).toFixed(2);
+      const yEdge = +(H * (1 - edgeProg)).toFixed(2);
+
+      const crest =
+        `M 0 ${yEdge} ` +
+        `C 250 ${yEdge}, 420 ${yShoulderL}, 720 ${yCenter} ` +
+        `C 1020 ${yShoulderR}, 1190 ${yEdge}, 1440 ${yEdge}`;
+
+      fillEl.setAttribute('d', `${crest} L 1440 ${H + 6} L 0 ${H + 6} Z`);
+      auraEl.setAttribute('d', crest);
+      midEl.setAttribute('d', crest);
+      coreEl.setAttribute('d', crest);
+
+      // Light ray fades in from bottom, intensifies brightly as the mountain arch rises
+      // toward the navbar center, then gently tapers as the wave levels across the top corners.
+      const fadeIn = clamp(t / 0.14, 0, 1);
+      const fadeOut = 1 - clamp((t - 0.88) / 0.12, 0, 1);
+      const rayStrength = fadeIn * fadeOut;
+
+      auraEl.setAttribute('opacity', (rayStrength * 0.58).toFixed(3));
+      midEl.setAttribute('opacity', (rayStrength * 0.86).toFixed(3));
+      coreEl.setAttribute('opacity', (rayStrength * 0.98).toFixed(3));
+
+      flareEl.setAttribute('cy', String(yCenter));
+      flareEl.setAttribute('rx', String(Math.round(280 + t * 240)));
+      flareEl.setAttribute('ry', String(Math.round(38 + envelope * 46)));
+      flareEl.setAttribute('opacity', (rayStrength * 0.78).toFixed(3));
+    };
+
+    const scheduleWave = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateWave);
+    };
+
+    if (!window.__apvrWaveCurtainBound) {
+      window.__apvrWaveCurtainBound = true;
+      window.addEventListener('scroll', scheduleWave, { passive: true });
+      window.addEventListener('resize', scheduleWave, { passive: true });
+      document.addEventListener('astro:page-load', scheduleWave);
+    }
+
+    updateWave();
+  })();
+</script>

@@ -186,10 +186,10 @@ function DialWithCheckpoints({
               aria-pressed={isActive}
               className={`tabular-figures relative z-10 flex cursor-pointer items-center justify-center rounded-full border-2 font-bold leading-none transition-[background-color,border-color,color,transform,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${dotSize} ${
                 isActive
-                  ? 'scale-110 border-white bg-primary text-white shadow-[0_0_0_2px_rgba(60,114,252,0.35)]'
+                  ? 'scale-110 border-white bg-primary-hover text-white shadow-[0_0_0_2px_rgba(43,92,224,0.35)]'
                   : isPassed
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-border-strong bg-[var(--surface-card)] text-muted hover:border-primary hover:text-primary-hover'
+                    ? 'border-primary-hover bg-primary-hover text-white'
+                    : 'border-border-strong bg-[var(--surface-card)] text-muted hover:border-primary-hover hover:text-primary-hover'
               }`}
             >
               {stage.step}
@@ -405,8 +405,8 @@ export default function HowWeWorkDial() {
                   <span
                     className={`tabular-figures flex h-12 w-12 shrink-0 items-center justify-center rounded-full border text-base font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ${
                       isActive
-                        ? 'scale-105 border-primary bg-primary text-white shadow-[0_10px_24px_-10px_rgba(60,114,252,0.65)]'
-                        : 'border-border-default bg-[var(--surface-card)] text-primary-hover shadow-[0_8px_22px_-14px_rgba(11,30,58,0.3)] group-hover:border-primary'
+                        ? 'scale-105 border-primary-hover bg-primary-hover text-white shadow-[0_10px_24px_-10px_rgba(43,92,224,0.6)]'
+                        : 'border-border-token bg-[var(--surface-card)] text-primary-hover shadow-[0_8px_22px_-14px_rgba(11,30,58,0.3)] group-hover:border-primary-hover'
                     }`}
                   >
                     {stage.step}
@@ -463,8 +463,8 @@ export default function HowWeWorkDial() {
                   <span
                     className={`tabular-figures flex h-12 w-12 shrink-0 items-center justify-center rounded-full border text-base font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ${
                       isActive
-                        ? 'scale-105 border-primary bg-primary text-white shadow-[0_10px_24px_-10px_rgba(60,114,252,0.65)]'
-                        : 'border-border-default bg-[var(--surface-card)] text-primary-hover shadow-[0_8px_22px_-14px_rgba(11,30,58,0.3)] group-hover:border-primary'
+                        ? 'scale-105 border-primary-hover bg-primary-hover text-white shadow-[0_10px_24px_-10px_rgba(43,92,224,0.6)]'
+                        : 'border-border-token bg-[var(--surface-card)] text-primary-hover shadow-[0_8px_22px_-14px_rgba(11,30,58,0.3)] group-hover:border-primary-hover'
                     }`}
                   >
                     {stage.step}
@@ -533,15 +533,15 @@ export default function HowWeWorkDial() {
                   aria-pressed={isActive}
                   className={`flex h-full w-full cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     isActive
-                      ? 'border-primary bg-[var(--surface-card)] shadow-[0_8px_20px_-14px_rgba(60,114,252,0.5)]'
-                      : 'border-border-default bg-[var(--surface-card)] hover:border-primary/60'
+                      ? 'border-primary-hover bg-[var(--surface-card)] shadow-[0_8px_20px_-14px_rgba(43,92,224,0.45)]'
+                      : 'border-border-token bg-[var(--surface-card)] hover:border-primary-hover/60'
                   }`}
                 >
                   <span
                     className={`tabular-figures flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-sm font-bold transition-colors duration-200 ${
                       isActive
-                        ? 'border-primary bg-primary text-white'
-                        : 'border-border-default bg-surface-soft text-primary-hover'
+                        ? 'border-primary-hover bg-primary-hover text-white'
+                        : 'border-border-token bg-surface-soft text-primary-hover'
                     }`}
                   >
                     {stage.step}
