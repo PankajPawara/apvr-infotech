@@ -3,10 +3,31 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   HiOutlineArrowRight,
   HiOutlineBars3,
+  HiOutlineChartBarSquare,
   HiOutlineChevronDown,
+  HiOutlineCircleStack,
+  HiOutlineCpuChip,
+  HiOutlineDevicePhoneMobile,
+  HiOutlineGlobeAlt,
+  HiOutlineSparkles,
+  HiOutlineSquares2X2,
   HiOutlineXMark,
 } from 'react-icons/hi2';
 import { primaryNavigation, serviceDropdownGroups, siteConfig } from '../../data/site';
+
+const SERVICE_MENU_ICONS: Record<string, typeof HiOutlineCircleStack> = {
+  '/services#data-engineering': HiOutlineCircleStack,
+  '/services#data-analytics-bi': HiOutlineChartBarSquare,
+  '/services#generative-ai': HiOutlineSparkles,
+  '/services#ai-machine-learning': HiOutlineCpuChip,
+  '/services#website-development': HiOutlineGlobeAlt,
+  '/services#mobile-app-development': HiOutlineDevicePhoneMobile,
+  '/services#custom-software-saas': HiOutlineSquares2X2,
+};
+import {
+  navigateToLandingSection,
+  useSectionNavigation,
+} from '../../lib/sectionNavigation';
 
 interface HeaderNavProps {
   currentPath: string;
@@ -31,6 +52,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
 
   const dropdownId = useId();
   const mobileMenuId = useId();
+  const sectionNav = useSectionNavigation(currentPath);
 
   useEffect(() => {
     const syncPath = () => {
@@ -88,9 +110,35 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
   }, [mobileOpen]);
 
   const isRouteActive = (href: string) => {
+    if (sectionNav.isHome && sectionNav.activeNavHref) {
+      return href === sectionNav.activeNavHref;
+    }
     const normalized = normalizePath(href);
     if (normalized === '/') return activePath === '/';
     return activePath === normalized || activePath.startsWith(`${normalized}/`);
+  };
+
+  const handleNavLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMobile = false
+  ) => {
+    if (closeMobile) setMobileOpen(false);
+    if (!sectionNav.isHome) return;
+
+    if (href === '/') {
+      event.preventDefault();
+      navigateToLandingSection('home');
+      return;
+    }
+
+    if (href.startsWith('/#')) {
+      const targetId = href.slice(2);
+      if (targetId && document.getElementById(targetId)) {
+        event.preventDefault();
+        navigateToLandingSection(targetId);
+      }
+    }
   };
 
   const openDropdownByHover = () => {
@@ -140,10 +188,12 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
                   aria-expanded={dropdownOpen}
                   aria-controls={dropdownId}
                   onClick={handleServicesClick}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    active || dropdownOpen
-                      ? 'text-[var(--gn-ink)] bg-[var(--gn-hover)] font-semibold'
-                      : 'text-[var(--gn-muted)] hover:text-[var(--gn-ink)] hover:bg-[var(--gn-hover)]'
+                  className={`relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[14px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:gap-1.5 xl:px-3.5 xl:text-[15px] ${
+                    active
+                      ? 'bg-[var(--gn-active-bg)] font-semibold text-[var(--gn-active-ink)] after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-[2px] after:rounded-full after:bg-[var(--gn-active-bar)] xl:after:inset-x-3.5'
+                      : dropdownOpen
+                        ? 'bg-[var(--gn-hover)] font-semibold text-[var(--gn-ink)]'
+                        : 'font-medium text-[var(--gn-muted)] hover:bg-[var(--gn-hover)] hover:text-[var(--gn-ink)]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -166,7 +216,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute left-1/2 top-full z-50 mt-2 w-[680px] -translate-x-1/2 rounded-[14px] border border-border-token bg-white p-5 text-left shadow-[var(--shadow-nav)]"
+                      className="absolute left-1/2 top-full z-50 mt-2 w-[740px] -translate-x-1/2 rounded-[14px] border border-border-token bg-white p-5 text-left shadow-[var(--shadow-nav)]"
                     >
                       <div className="mb-4 flex items-center justify-between border-b border-border-token pb-3">
                         <span className="type-label text-muted">
@@ -194,23 +244,35 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
                             <ul className="space-y-1">
                               {group.items.map((subItem) => {
                                 const subActive = isRouteActive(subItem.href);
+                                const Icon = SERVICE_MENU_ICONS[subItem.href] ?? HiOutlineSquares2X2;
                                 return (
                                   <li key={subItem.href}>
                                     <a
                                       href={subItem.href}
                                       onClick={() => setDropdownOpen(false)}
                                       aria-current={subActive ? 'page' : undefined}
-                                      className={`block rounded-lg px-2.5 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+                                      className={`group/item flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
                                         subActive
                                           ? 'bg-surface-soft text-primary-hover'
                                           : 'hover:bg-surface-soft/75'
                                       }`}
                                     >
-                                      <span className="block text-sm font-semibold text-navy">
-                                        {subItem.label}
+                                      <span
+                                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors duration-200 ${
+                                          subActive
+                                            ? 'border-primary-hover bg-primary-hover text-white'
+                                            : 'border-border-token bg-surface-soft text-primary-hover group-hover/item:border-primary-hover group-hover/item:bg-primary-hover group-hover/item:text-white'
+                                        }`}
+                                      >
+                                        <Icon className="h-[17px] w-[17px]" aria-hidden="true" />
                                       </span>
-                                      <span className="mt-0.5 block text-xs leading-snug text-muted">
-                                        {subItem.description}
+                                      <span className="min-w-0 flex-1">
+                                        <span className="block text-sm font-semibold text-navy">
+                                          {subItem.label}
+                                        </span>
+                                        <span className="mt-0.5 block text-xs leading-snug text-muted">
+                                          {subItem.description}
+                                        </span>
                                       </span>
                                     </a>
                                   </li>
@@ -231,11 +293,12 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
             <a
               key={item.label}
               href={item.href}
-              aria-current={active ? 'page' : undefined}
-              className={`inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+              onClick={(event) => handleNavLinkClick(event, item.href)}
+              aria-current={active ? (sectionNav.isHome ? 'location' : 'page') : undefined}
+              className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-[14px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:px-3.5 xl:text-[15px] ${
                 active
-                  ? 'text-[var(--gn-ink)] bg-[var(--gn-hover)] font-semibold'
-                  : 'text-[var(--gn-muted)] hover:text-[var(--gn-ink)] hover:bg-[var(--gn-hover)]'
+                  ? 'bg-[var(--gn-active-bg)] font-semibold text-[var(--gn-active-ink)] after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-[2px] after:rounded-full after:bg-[var(--gn-active-bar)] xl:after:inset-x-3.5'
+                  : 'font-medium text-[var(--gn-muted)] hover:bg-[var(--gn-hover)] hover:text-[var(--gn-ink)]'
               }`}
             >
               {item.label}
@@ -246,7 +309,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
 
       {/* Desktop Primary CTA */}
       <div className="hidden lg:flex items-center shrink-0">
-        <a href={siteConfig.headerCta.href} className="btn-primary group">
+        <a href={siteConfig.headerCta.href} className="btn-primary group whitespace-nowrap lg:px-4 xl:px-6">
           <span>{siteConfig.headerCta.label}</span>
           <HiOutlineArrowRight
             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -338,17 +401,23 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
                                     {group.groupLabel}
                                   </p>
                                   <ul className="space-y-0.5">
-                                    {group.items.map((subItem) => (
-                                      <li key={subItem.href}>
-                                        <a
-                                          href={subItem.href}
-                                          onClick={() => setMobileOpen(false)}
-                                          className="flex min-h-[44px] items-center rounded-lg px-2.5 text-sm font-medium text-body hover:bg-white hover:text-navy"
-                                        >
-                                          {subItem.label}
-                                        </a>
-                                      </li>
-                                    ))}
+                                    {group.items.map((subItem) => {
+                                      const Icon = SERVICE_MENU_ICONS[subItem.href] ?? HiOutlineSquares2X2;
+                                      return (
+                                        <li key={subItem.href}>
+                                          <a
+                                            href={subItem.href}
+                                            onClick={() => setMobileOpen(false)}
+                                            className="flex min-h-[44px] items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium text-body hover:bg-white hover:text-navy"
+                                          >
+                                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border-token bg-surface-soft text-primary-hover">
+                                              <Icon className="h-4 w-4" aria-hidden="true" />
+                                            </span>
+                                            <span>{subItem.label}</span>
+                                          </a>
+                                        </li>
+                                      );
+                                    })}
                                   </ul>
                                 </div>
                               ))}
@@ -364,8 +433,8 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
                   <a
                     key={item.label}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    aria-current={active ? 'page' : undefined}
+                    onClick={(event) => handleNavLinkClick(event, item.href, true)}
+                    aria-current={active ? (sectionNav.isHome ? 'location' : 'page') : undefined}
                     className={`flex min-h-[44px] items-center rounded-lg px-4 text-base font-medium transition-colors ${
                       active
                         ? 'bg-surface-soft font-semibold text-primary-hover'

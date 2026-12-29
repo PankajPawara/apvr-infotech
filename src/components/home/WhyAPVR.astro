@@ -32,13 +32,14 @@ const iconMap: Record<WhyApvrItem['icon'], typeof HiOutlineMap> = {
           duration={0.6}
           className="flex flex-col items-start gap-3"
         >
-          <p class="type-label text-primary-hover">
-            {whyApvrData.eyebrow}
+          <p class="type-label inline-flex items-center gap-2.5 text-primary-hover">
+            <span aria-hidden="true" class="apvr-section-bullet"></span>
+            <span>{whyApvrData.eyebrow}</span>
           </p>
 
           <h2 class="font-[var(--font-heading)] text-[1.75rem] font-bold leading-[1.16] tracking-[-0.02em] text-heading sm:text-[2rem]">
             One Technology Partner. Connected{' '}
-            <span class="text-primary-hover">Capabilities.</span>
+            <span class="text-primary-hover">Capabilities</span>
           </h2>
 
           <p class="max-w-[34ch] text-sm leading-relaxed text-body">

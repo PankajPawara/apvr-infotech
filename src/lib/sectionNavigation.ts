@@ -15,10 +15,11 @@ export const LANDING_SECTIONS: readonly LandingSectionConfig[] = [
   { id: 'home', label: 'Home', href: '/#home', navHref: '/' },
   { id: 'about', label: 'About', href: '/#about', navHref: '/#about' },
   { id: 'services', label: 'Services', href: '/#services', navHref: '/services' },
-  { id: 'problems', label: 'Challenges', href: '/#problems', navHref: '/services' },
+  { id: 'problems', label: 'Challenges', href: '/#problems', navHref: '/#problems' },
   { id: 'why-apvr', label: 'Why APVR', href: '/#why-apvr', navHref: '/services' },
   { id: 'work', label: 'Our Work', href: '/#work', navHref: '/#work' },
   { id: 'process', label: 'Process', href: '/#process', navHref: '/#work' },
+  { id: 'technologies', label: 'Technologies', href: '/#technologies', navHref: '/#work' },
   { id: 'testimonials', label: 'Testimonials', href: '/#testimonials', navHref: '/#work' },
   { id: 'insights', label: 'Insights', href: '/#insights', navHref: '/#insights' },
   { id: 'faq', label: 'FAQ', href: '/#faq', navHref: '/#insights' },
@@ -90,8 +91,22 @@ let scrollLockedUntil = 0;
 let edgeCheckRaf: number | null = null;
 const intersectingIds = new Set<string>();
 
+const syncActiveSectionAttributes = (activeId: string) => {
+  if (typeof document === 'undefined') return;
+  for (const section of LANDING_SECTIONS) {
+    const el = document.getElementById(section.id);
+    if (!el) continue;
+    if (section.id === activeId) {
+      el.setAttribute('data-active-section', 'true');
+    } else {
+      el.removeAttribute('data-active-section');
+    }
+  }
+};
+
 const emit = () => {
   const next = getSnapshotFromValues(currentPathname, currentSectionId);
+  syncActiveSectionAttributes(next.isHome ? next.activeSectionId : '');
   if (
     next.pathname === snapshot.pathname &&
     next.isHome === snapshot.isHome &&
@@ -145,38 +160,28 @@ const computeActiveFromViewport = () => {
     return;
   }
 
+  // Probe line sits cleanly below the sticky navbar.
+  // Skip sticky #home when checking bounds so it never swallows lower sections.
   const probeY = Math.min(window.innerHeight * 0.36, 320);
-  let bestId = currentSectionId;
-  let bestPassedId: string | null = null;
+  let bestId = 'home';
 
   for (const section of LANDING_SECTIONS) {
+    if (section.id === 'home') continue;
     const el = document.getElementById(section.id);
     if (!el) continue;
     const rect = el.getBoundingClientRect();
-    if (rect.top <= probeY && rect.bottom > probeY) {
-      bestId = section.id;
-      bestPassedId = section.id;
-      break;
-    }
     if (rect.top <= probeY) {
-      bestPassedId = section.id;
-    }
-  }
-
-  if (bestPassedId) {
-    bestId = bestPassedId;
-  } else if (intersectingIds.size > 0) {
-    for (const section of LANDING_SECTIONS) {
-      if (intersectingIds.has(section.id)) {
-        bestId = section.id;
-        break;
-      }
+      bestId = section.id;
+    } else {
+      break;
     }
   }
 
   if (bestId !== currentSectionId) {
     currentSectionId = bestId;
     emit();
+  } else {
+    syncActiveSectionAttributes(bestId);
   }
 };
 
@@ -267,17 +272,7 @@ const handleScrollEdgeCheck = () => {
   if (currentPathname !== '/' || edgeCheckRaf !== null) return;
   edgeCheckRaf = window.requestAnimationFrame(() => {
     edgeCheckRaf = null;
-    if (performance.now() < scrollLockedUntil) return;
-    if (window.scrollY < 96 && currentSectionId !== 'home') {
-      currentSectionId = 'home';
-      emit();
-    } else if (isAtDocumentBottom()) {
-      const lastId = LANDING_SECTIONS[LANDING_SECTIONS.length - 1].id;
-      if (currentSectionId !== lastId) {
-        currentSectionId = lastId;
-        emit();
-      }
-    }
+    computeActiveFromViewport();
   });
 };
 

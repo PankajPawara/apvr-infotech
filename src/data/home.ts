@@ -83,12 +83,12 @@ export interface FaqItem {
 }
 
 export const heroData = {
-  eyebrow: 'DATA, AI & DIGITAL ENGINEERING PARTNER',
-  headlineLead: 'Turn Your Data Into Decisions. Build Digital Products for ',
-  headlineAccent: "What's Next.",
-  body: 'APVR Infotech helps businesses build reliable data platforms, gain actionable insights, apply AI to real workflows and create scalable digital products — from modern data engineering to web and mobile applications.',
+  eyebrow: 'DATA, AI & DIGITAL ENGINEERING',
+  headlineLead: 'Turn Data Into Decisions. Build Products for ',
+  headlineAccent: "What's Next",
+  body: 'Reliable data platforms, practical AI, and scalable web & mobile products — engineered around real business outcomes.',
   primaryCta: { label: 'Discuss Your Project', href: '/#contact' },
-  secondaryCta: { label: 'Explore Our Capabilities', href: '#services' },
+  secondaryCta: { label: 'Explore Capabilities', href: '#services' },
 };
 
 /**
@@ -135,7 +135,7 @@ export const proofCommitments = [
 
 export const aboutPreviewData = {
   eyebrow: 'ABOUT APVR INFOTECH',
-  heading: 'Engineering the Foundations Behind Better Business Decisions.',
+  heading: 'Engineering the Foundations Behind Better Business Decisions',
   body: 'APVR Infotech is a founder-led technology partner helping businesses build, scale and evolve digital products. We bring application engineering together with data and AI capabilities to solve practical business challenges.',
   highlights: [
     'We build websites designed to convert enquiries and support business growth.',
@@ -147,7 +147,7 @@ export const aboutPreviewData = {
 
 export const servicesData = {
   eyebrow: 'CORE CAPABILITIES',
-  heading: 'From Data Foundations to Intelligent Digital Products.',
+  heading: 'From Data Foundations to Intelligent Digital Products',
   supportingCopy:
     'We connect data engineering, analytics, AI and application development to help businesses move from fragmented systems to useful digital capabilities.',
   cards: [
@@ -277,7 +277,7 @@ export const problemsData = {
 
 export const whyApvrData = {
   eyebrow: 'WHY APVR INFOTECH',
-  heading: 'One Technology Partner. Connected Capabilities.',
+  heading: 'One Technology Partner. Connected Capabilities',
   supportingCopy:
     'We look beyond individual tools to understand how applications, data and workflows fit together.',
   items: [
@@ -327,7 +327,7 @@ export const whyApvrData = {
  */
 export const selectedWorkData = {
   eyebrow: 'SELECTED WORK',
-  heading: 'Work That Connects Technology to Business Needs.',
+  heading: 'Work That Connects Technology to Business Needs',
   supportingCopy:
     "Explore selected projects across digital products, data, analytics and automation. Each project explains the challenge, APVR's role and the solution delivered.",
   ctaLabel: 'View Case Study',
@@ -497,7 +497,7 @@ export const testimonialsData = {
 
 export const insightsData = {
   eyebrow: 'INSIGHTS',
-  heading: 'Perspectives on Data, AI and Digital Engineering.',
+  heading: 'Perspectives on Data, AI and Digital Engineering',
   supportingCopy:
     'Practical engineering notes on building reliable data foundations, grounded AI systems, and conversion-focused digital products.',
   articles: [

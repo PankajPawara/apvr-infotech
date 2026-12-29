@@ -8,9 +8,9 @@ interface AnimatedButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 
 const variantStyles = {
   primary:
-    'bg-primary text-white shadow-sm hover:bg-primary-hover hover:shadow-[0_10px_24px_-8px_rgba(37,99,235,0.42)]',
+    'bg-primary-hover text-white shadow-sm hover:bg-[#1E49BE] hover:shadow-[0_10px_24px_-8px_rgba(30,73,190,0.42)]',
   secondary:
-    'border border-blue-soft bg-white text-primary hover:bg-surface-soft',
+    'border border-blue-soft bg-white text-primary-hover hover:bg-surface-soft',
   'outline-light':
     'border border-blue-soft/45 bg-white/10 text-white hover:bg-white/20',
 };

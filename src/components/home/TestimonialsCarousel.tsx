@@ -131,7 +131,7 @@ export default function TestimonialsCarousel({ items }: TestimonialsCarouselProp
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonials"
-              className="absolute top-[134px] left-0 z-20 inline-flex h-11 w-11 -translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:top-1/2 md:-translate-x-1/2"
+              className="absolute top-[134px] left-0 z-20 inline-flex h-11 w-11 -translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full border border-border-token bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary-hover hover:bg-primary-hover hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:top-1/2 md:-translate-x-1/2"
             >
               <HiOutlineChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -142,7 +142,7 @@ export default function TestimonialsCarousel({ items }: TestimonialsCarouselProp
               type="button"
               onClick={handleNext}
               aria-label="Next testimonials"
-              className="absolute top-[134px] right-0 z-20 inline-flex h-11 w-11 translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:top-1/2 md:translate-x-1/2"
+              className="absolute top-[134px] right-0 z-20 inline-flex h-11 w-11 translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full border border-border-token bg-white text-navy shadow-[0_8px_22px_-6px_rgba(11,30,58,0.28)] transition-colors duration-200 hover:border-primary-hover hover:bg-primary-hover hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:top-1/2 md:translate-x-1/2"
             >
               <HiOutlineChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -238,7 +238,7 @@ export default function TestimonialsCarousel({ items }: TestimonialsCarouselProp
                   aria-label={`Go to testimonials slide ${idx + 1}`}
                   onClick={() => scrollToSlide(idx)}
                   className={`h-2 rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    active ? 'w-7 bg-primary' : 'w-2 bg-border-strong hover:bg-primary/50'
+                    active ? 'w-7 bg-primary-hover' : 'w-2 bg-border-strong hover:bg-primary-hover/50'
                   }`}
                 />
               );

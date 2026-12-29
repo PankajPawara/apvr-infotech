@@ -337,7 +337,7 @@ export default function ContactForm() {
             type="checkbox"
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? `${baseId}-consent-err` : undefined}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border-default text-primary focus:ring-primary"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border-token text-primary-hover focus:ring-primary"
             {...register('consent')}
           />
           <span>

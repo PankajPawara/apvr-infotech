@@ -23,13 +23,17 @@ const isDark = tone === 'dark';
 <div class={`flex max-w-3xl flex-col gap-3.5 ${alignClasses}`}>
   {eyebrow && (
     <p
-      class={`type-label inline-flex rounded-full border px-3.5 py-1 ${
+      class={`type-label inline-flex items-center gap-2.5 ${
         isDark
-          ? 'border-[rgba(147,180,254,0.28)] bg-white/5 text-[#C7D9FF]'
-          : 'border-border-token bg-surface-soft text-primary-hover'
+          ? 'text-[#C7D9FF]'
+          : 'text-primary-hover'
       }`}
     >
-      {eyebrow}
+      <span
+        aria-hidden="true"
+        class={`apvr-section-bullet ${isDark ? 'apvr-section-bullet--dark' : ''}`}
+      ></span>
+      <span>{eyebrow}</span>
     </p>
   )}
 

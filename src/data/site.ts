@@ -118,6 +118,7 @@ export const primaryNavigation: NavLinkItem[] = [
     groups: serviceDropdownGroups,
     children: serviceDropdownGroups.flatMap((group) => group.items),
   },
+  { label: 'Challenges', href: '/#problems' },
   { label: 'Our Work', href: '/#work' },
   { label: 'Insights', href: '/#insights' },
   { label: 'Contact', href: '/#contact' },

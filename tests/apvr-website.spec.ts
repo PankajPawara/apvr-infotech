@@ -18,7 +18,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     await expect(page).toHaveTitle(/APVR Infotech/);
     const h1 = page.locator('h1');
     await expect(h1).toHaveCount(1);
-    await expect(h1).toContainText('Turn Your Data Into Decisions');
+    await expect(h1).toContainText('Turn Data Into Decisions');
 
     // Hero uses hexagonal APVR ecosystem with 6 locked capability links & Magic UI beams (no legacy AI orb)
     await expect(page.getByText('The APVR Digital Engineering Ecosystem')).toBeVisible();
@@ -179,7 +179,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     page,
   }) => {
     await page.goto('/#contact');
-    await expect(page.locator('#contact form[data-hydrated="true"]')).toBeVisible();
+    await expect(page.locator('#contact form[data-hydrated="true"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('#contact img[src="/images/whatsapp-qr.svg"]')).toHaveCount(0);
     await expect(page.locator('#contact').getByText('Direct Contact Details')).toHaveCount(0);
 

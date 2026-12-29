@@ -134,7 +134,7 @@ export const serviceDetails: ServiceRecord[] = [
     group: 'Data & Intelligence',
     title: 'Data Engineering',
     eyebrow: 'DATA & INTELLIGENCE',
-    h1: 'Make Your Business Data Reliable, Connected and Ready to Use.',
+    h1: 'Make Your Business Data Reliable, Connected and Ready to Use',
     intro:
       'We design ingestion workflows, ETL/ELT pipelines, orchestration, data quality checks, and structured warehouses or lakehouses so teams trust the data powering BI and AI.',
     ctaLabel: 'Discuss Your Data Platform',
@@ -175,7 +175,7 @@ export const serviceDetails: ServiceRecord[] = [
     group: 'Data & Intelligence',
     title: 'Data Analytics & BI',
     eyebrow: 'DATA & INTELLIGENCE',
-    h1: 'See What Matters. Make Better Business Decisions.',
+    h1: 'See What Matters. Make Better Business Decisions',
     intro:
       'We transform raw operational records into clean SQL metric layers, executive KPI dashboards, and practical reporting built around decisions your teams actually make.',
     ctaLabel: 'Discuss Your Analytics Needs',
@@ -216,7 +216,7 @@ export const serviceDetails: ServiceRecord[] = [
     group: 'AI Applications',
     title: 'Generative AI',
     eyebrow: 'AI APPLICATIONS',
-    h1: 'Put Generative AI to Work on Real Business Problems.',
+    h1: 'Put Generative AI to Work on Real Business Problems',
     intro:
       'We design bounded, grounded LLM workflows—knowledge search, document intelligence, and internal copilots—complete with citations, permission boundaries, and evaluation checks.',
     ctaLabel: 'Explore a GenAI Use Case',
@@ -257,7 +257,7 @@ export const serviceDetails: ServiceRecord[] = [
     group: 'AI Applications',
     title: 'AI & Machine Learning',
     eyebrow: 'AI APPLICATIONS',
-    h1: 'Turn Historical Data into Useful Predictions.',
+    h1: 'Turn Historical Data into Useful Predictions',
     intro:
       'Where historical data quality and business value align, we apply practical machine learning—forecasting, classification, and scoring—with disciplined baseline evaluation.',
     ctaLabel: 'Assess ML Feasibility',
@@ -298,7 +298,7 @@ export const serviceDetails: ServiceRecord[] = [
     group: 'Digital Products',
     title: 'Website Design & Development',
     eyebrow: 'DIGITAL PRODUCTS',
-    h1: 'Your Website Should Build Trust and Move Customers Forward.',
+    h1: 'Your Website Should Build Trust and Move Customers Forward',
     intro:
       'We build responsive, accessible, search-ready corporate websites, landing pages, and e-commerce storefronts engineered for clarity, speed, and qualified enquiries.',
     ctaLabel: 'Discuss Your Website',
@@ -339,7 +339,7 @@ export const serviceDetails: ServiceRecord[] = [
     group: 'Digital Products',
     title: 'Mobile App Development',
     eyebrow: 'DIGITAL PRODUCTS',
-    h1: 'Mobile Apps That Keep Customers Connected.',
+    h1: 'Mobile Apps That Keep Customers Connected',
     intro:
       'We design and engineer reliable Android, iOS, and cross-platform mobile applications with thoughtful onboarding, crisp UX, and dependable API integrations.',
     ctaLabel: 'Discuss Your Mobile App',
@@ -380,7 +380,7 @@ export const serviceDetails: ServiceRecord[] = [
     group: 'Digital Products',
     title: 'Custom Software & SaaS',
     eyebrow: 'DIGITAL PRODUCTS',
-    h1: 'Software Built Around the Way Your Business Works.',
+    h1: 'Software Built Around the Way Your Business Works',
     intro:
       'We build custom web applications, multi-tenant SaaS products, internal portals, and API integrations engineered for maintainability, security, and clear workflows.',
     ctaLabel: 'Discuss Your Software Build',
