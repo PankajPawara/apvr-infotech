@@ -23,7 +23,6 @@ playwright/.auth/
 # Docker
 Dockerfile
 .dockerignore
-docker/
 
 # OS / editor noise
 .DS_Store
