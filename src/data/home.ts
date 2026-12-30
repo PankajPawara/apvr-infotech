@@ -142,11 +142,11 @@ export const aboutPreviewData = {
     'We engineer mobile applications focused on customer engagement and retention.',
     'We connect application engineering with reliable data pipelines and practical AI.',
   ],
-  cta: { label: 'About APVR', href: '/#why-apvr' },
+  cta: { label: 'Read More', href: '/about' },
 };
 
 export const servicesData = {
-  eyebrow: 'CORE CAPABILITIES',
+  eyebrow: 'OUR SERVICES',
   heading: 'From Data Foundations to Intelligent Digital Products',
   supportingCopy:
     'We connect data engineering, analytics, AI and application development to help businesses move from fragmented systems to useful digital capabilities.',
@@ -159,7 +159,7 @@ export const servicesData = {
       description:
         'Build reliable pipelines and platforms that make business data accessible, trusted and ready for analytics and AI.',
       ctaLabel: 'Explore Data Engineering',
-      href: '/services#data-engineering',
+      href: '/services/data-engineering',
       icon: 'database',
       capabilities: ['ETL / ELT Pipelines', 'Cloud Warehouses', 'Lakehouse & Governance'],
     },
@@ -171,7 +171,7 @@ export const servicesData = {
       description:
         'Turn business data into clear dashboards, meaningful KPIs and actionable insights.',
       ctaLabel: 'Explore Data Analytics',
-      href: '/services#data-analytics',
+      href: '/services/data-analytics-bi',
       icon: 'bar-chart',
       capabilities: ['SQL Data Modelling', 'Executive KPI Dashboards', 'Product & Revenue BI'],
     },
@@ -183,7 +183,7 @@ export const servicesData = {
       description:
         'Create useful assistants, knowledge tools and LLM-powered workflows grounded in business information.',
       ctaLabel: 'Explore Generative AI',
-      href: '/services#generative-ai',
+      href: '/services/generative-ai',
       icon: 'sparkles',
       capabilities: ['RAG Knowledge Search', 'Document Intelligence', 'Workflow Copilots'],
     },
@@ -195,7 +195,7 @@ export const servicesData = {
       description:
         'Apply predictive models and machine learning to suitable business problems and measurable outcomes.',
       ctaLabel: 'Explore AI & ML',
-      href: '/services#ai-ml',
+      href: '/services/ai-machine-learning',
       icon: 'cpu',
       capabilities: ['Forecasting & Scoring', 'Model Evaluation', 'MLOps Monitoring'],
     },
@@ -207,7 +207,7 @@ export const servicesData = {
       description:
         'Build responsive websites and customer-focused applications that connect people with your business.',
       ctaLabel: 'Explore Digital Products',
-      href: '/services#website-mobile',
+      href: '/services/website-development',
       icon: 'globe',
       capabilities: ['Conversion Websites', 'Android & iOS Apps', 'UI/UX & E-Commerce'],
     },
@@ -219,7 +219,7 @@ export const servicesData = {
       description:
         'Develop business platforms, SaaS products and integrations shaped around your workflows.',
       ctaLabel: 'Explore Custom Software',
-      href: '/services#custom-software',
+      href: '/services/custom-software-saas',
       icon: 'layers',
       capabilities: ['Multi-Tenant SaaS', 'API & ERP Integrations', 'Legacy Modernization'],
     },
@@ -237,7 +237,7 @@ export const problemsData = {
       title: 'Disconnected Data',
       description: 'Bring data from different systems into a reliable, usable foundation.',
       solutionLabel: 'Data Engineering & Integration',
-      href: '/services#data-engineering',
+      href: '/services/data-engineering',
       icon: 'unplug',
     },
     {
@@ -245,7 +245,7 @@ export const problemsData = {
       title: 'Unclear Performance',
       description: 'Create dashboards and KPIs that help teams understand what is happening.',
       solutionLabel: 'Data Analytics & BI',
-      href: '/services#data-analytics-bi',
+      href: '/services/data-analytics-bi',
       icon: 'line-chart',
     },
     {
@@ -253,7 +253,7 @@ export const problemsData = {
       title: 'Manual Workflows',
       description: 'Connect systems and automate repetitive processes where it makes business sense.',
       solutionLabel: 'Custom Software & Automation',
-      href: '/services#custom-software-saas',
+      href: '/services/custom-software-saas',
       icon: 'workflow',
     },
     {
@@ -261,7 +261,7 @@ export const problemsData = {
       title: 'Hard-to-Find Knowledge',
       description: 'Help teams search trusted internal information through secure AI-enabled experiences.',
       solutionLabel: 'Generative AI & RAG',
-      href: '/services#generative-ai',
+      href: '/services/generative-ai',
       icon: 'search-code',
     },
     {
@@ -269,7 +269,7 @@ export const problemsData = {
       title: 'Digital Product Limitations',
       description: 'Build or improve websites, apps and platforms around real user and business needs.',
       solutionLabel: 'Website, Mobile & SaaS Engineering',
-      href: '/services#website-development',
+      href: '/services/website-development',
       icon: 'layout-grid',
     },
   ] satisfies ProblemItem[],
@@ -406,35 +406,63 @@ export const deliveryProcessData = {
   eyebrow: 'HOW WE WORK',
   heading: 'Our Delivery Process',
   supportingCopy:
-    'A disciplined four-step engagement model built for clarity, predictable execution, and long-term maintainability.',
+    'A transparent eight-stage delivery lifecycle built for clarity, collaboration, quality assurance, and maintainable handover.',
   steps: [
     {
       step: '01',
-      title: 'Understand the Business',
-      description: 'Clarify objectives, users, data, systems and constraints.',
-      deliverable: 'Discovery & Goals Brief',
+      title: 'Discovery & Analysis',
+      description: 'Understanding your goals, users, data, and systems to build a clear project roadmap.',
+      deliverable: 'Discovery & Roadmap Brief',
       icon: 'target',
     },
     {
       step: '02',
-      title: 'Design the Approach',
-      description: 'Agree scope, architecture, priorities and success measures.',
-      deliverable: 'Architecture & Scope Plan',
+      title: 'Architecture & Design',
+      description: 'Shaping intuitive user experiences, system architecture, and clear technical priorities.',
+      deliverable: 'Architecture & UX Specification',
       icon: 'drafting-compass',
     },
     {
       step: '03',
-      title: 'Build & Validate',
-      description: 'Develop, integrate, test and validate the solution.',
-      deliverable: 'Tested Build & QA Sign-Off',
+      title: 'Build & Integration',
+      description: 'Developing web, mobile, data, and AI modules securely with clean, maintainable code.',
+      deliverable: 'Integrated Working Build',
       icon: 'code-2',
     },
     {
       step: '04',
-      title: 'Launch & Improve',
-      description: 'Deploy, monitor and improve according to the agreed engagement.',
-      deliverable: 'Production Release & Telemetry',
+      title: 'Continuous Collaboration',
+      description: 'Keeping your team aligned with milestone previews, documented decisions, and feedback.',
+      deliverable: 'Milestone Previews & Decision Log',
       icon: 'rocket',
+    },
+    {
+      step: '05',
+      title: 'Quality Assurance',
+      description: 'Validating performance, accessibility, security checks, and responsive behaviour.',
+      deliverable: 'QA & Accessibility Sign-Off',
+      icon: 'target',
+    },
+    {
+      step: '06',
+      title: 'Deployment & Delivery',
+      description: 'Launching cleanly into your target environment with handover docs and monitoring ready.',
+      deliverable: 'Production Release & Handover Pack',
+      icon: 'rocket',
+    },
+    {
+      step: '07',
+      title: 'Post-Launch Support',
+      description: 'Supporting reliability, issue resolution, and tuning according to your engagement.',
+      deliverable: 'Stability & Maintenance Support',
+      icon: 'drafting-compass',
+    },
+    {
+      step: '08',
+      title: 'Project Review',
+      description: 'Reviewing real-world outcomes and identifying practical enhancements for what comes next.',
+      deliverable: 'Outcome Review & Next-Phase Roadmap',
+      icon: 'code-2',
     },
   ] satisfies ProcessStep[],
 };
@@ -588,7 +616,7 @@ export const faqData = {
     {
       question: 'What does your delivery process look like?',
       answer:
-        'We follow four clear stages: (1) Understand the Business, (2) Design the Approach, (3) Build & Validate, and (4) Launch & Improve—keeping decisions documented and visible throughout the engagement.',
+        'We follow eight clear stages: (1) Discovery & Analysis, (2) Architecture & Design, (3) Build & Integration, (4) Continuous Collaboration, (5) Quality Assurance, (6) Deployment & Delivery, (7) Post-Launch Support, and (8) Project Review — keeping decisions, quality checks, and handover transparent from start to finish.',
     },
   ] satisfies FaqItem[],
 };

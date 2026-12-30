@@ -1,0 +1,214 @@
+---
+import {
+  HiOutlineArrowRight,
+  HiOutlineCheck,
+  HiOutlineClipboardDocumentList,
+} from 'react-icons/hi2';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FinalCTA from '../components/home/FinalCTA.astro';
+import FAQ from '../components/home/FAQ';
+import HowWeWorkDial from '../components/home/HowWeWorkDial';
+import InnerPageHero from '../components/shared/InnerPageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import {
+  DELIVERY_STAGES,
+  DISCIPLINE_DELIVERABLES,
+  KICKOFF_CHECKLIST,
+  processPageData,
+} from '../data/process';
+import {
+  buildBreadcrumbSchema,
+  buildCanonicalUrl,
+  buildFaqSchema,
+} from '../lib/seo';
+import { siteConfig } from '../data/site';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Process', path: '/process' },
+];
+
+const processSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: processPageData.seoTitle,
+  description: processPageData.seoDescription,
+  url: buildCanonicalUrl('/process'),
+  isPartOf: {
+    '@type': 'WebSite',
+    name: siteConfig.name,
+    url: siteConfig.url,
+  },
+};
+
+const extraSchema = [
+  buildBreadcrumbSchema(breadcrumbs),
+  processSchema,
+  buildFaqSchema(processPageData.faqs),
+];
+---
+
+<BaseLayout
+  title={processPageData.seoTitle}
+  description={processPageData.seoDescription}
+  canonicalPath="/process"
+  headerTone="light"
+  extraSchema={extraSchema}
+>
+  <!-- Breadcrumb + Light Hero with `/` Diagonal Strips behind the Image -->
+  <InnerPageHero
+    breadcrumbs={breadcrumbs}
+    eyebrow={processPageData.eyebrow}
+    heading={processPageData.heading}
+    description={processPageData.intro}
+    imageSrc="/images/editorial/cta-collaborate.jpg"
+    imageAlt="Two engineers reviewing a project roadmap and laptop together in a studio at dusk"
+    lightBg="#F5F9FE"
+    primaryCta={{ label: 'Discuss Your Project', href: '/contact' }}
+    secondaryCta={{ label: 'Jump to Stage Breakdown', href: '#stage-breakdown' }}
+  />
+
+  <!-- Interactive 8-Stage Dial -->
+  <section class="apvr-section border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container flex flex-col gap-10">
+      <SectionHeading
+        eyebrow="Interactive Lifecycle"
+        heading="Explore all eight delivery stages"
+        supportingCopy="Hover, focus, or drag the dial to step through each stage from Discovery & Analysis through Project Review."
+      />
+      <HowWeWorkDial client:visible={{ rootMargin: '180px' }} />
+    </div>
+  </section>
+
+  <!-- Detailed Stage-by-Stage Breakdown -->
+  <section id="stage-breakdown" class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container flex flex-col gap-10">
+      <SectionHeading
+        eyebrow="Stage-by-Stage Guide"
+        heading="What happens at every stage"
+        supportingCopy="Exact activities, tangible deliverables, and client involvement across all eight stages."
+      />
+
+      <ol data-reveal-group class="flex flex-col divide-y divide-border-token border-y border-border-token">
+        {DELIVERY_STAGES.map((stage) => (
+          <li id={`stage-${stage.number}`} class="grid scroll-mt-24 grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:gap-8 lg:py-9">
+            <div class="space-y-2 lg:col-span-4">
+              <span class="tabular-figures font-[var(--font-heading)] text-2xl font-bold leading-none text-primary-hover">
+                {stage.number}
+              </span>
+              <h3 class="type-card-h3 text-navy lg:text-[1.375rem]">{stage.title}</h3>
+              <p class="text-sm leading-[1.6] text-body">{stage.description}</p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="mb-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                Key Activities
+              </p>
+              <ul class="space-y-2">
+                {stage.activities.map((activity) => (
+                  <li class="flex items-start gap-2.5 text-sm leading-relaxed text-navy">
+                    <HiOutlineCheck className="mt-1 h-4 w-4 shrink-0 text-primary-hover" aria-hidden="true" />
+                    <span>{activity}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-3 rounded-[12px] border border-border-token bg-surface-subtle/75 p-5 lg:col-span-3">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                  Key Deliverable
+                </p>
+                <p class="mt-0.5 text-sm font-semibold text-navy">{stage.deliverable}</p>
+              </div>
+              <div class="border-t border-border-token pt-3">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                  Your Involvement
+                </p>
+                <p class="mt-0.5 text-xs leading-relaxed text-body">{stage.clientRole}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Kickoff Requirements & Deliverables by Track -->
+  <section class="apvr-section border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container flex flex-col gap-12">
+      <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow="Before Stage 01"
+            heading="Initial requirements that help us start cleanly"
+            supportingCopy="Sharing these five essentials upfront lets us surface data gaps, technical risks, and realistic milestones right in Stage 01."
+          />
+        </div>
+        <ul data-reveal-group class="space-y-3 lg:col-span-7">
+          {KICKOFF_CHECKLIST.map((item) => (
+            <li class="flex items-start gap-3.5 rounded-[12px] border border-border-token bg-white p-4 sm:p-5">
+              <HiOutlineClipboardDocumentList className="mt-0.5 h-5 w-5 shrink-0 text-primary-hover" aria-hidden="true" />
+              <span class="text-sm leading-[1.6] text-navy sm:text-[0.9375rem]">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-6 border-t border-border-token pt-10">
+        <SectionHeading
+          eyebrow="Deliverables Matrix"
+          heading="Phase-by-phase deliverables across disciplines"
+          supportingCopy="Every project uses the same eight stages, while concrete artifacts adapt to whether we are delivering Data & AI, UI/UX Design, or Web / Mobile / SaaS."
+        />
+
+        <div class="overflow-x-auto rounded-[12px] border border-border-token bg-white">
+          <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+            <caption class="sr-only">Deliverables by stage across Data and AI, UI/UX Design, and Web, Mobile, and SaaS</caption>
+            <thead>
+              <tr class="border-b border-border-token bg-surface-soft/75 text-xs font-semibold uppercase tracking-[0.06em] text-navy">
+                <th scope="col" class="px-4 py-3.5">Stage</th>
+                <th scope="col" class="px-4 py-3.5">Data &amp; AI</th>
+                <th scope="col" class="px-4 py-3.5">UI/UX Design</th>
+                <th scope="col" class="px-4 py-3.5">Web, Mobile &amp; SaaS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-token">
+              {DISCIPLINE_DELIVERABLES.map((row) => (
+                <tr class="align-top">
+                  <th scope="row" class="px-4 py-3.5 font-semibold text-navy whitespace-nowrap">
+                    <span class="tabular-figures mr-1.5 text-primary-hover">{row.stage}</span>
+                    {row.stageTitle}
+                  </th>
+                  <td class="px-4 py-3.5 leading-relaxed text-body">{row.dataAi}</td>
+                  <td class="px-4 py-3.5 leading-relaxed text-body">{row.uiUx}</td>
+                  <td class="px-4 py-3.5 leading-relaxed text-body">{row.webMobileSaas}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process FAQ -->
+  <section class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow="Process FAQ"
+            heading="Common questions on how we deliver"
+            supportingCopy="How our eight-stage workflow adapts cleanly to different project scopes and timelines."
+          />
+        </div>
+        <div class="lg:col-span-7">
+          <FAQ client:idle={{ timeout: 300 }} items={processPageData.faqs} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCTA />
+</BaseLayout>

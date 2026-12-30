@@ -1,13 +1,18 @@
 import { useId, useState } from 'react';
 import { HiOutlineMinus, HiOutlinePlus } from 'react-icons/hi2';
-import { faqData } from '../../data/home';
+import { faqData, type FaqItem } from '../../data/home';
 import AnimatedContent from '../ui/AnimatedContent';
 
+interface FAQProps {
+  items?: FaqItem[];
+}
+
 /**
- * SEC-13 FAQ Accordion — 7 approved buyer questions (Decision D7).
+ * Accessible FAQ Accordion — defaults to the 7 homepage questions, or accepts
+ * service-specific questions on `/services/[slug]`.
  * Minimum 56–64px row target, full-row button trigger, clear +/- indicator, keyboard & ARIA compliant.
  */
-export default function FAQ() {
+export default function FAQ({ items = faqData.items }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
 
@@ -16,9 +21,9 @@ export default function FAQ() {
   };
 
   return (
-    <AnimatedContent distance={24} duration={0.6} delay={0.06}>
+    <AnimatedContent distance={26} duration={0.7} delay={0.05} stagger={0.09}>
       <div className="space-y-3">
-      {faqData.items.map((item, index) => {
+      {items.map((item, index) => {
         const isOpen = openIndex === index;
         const buttonId = `${baseId}-btn-${index}`;
         const panelId = `${baseId}-panel-${index}`;

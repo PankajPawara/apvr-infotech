@@ -1,78 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import CometDial from '../ui/CometDial';
 import { siteConfig } from '../../data/site';
-
-interface WorkflowStage {
-  step: number;
-  title: string;
-  description: string;
-  side: 'left' | 'right';
-}
+import { DELIVERY_STAGES as WORKFLOW_STAGES } from '../../data/process';
 
 const START_ANGLE = -68;
 const SWEEP_DEG = 316;
 const INTRO_DURATION_MS = 2000;
 const RETURN_PAUSE_MS = 260;
 const RETURN_DURATION_MS = 950;
-
-const WORKFLOW_STAGES: readonly WorkflowStage[] = [
-  {
-    step: 1,
-    title: 'Discovery & Analysis',
-    description:
-      'Understanding your goals, users, data, and systems to build a clear project roadmap.',
-    side: 'right',
-  },
-  {
-    step: 2,
-    title: 'Architecture & Design',
-    description:
-      'Shaping intuitive user experiences, system architecture, and clear technical priorities.',
-    side: 'right',
-  },
-  {
-    step: 3,
-    title: 'Build & Integration',
-    description:
-      'Developing web, mobile, data, and AI modules securely with clean, maintainable code.',
-    side: 'right',
-  },
-  {
-    step: 4,
-    title: 'Continuous Collaboration',
-    description:
-      'Keeping your team aligned with milestone previews, documented decisions, and feedback.',
-    side: 'right',
-  },
-  {
-    step: 5,
-    title: 'Quality Assurance',
-    description:
-      'Validating performance, accessibility, security checks, and responsive behaviour.',
-    side: 'left',
-  },
-  {
-    step: 6,
-    title: 'Deployment & Delivery',
-    description:
-      'Launching cleanly into your target environment with handover docs and monitoring ready.',
-    side: 'left',
-  },
-  {
-    step: 7,
-    title: 'Post-Launch Support',
-    description:
-      'Supporting reliability, issue resolution, and tuning according to your engagement.',
-    side: 'left',
-  },
-  {
-    step: 8,
-    title: 'Project Review',
-    description:
-      'Reviewing real-world outcomes and identifying practical enhancements for what comes next.',
-    side: 'left',
-  },
-];
 
 // Exact float percentage matching each checkpoint position along the 316° arc (1->0%, 2->14.286%, ..., 8->100%)
 const stageThreshold = (step: number): number =>

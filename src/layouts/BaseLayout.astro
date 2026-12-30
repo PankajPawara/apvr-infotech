@@ -46,6 +46,7 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -307,6 +308,115 @@ const schemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...extraSchema
         window.addEventListener('touchend', endTouch, { passive: true });
         window.addEventListener('touchcancel', endTouch, { passive: true });
         document.addEventListener('astro:after-swap', springBack);
+      })();
+    </script>
+
+    <script is:inline>
+      (() => {
+        if (window.__apvrRevealEngineInitialized) return;
+        window.__apvrRevealEngineInitialized = true;
+
+        const STAGGER_MS = 85;
+        const MAX_DELAY_MS = 510;
+        let observer = null;
+
+        const prefersReduced = () =>
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const revealItem = (el, delayMs = 0) => {
+          if (el.getAttribute('data-revealed') === 'true') return;
+          el.style.setProperty('--reveal-delay', `${Math.min(delayMs, MAX_DELAY_MS)}ms`);
+          el.setAttribute('data-revealed', 'true');
+        };
+
+        const initReveals = () => {
+          document.documentElement.classList.add('apvr-js');
+          if (observer) {
+            observer.disconnect();
+            observer = null;
+          }
+
+          const groups = document.querySelectorAll('[data-reveal-group]');
+          const standalone = document.querySelectorAll('[data-reveal-item]');
+          const allTargets = [];
+
+          groups.forEach((group) => {
+            const children = Array.from(group.children);
+            children.forEach((child, idx) => {
+              child.setAttribute('data-reveal-index', String(idx));
+              allTargets.push(child);
+            });
+          });
+
+          standalone.forEach((el) => {
+            if (!allTargets.includes(el)) {
+              allTargets.push(el);
+            }
+          });
+
+          if (!allTargets.length) return;
+
+          if (prefersReduced() || !('IntersectionObserver' in window)) {
+            allTargets.forEach((el) => revealItem(el, 0));
+            return;
+          }
+
+          const revealCutoff = window.innerHeight * 0.94;
+          const pending = [];
+
+          allTargets.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const groupIdx = Number(el.getAttribute('data-reveal-index') || 0);
+            if (rect.top <= revealCutoff) {
+              // Immediately stagger items already visible or scrolled past
+              revealItem(el, rect.bottom <= 0 ? 0 : groupIdx * STAGGER_MS);
+            } else {
+              pending.push(el);
+            }
+          });
+
+          if (!pending.length) return;
+
+          const batchMap = new Map();
+          observer = new IntersectionObserver(
+            (entries) => {
+              // Group intersecting entries by parent so each row/grid cascades cleanly 1..N
+              batchMap.clear();
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const key = el.parentElement || document.body;
+                if (!batchMap.has(key)) batchMap.set(key, []);
+                batchMap.get(key).push(el);
+                observer.unobserve(el);
+              });
+
+              batchMap.forEach((items) => {
+                items.sort((a, b) => {
+                  const ia = Number(a.getAttribute('data-reveal-index') || 0);
+                  const ib = Number(b.getAttribute('data-reveal-index') || 0);
+                  return ia - ib;
+                });
+                items.forEach((el, localIdx) => {
+                  revealItem(el, localIdx * STAGGER_MS);
+                });
+              });
+            },
+            {
+              threshold: 0.06,
+              rootMargin: '0px 0px -36px 0px',
+            }
+          );
+
+          pending.forEach((el) => observer.observe(el));
+        };
+
+        document.addEventListener('astro:page-load', initReveals);
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initReveals, { once: true });
+        } else {
+          initReveals();
+        }
       })();
     </script>
   </body>

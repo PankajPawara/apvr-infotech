@@ -31,11 +31,10 @@ const extraProjects = visibleProjects.slice(3);
         />
       </AnimatedContent>
 
-      <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Left: Featured Lead Project (7 cols desktop, full-width tablet/mobile) */}
           {leadProject && (
-            <article class="group flex flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary lg:col-span-7">
+            <article data-reveal-item class="group flex flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary lg:col-span-7">
               <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)]">
                 {leadProject.image && (
                   <img
@@ -107,7 +106,7 @@ const extraProjects = visibleProjects.slice(3);
 
           {/* Right: Stacked horizontal split cards on desktop, balanced 2-up pair on tablet */}
           {secondaryProjects.length > 0 && (
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-6">
+            <div data-reveal-group class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-6">
               {secondaryProjects.map((project) => (
                 <article class="group flex flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary lg:grid lg:grid-cols-12">
                   <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)] lg:col-span-5 lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
@@ -174,7 +173,7 @@ const extraProjects = visibleProjects.slice(3);
 
           {/* Overflow cards if more than 3 verified projects exist */}
           {extraProjects.map((project) => (
-            <article class="group flex flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary lg:col-span-4">
+            <article data-reveal-item class="group flex flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary lg:col-span-4">
               <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-[var(--surface-subtle)]">
                 {project.image && (
                   <img
@@ -195,8 +194,7 @@ const extraProjects = visibleProjects.slice(3);
               </div>
             </article>
           ))}
-        </div>
-      </AnimatedContent>
+      </div>
     </div>
   </section>
 )}

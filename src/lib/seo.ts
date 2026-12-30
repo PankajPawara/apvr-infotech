@@ -1,6 +1,18 @@
 import { siteConfig } from '../data/site';
 import type { FaqItem } from '../data/home';
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export interface ServiceSchemaInput {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}
+
 export interface SeoMetadata {
   title: string;
   description: string;
@@ -58,5 +70,66 @@ export function buildFaqSchema(items: FaqItem[]) {
         text: item.answer,
       },
     })),
+  };
+}
+
+export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: buildCanonicalUrl(item.path),
+    })),
+  };
+}
+
+export function buildServiceSchema(input: ServiceSchemaInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: input.name,
+    serviceType: input.serviceType,
+    description: input.description,
+    url: buildCanonicalUrl(input.path),
+    provider: {
+      '@type': 'Organization',
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+  };
+}
+
+export function buildAboutPageSchema(description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `About ${siteConfig.name}`,
+    description,
+    url: buildCanonicalUrl('/about'),
+    mainEntity: {
+      '@type': 'Organization',
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+  };
+}
+
+export function buildContactPageSchema(description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: `Contact ${siteConfig.name}`,
+    description,
+    url: buildCanonicalUrl('/contact'),
+    mainEntity: {
+      '@type': 'Organization',
+      name: siteConfig.name,
+      url: siteConfig.url,
+      email: siteConfig.contact.email,
+      telephone: siteConfig.contact.phoneDisplay,
+    },
   };
 }

@@ -1,0 +1,199 @@
+---
+import { HiOutlineArrowRight, HiOutlineChevronRight } from 'react-icons/hi2';
+import type { BreadcrumbItem } from '../../lib/seo';
+
+interface CtaLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+  eyebrow: string;
+  heading: string;
+  description: string;
+  imageSrc: string;
+  imageAlt: string;
+  imagePosition?: string;
+  /** Light color behind the right side of the `/` slash, matching the next section */
+  lightBg?: string;
+  primaryCta?: CtaLink;
+  secondaryCta?: CtaLink;
+}
+
+const {
+  breadcrumbs,
+  eyebrow,
+  heading,
+  description,
+  imageSrc,
+  imageAlt,
+  imagePosition = 'object-center',
+  lightBg = '#FFFFFF',
+  primaryCta,
+  secondaryCta,
+} = Astro.props;
+---
+
+<section
+  data-active-section="true"
+  class="relative overflow-hidden border-b border-border-token bg-[#EAF2FC] text-navy"
+>
+  <!-- Desktop `/` forward-slash diagonal separator running right behind the hero image -->
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 1440 600"
+    preserveAspectRatio="none"
+    class="pointer-events-none absolute inset-0 z-0 hidden h-full w-full lg:block"
+  >
+    <defs>
+      <linearGradient id="apvr-slash-light-left" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E6F0FD" />
+        <stop offset="65%" stop-color="#EAF2FC" />
+        <stop offset="100%" stop-color="#F2F7FE" />
+      </linearGradient>
+
+      <linearGradient id="apvr-slash-blue" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#2B5CE0" />
+        <stop offset="55%" stop-color="#3C72FC" />
+        <stop offset="100%" stop-color="#60A5FA" />
+      </linearGradient>
+
+      <linearGradient id="apvr-slash-sky" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38BDF8" />
+        <stop offset="50%" stop-color="#7DD3FC" />
+        <stop offset="100%" stop-color="#BAE6FD" />
+      </linearGradient>
+    </defs>
+
+    <!-- Light pale-blue left side (base fill) -->
+    <rect x="0" y="0" width="1440" height="600" fill="url(#apvr-slash-light-left)" />
+
+    <!-- Right-side light surface matching the rest of the page, cut on a `/` forward slash -->
+    <polygon points="1032,0 1440,0 1440,600 812,600" fill={lightBg} />
+
+    <!-- Layered `/` diagonal light-blue strips right behind the image card -->
+    <!-- Outer soft sky-blue strip along the light surface edge -->
+    <polygon points="1014,0 1038,0 818,600 794,600" fill="url(#apvr-slash-sky)" />
+
+    <!-- Crisp white thin divider strip -->
+    <polygon points="1004,0 1014,0 794,600 784,600" fill="#FFFFFF" />
+
+    <!-- Brand-blue diagonal accent strip tucked against the pale-blue left side -->
+    <polygon points="980,0 1004,0 784,600 760,600" fill="url(#apvr-slash-blue)" />
+
+    <!-- Fine highlight edge line on the left side -->
+    <line
+      x1="973"
+      y1="0"
+      x2="753"
+      y2="600"
+      stroke="#3C72FC"
+      stroke-opacity="0.28"
+      stroke-width="2"
+    />
+  </svg>
+
+  <!-- Foreground 2-column content: text left over pale blue, image right directly in front of `/` strips -->
+  <div class="apvr-container relative z-10 flex flex-col gap-7 pt-[calc(var(--header-height-mobile)+2rem)] pb-0 md:pt-[calc(var(--header-height)+2.5rem)] lg:min-h-[480px] lg:justify-between lg:pt-[calc(var(--header-height)+2.75rem)] lg:pb-14">
+    <nav aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#475569]">
+        {breadcrumbs.map((crumb, idx) => {
+          const isLast = idx === breadcrumbs.length - 1;
+          return (
+            <li class="inline-flex items-center gap-1.5">
+              {idx > 0 && (
+                <HiOutlineChevronRight className="h-3.5 w-3.5 text-primary-hover" aria-hidden="true" />
+              )}
+              {isLast ? (
+                <span aria-current="page" class="font-semibold text-navy">
+                  {crumb.name}
+                </span>
+              ) : (
+                <a
+                  href={crumb.path}
+                  class="transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {crumb.name}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+
+    <div class="grid items-center gap-7 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 lg:gap-y-6">
+      <!-- Left column: eyebrow, heading, full lead copy, and CTAs over light pale blue -->
+      <div class="order-1 flex flex-col items-start gap-5 lg:col-start-1 lg:row-start-1 lg:pr-4">
+        <p class="type-label inline-flex items-center gap-2.5 text-primary-hover">
+          <span aria-hidden="true" class="apvr-section-bullet"></span>
+          <span>{eyebrow}</span>
+        </p>
+
+        <h1 class="type-hero-h1 text-navy lg:text-[2.65rem] xl:text-[3.05rem]">
+          {heading}
+        </h1>
+
+        <p class="type-lead max-w-[52ch] text-balance text-body">
+          {description}
+        </p>
+
+        {(primaryCta || secondaryCta) && (
+          <div class="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            {primaryCta && (
+              <a href={primaryCta.href} class="btn-primary group w-full whitespace-nowrap sm:w-auto">
+                <span>{primaryCta.label}</span>
+                <HiOutlineArrowRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+            {secondaryCta && (
+              <a
+                href={secondaryCta.href}
+                class="btn-secondary w-full whitespace-nowrap sm:w-auto"
+              >
+                {secondaryCta.label}
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      <!-- Optional bottom slot (stays cleanly over pale blue on both mobile & desktop) -->
+      <div class="order-2 w-full lg:order-3 lg:col-start-1 lg:row-start-2 lg:pr-4">
+        <slot name="bottom" />
+      </div>
+
+      <!-- Right column: crisp larger image card floating directly in front of the `/` diagonal strips -->
+      <div class="relative z-20 order-3 -mx-5 px-5 pt-4 pb-10 sm:-mx-8 sm:px-8 lg:order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mx-0 lg:px-0 lg:py-0">
+        <!-- Mobile / Tablet `/` slash light band runs strictly behind the image card -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 800 320"
+          preserveAspectRatio="none"
+          class="pointer-events-none absolute inset-0 z-0 h-full w-full lg:hidden"
+        >
+          <polygon points="800,72 800,320 0,320 0,256" fill={lightBg} />
+          <polygon points="800,52 800,74 0,258 0,236" fill="#7DD3FC" />
+          <polygon points="800,42 800,52 0,236 0,226" fill="#FFFFFF" />
+          <polygon points="800,26 800,42 0,226 0,210" fill="#3C72FC" />
+        </svg>
+
+        <div class="relative z-10 overflow-hidden rounded-[14px] border border-border-token bg-white shadow-[0_24px_54px_-22px_rgba(11,30,58,0.22)] lg:w-[calc(100%+1.5rem)] xl:w-[calc(100%+3rem)]">
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            width="960"
+            height="640"
+            loading="eager"
+            decoding="sync"
+            class={`aspect-[16/10] h-auto w-full object-cover lg:aspect-[3/2] ${imagePosition}`}
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

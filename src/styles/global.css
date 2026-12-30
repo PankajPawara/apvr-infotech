@@ -856,3 +856,32 @@
     opacity: 0 !important;
   }
 }
+
+/* =========================================================================
+   Per-item GPU-only scroll-reveal stagger (zero React hydration overhead)
+   Applies to every direct child inside [data-reveal-group] and standalone [data-reveal-item]
+   ========================================================================= */
+html.apvr-js [data-reveal-item],
+html.apvr-js [data-reveal-group] > * {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.978);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.apvr-js [data-reveal-item][data-revealed="true"],
+html.apvr-js [data-reveal-group] > [data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.apvr-js [data-reveal-item],
+  html.apvr-js [data-reveal-group] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

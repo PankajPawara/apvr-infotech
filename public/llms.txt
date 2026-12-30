@@ -1,0 +1,38 @@
+# APVR Infotech
+
+> APVR Infotech is a founder-led Data, AI & Digital Engineering partner helping businesses turn data into decisions, AI into useful solutions, and ideas into scalable digital products.
+
+- Brand Platform: BUILD. SCALE. EVOLVE.
+- Location: Surat, Gujarat, India (serving global businesses)
+- Website: https://www.apvrinfotech.com
+- Email: info@apvrinfotech.com
+- Phone / WhatsApp: +91 8866848430 (https://wa.me/918866848430)
+
+## Core Services
+
+- [Services Overview](https://www.apvrinfotech.com/services): Full overview of Data, AI & Digital Engineering capabilities.
+- [Data Engineering](https://www.apvrinfotech.com/services/data-engineering): ETL/ELT pipelines, workflow orchestration, data quality validation, cloud data warehouses, and access governance.
+- [Data Analytics & BI](https://www.apvrinfotech.com/services/data-analytics-bi): KPI definitions, SQL semantic modelling, executive BI dashboards, and automated reporting.
+- [Generative AI](https://www.apvrinfotech.com/services/generative-ai): Grounded RAG knowledge assistants, document intelligence, internal copilots, and evaluation guardrails.
+- [AI & Machine Learning](https://www.apvrinfotech.com/services/ai-machine-learning): Feasibility audits, forecasting, classification, scoring models, baseline validation, and monitoring.
+- [Website Development](https://www.apvrinfotech.com/services/website-development): Responsive, accessible, search-ready corporate websites, e-commerce storefronts, headless CMS sites, and redesigns.
+- [UI/UX Design](https://www.apvrinfotech.com/services/ui-ux-design): User research, information architecture, wireframes, interactive prototypes, Figma design systems, and WCAG 2.2 AA accessibility specs.
+- [Mobile App Development](https://www.apvrinfotech.com/services/mobile-app-development): Android, iOS, and cross-platform (React Native / Flutter) mobile apps with offline-first sync and dependable APIs.
+- [Custom Software & SaaS](https://www.apvrinfotech.com/services/custom-software-saas): Custom web platforms, multi-tenant SaaS MVPs, portals, API integrations, and incremental modernization.
+
+## Confirmed Technology Areas
+
+- Data Engineering: Python, SQL, PostgreSQL, Apache Airflow, dbt, Snowflake, BigQuery, Parquet / Iceberg
+- Analytics & BI: Power BI, Looker Studio, Metabase, SQL Modelling, GA4 Telemetry, KPI Governance
+- AI & ML: OpenAI / Gemini APIs, RAG Architectures, Vector Search, Structured Outputs, Prompt Evals, Scikit-Learn
+- Cloud & DevOps: Firebase, Cloudflare, AWS / GCP, Docker, GitHub Actions, Playwright QA
+- Application Engineering: Astro, React, Next.js, TypeScript, Tailwind CSS, Node.js, React Native / Flutter
+- Integration & APIs: REST APIs, Webhooks, Zod Validation, Resend / SMTP, Shopify / WooCommerce, Stripe / Razorpay
+
+## Key Links
+
+- [Home](https://www.apvrinfotech.com/)
+- [About APVR Infotech](https://www.apvrinfotech.com/about)
+- [8-Stage Delivery Process](https://www.apvrinfotech.com/process)
+- [Contact](https://www.apvrinfotech.com/contact)
+- [Sitemap](https://www.apvrinfotech.com/sitemap-index.xml)

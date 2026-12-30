@@ -6,6 +6,7 @@ export const serviceInterestOptions = [
   'Generative AI',
   'AI/ML',
   'Website',
+  'UI/UX Design',
   'Mobile',
   'Custom Software',
   'Other',

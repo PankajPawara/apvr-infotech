@@ -1,0 +1,498 @@
+---
+import {
+  HiOutlineArrowRight,
+  HiOutlineCheck,
+  HiOutlineClipboardDocumentList,
+  HiOutlineExclamationTriangle,
+  HiOutlineShieldCheck,
+  HiOutlineSparkles,
+  HiOutlineWrenchScrewdriver,
+} from 'react-icons/hi2';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FinalCTA from '../../components/home/FinalCTA.astro';
+import FAQ from '../../components/home/FAQ';
+import InnerPageHero from '../../components/shared/InnerPageHero.astro';
+import AnimatedContent from '../../components/ui/AnimatedContent';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import {
+  getServiceBySlug,
+  serviceDetails,
+  type ServiceRecord,
+} from '../../data/services';
+import { serviceDepthBySlug } from '../../data/serviceDepth';
+import { allShowcaseEntries } from '../../data/work';
+import { filterVerified } from '../../lib/env';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildServiceSchema,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return serviceDetails.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceRecord;
+}
+
+const { service } = Astro.props;
+const canonicalPath = `/services/${service.slug}`;
+const depth = serviceDepthBySlug[service.slug];
+const allFaqs = [...service.faqs, ...(depth?.extraFaqs ?? [])];
+
+// Related work & blueprints: auto-collapses unverified items when PUBLISH_ONLY_VERIFIED=true
+const verifiedWork = filterVerified(allShowcaseEntries);
+const relatedWork = service.relatedWorkSlugs
+  .map((slug) => verifiedWork.find((item) => item.slug === slug))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+// Related services: cross-link sister capability routes
+const relatedServices = service.relatedServiceSlugs
+  .map((slug) => getServiceBySlug(slug))
+  .filter((item): item is ServiceRecord => Boolean(item));
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+  { name: service.title, path: canonicalPath },
+];
+
+const extraSchema = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildServiceSchema({
+    name: service.title,
+    serviceType: service.group,
+    description: service.seoDescription,
+    path: canonicalPath,
+  }),
+  buildFaqSchema(allFaqs),
+];
+
+const hasRelatedWork = relatedWork.length > 0;
+
+const jumpLinks = [
+  ...(depth ? [{ label: 'Types', href: '#types' }] : []),
+  { label: 'Capabilities', href: '#capabilities' },
+  ...(depth ? [{ label: 'Tech & Advantages', href: '#technologies' }] : []),
+  { label: 'Delivery Phases', href: '#delivery' },
+  ...(depth ? [{ label: 'Requirements', href: '#requirements' }] : []),
+  ...(depth ? [{ label: 'Challenges', href: '#challenges' }] : []),
+  ...(hasRelatedWork ? [{ label: 'Work', href: '#related-work' }] : []),
+  { label: 'FAQ', href: '#service-faq' },
+];
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  canonicalPath={canonicalPath}
+  headerTone="light"
+  extraSchema={extraSchema}
+>
+  <!-- Module 01: Breadcrumb + Light Hero with `/` Diagonal Strips behind the Image -->
+  <InnerPageHero
+    breadcrumbs={breadcrumbs}
+    eyebrow={service.eyebrow}
+    heading={service.h1}
+    description={service.intro}
+    imageSrc={service.image}
+    imageAlt={service.imageAlt}
+    lightBg="#FFFFFF"
+    primaryCta={{ label: service.ctaLabel, href: '/contact' }}
+    secondaryCta={hasRelatedWork ? { label: 'View Related Work', href: '#related-work' } : undefined}
+  />
+
+  <!-- Compact Light Section Jump Links -->
+  <nav aria-label="On this page" class="border-b border-border-token bg-white py-3.5">
+    <div class="apvr-container">
+      <ul class="flex flex-wrap items-center gap-2 text-xs font-medium text-navy">
+        {jumpLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="inline-flex min-h-[36px] items-center rounded-lg border border-border-token bg-surface-soft/55 px-3 py-1.5 transition-colors hover:border-primary-hover hover:bg-surface-soft hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Module 02: Types / Sub-Services -->
+  <section id="types" class="apvr-section scroll-mt-20 border-b border-border-token bg-white">
+    <div class="apvr-container flex flex-col gap-10">
+      <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
+        <SectionHeading
+          eyebrow="Types & Scope"
+          heading={depth ? depth.subServicesTitle : `What comes under ${service.title}`}
+          supportingCopy={depth ? depth.subServicesIntro : ''}
+        />
+      </AnimatedContent>
+
+      {depth && (
+        <div data-reveal-group class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {depth.subServices.map((sub, idx) => (
+            <article class="card-surface flex h-full flex-col justify-between gap-4 p-6">
+              <div class="space-y-2.5">
+                <span class="tabular-figures text-xs font-bold uppercase tracking-[0.08em] text-primary-hover">
+                  0{idx + 1}
+                </span>
+                <h3 class="type-card-h3 text-navy">{sub.title}</h3>
+                <p class="text-sm leading-[1.6] text-body">{sub.description}</p>
+              </div>
+              <p class="border-t border-border-token pt-3 text-xs text-muted">
+                <span class="font-semibold text-navy">Best for:</span> {sub.bestFor}
+              </p>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Module 03: Core Capabilities -->
+  <section id="capabilities" class="apvr-section scroll-mt-20 border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container flex flex-col gap-10">
+      <SectionHeading
+        eyebrow="Core Capabilities"
+        heading={`What we can help with in ${service.title}`}
+        supportingCopy="Each engagement is scoped around your actual systems, data readiness, security boundaries, and measurable business outcomes."
+      />
+
+      <ul data-reveal-group class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+        {service.capabilities.map((cap, idx) => (
+          <li class="card-surface flex items-start gap-4 bg-white p-5 sm:p-6">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-token bg-surface-soft text-primary-hover">
+              <HiOutlineCheck className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div class="space-y-1">
+              <span class="tabular-figures block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                0{idx + 1}
+              </span>
+              <p class="text-[0.9375rem] font-medium leading-[1.55] text-navy">
+                {cap}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Module 04: Technologies We Use & Practical Advantages -->
+  {depth && (
+    <section id="technologies" class="apvr-section scroll-mt-20 border-b border-border-token bg-white">
+      <div class="apvr-container flex flex-col gap-10">
+        <SectionHeading
+          eyebrow="Stack & Advantages"
+          heading={`Technologies we use for ${service.title}`}
+          supportingCopy="We pick proven, maintainable tools based on your existing ecosystem, security boundaries, and team ownership — never hype."
+        />
+
+        <div data-reveal-group class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {depth.techWithAdvantages.map((tech, idx) => (
+            <article
+              class={`card-surface flex h-full flex-col gap-3 border-t-[3px] border-t-primary-hover p-6 ${
+                idx === depth.techWithAdvantages.length - 1 && depth.techWithAdvantages.length % 3 === 2
+                  ? 'md:col-span-2 lg:col-span-2'
+                  : ''
+              }`}
+            >
+              <div class="flex items-start justify-between gap-2">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-token bg-surface-soft text-primary-hover">
+                  <HiOutlineWrenchScrewdriver className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span class="rounded-full bg-surface-soft px-2.5 py-0.5 text-[11px] font-semibold text-primary-hover">
+                  {tech.category}
+                </span>
+              </div>
+              <h3 class="type-card-h3 text-navy">{tech.name}</h3>
+              <p class="text-sm leading-[1.6] text-body">
+                <span class="font-semibold text-navy">Advantage:</span> {tech.advantage}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Module 05: Official 8-Stage Delivery Process with Service-Specific Deliverables -->
+  <section id="delivery" class="apvr-section scroll-mt-20 border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container flex flex-col gap-10">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <SectionHeading
+          eyebrow="8-Stage Delivery & Deliverables"
+          heading={`How we deliver ${service.title}`}
+          supportingCopy="Every engagement follows our exact eight-stage lifecycle from Discovery & Analysis through Project Review, with tangible outputs at each stage."
+        />
+        <a
+          href="/process"
+          class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-primary-hover transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <span>View interactive process</span>
+          <HiOutlineArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+
+      {depth && (
+        <ol data-reveal-group class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {depth.phaseDeliverables.map((phase) => (
+            <li class="card-surface flex h-full flex-col justify-between gap-3 bg-white p-5 sm:p-6">
+              <div class="space-y-2">
+                <span class="tabular-figures font-[var(--font-heading)] text-2xl font-bold leading-none text-primary-hover">
+                  {phase.stage}
+                </span>
+                <h3 class="type-card-h3 text-navy">{phase.title}</h3>
+              </div>
+              <p class="border-t border-border-token pt-3 text-xs leading-relaxed text-body">
+                <span class="font-semibold text-navy">Deliverable:</span> {phase.deliverable}
+              </p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </section>
+
+  <!-- Module 06: Initial Kickoff Requirements & Technical Milestones -->
+  <section id="requirements" class="apvr-section scroll-mt-20 border-b border-border-token bg-white">
+    <div class="apvr-container flex flex-col gap-12">
+      {depth && (
+        <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <SectionHeading
+              eyebrow="Kickoff Checklist"
+              heading="Initial requirements to get started"
+              supportingCopy="You do not need every document finalized on day one — sharing these inputs helps us give realistic scope and honest trade-offs early."
+            />
+          </div>
+          <ul data-reveal-group class="space-y-3 lg:col-span-7">
+            {depth.initialRequirements.map((req) => (
+              <li class="flex items-start gap-3.5 rounded-[12px] border border-border-token bg-surface-subtle/75 p-4 sm:p-5">
+                <HiOutlineClipboardDocumentList className="mt-0.5 h-5 w-5 shrink-0 text-primary-hover" aria-hidden="true" />
+                <span class="text-sm leading-[1.6] text-navy sm:text-[0.9375rem]">{req}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div class="space-y-6 border-t border-border-token pt-10">
+        <SectionHeading
+          eyebrow="Technical Milestones"
+          heading={`Key engineering focus areas for ${service.title}`}
+        />
+        <ol data-reveal-group class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {service.approach.map((item) => (
+            <li class="card-surface flex h-full flex-col gap-2.5 bg-surface-subtle/65 p-5 sm:p-6">
+              <span class="tabular-figures text-xs font-bold uppercase tracking-[0.08em] text-primary-hover">
+                Focus {item.step}
+              </span>
+              <h3 class="type-card-h3 text-navy">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-body">{item.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 07: Common Difficulties & Best Practices -->
+  {depth && (
+    <section id="challenges" class="apvr-section scroll-mt-20 border-b border-border-token bg-surface-soft/55">
+      <div class="apvr-container flex flex-col gap-10">
+        <SectionHeading
+          eyebrow="Pitfalls & Best Practices"
+          heading={`Common challenges in ${service.title} — and how we prevent them`}
+          supportingCopy="Most project setbacks come from predictable architecture, quality, or workflow mistakes. Here is what we guard against from day one."
+        />
+
+        <div data-reveal-group class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {depth.challengesAndBestPractices.map((item) => (
+            <article class="card-surface flex h-full flex-col gap-4 bg-white p-6">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-soft text-muted">
+                  <HiOutlineExclamationTriangle className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                    Common Pitfall
+                  </p>
+                  <p class="mt-1 text-sm font-medium leading-[1.55] text-navy">
+                    {item.challenge}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-auto flex items-start gap-3 border-t border-border-token pt-4">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-soft text-primary-hover">
+                  <HiOutlineShieldCheck className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-primary-hover">
+                    Best Practice
+                  </p>
+                  <p class="mt-1 text-sm leading-[1.6] text-body">
+                    {item.bestPractice}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Module 08: Who This Is For -->
+  <section class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow="Best Fit"
+            heading="Who this is for"
+            supportingCopy="Practical situations where this capability removes operational friction and creates lasting technical value."
+          />
+        </div>
+
+        <ul data-reveal-group class="space-y-3.5 lg:col-span-7">
+          {service.whoThisIsFor.map((item) => (
+            <li class="flex items-start gap-3.5 rounded-[12px] border border-border-token bg-surface-subtle/75 p-5">
+              <HiOutlineSparkles className="mt-0.5 h-5 w-5 shrink-0 text-primary-hover" aria-hidden="true" />
+              <span class="text-[0.9375rem] leading-[1.6] text-navy">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 09: Reference Blueprints & Related Work (auto-collapses if empty) -->
+  {hasRelatedWork && (
+    <section id="related-work" class="apvr-section scroll-mt-20 border-b border-border-token bg-surface-soft/55">
+      <div class="apvr-container flex flex-col gap-10">
+        <SectionHeading
+          eyebrow="Reference Work & Blueprints"
+          heading={`Related work for ${service.title}`}
+          supportingCopy="Architecture blueprints are clearly marked Concept Demonstration; preview client entries require written consent verification prior to production launch."
+        />
+
+        <div data-reveal-group class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {relatedWork.map((project) => (
+            <article class="card-surface flex h-full flex-col overflow-hidden bg-white">
+              {project.image && (
+                <div class="aspect-[16/10] w-full overflow-hidden border-b border-border-token bg-surface-subtle">
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-top"
+                  />
+                </div>
+              )}
+              <div class="flex flex-1 flex-col gap-3 p-6">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="type-label text-primary-hover">
+                    {project.isConceptDemo ? 'Concept Demonstration' : project.category}
+                  </span>
+                  {project.needsConsent && (
+                    <span class="rounded border border-border-token bg-surface-subtle px-2 py-0.5 text-[11px] font-semibold text-muted">
+                      Preview
+                    </span>
+                  )}
+                </div>
+                <h3 class="type-card-h3 text-navy">{project.title}</h3>
+                <p class="text-sm leading-relaxed text-body">{project.challenge}</p>
+
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {project.techStack.map((tech) => (
+                    <span class="rounded-md bg-surface-soft px-2 py-0.5 text-[11px] font-medium text-navy">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="mt-auto space-y-1.5 border-t border-border-token pt-3 text-xs text-muted">
+                  <p><span class="font-semibold text-navy">Approach:</span> {project.approach}</p>
+                  <p><span class="font-semibold text-navy">Key lesson:</span> {project.lessons}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Module 10: Service-Specific FAQ (aligned verbatim with FAQPage JSON-LD) -->
+  <section id="service-faq" class="apvr-section scroll-mt-20 border-b border-border-token bg-white">
+    <div class="apvr-container">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow="Service FAQ"
+            heading={`Common questions about ${service.title}`}
+            supportingCopy="Straightforward answers on scope, stack trade-offs, security, ownership, and maintainability."
+          />
+        </div>
+
+        <div class="lg:col-span-7">
+          <FAQ client:idle={{ timeout: 300 }} items={allFaqs} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 11: Related Services (symmetric internal linking) -->
+  {relatedServices.length > 0 && (
+    <section class="apvr-section border-b border-border-token bg-surface-soft/55">
+      <div class="apvr-container flex flex-col gap-8">
+        <SectionHeading
+          eyebrow="Connected Capabilities"
+          heading="Related services"
+          supportingCopy="Data, AI, UI/UX, and software engineering work best when designed together."
+        />
+
+        <div data-reveal-group class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {relatedServices.map((rel) => (
+            <a
+              href={`/services/${rel.slug}`}
+              class="card-surface card-surface-interactive group flex h-full flex-col justify-between gap-4 bg-white p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <div class="space-y-2">
+                <p class="type-label text-primary-hover">{rel.group}</p>
+                <h3 class="type-card-h3 text-navy transition-colors group-hover:text-primary-hover">
+                  {rel.title}
+                </h3>
+                <p class="line-clamp-3 text-sm leading-relaxed text-body">
+                  {rel.intro}
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-hover">
+                <span>Explore {rel.title}</span>
+                <HiOutlineArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Module 12: Final CTA -->
+  <FinalCTA />
+</BaseLayout>

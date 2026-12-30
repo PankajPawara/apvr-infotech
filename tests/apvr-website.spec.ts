@@ -118,7 +118,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('Header Services dropdown (3 groups / 7 links) and mobile drawer work accessibly', async ({
+  test('Header Services dropdown (3 groups / 8 links) and mobile drawer work accessibly', async ({
     page,
     isMobile,
   }) => {
@@ -131,7 +131,7 @@ test.describe('APVR Infotech — Phase 1 v2.3 QA', () => {
 
       const submenu = page.getByRole('region', { name: 'Services menu' });
       await expect(submenu).toBeVisible();
-      await expect(submenu.locator('ul a')).toHaveCount(7);
+      await expect(submenu.locator('ul a')).toHaveCount(8);
 
       await page.keyboard.press('Escape');
       await expect(servicesBtn).toHaveAttribute('aria-expanded', 'false');

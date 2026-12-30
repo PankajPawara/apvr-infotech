@@ -1,0 +1,62 @@
+---
+import { HiOutlineArrowRight } from 'react-icons/hi2';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { DELIVERY_STAGES } from '../../data/process';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  supportingCopy?: string;
+  surface?: 'white' | 'soft';
+  showLink?: boolean;
+}
+
+const {
+  eyebrow = 'HOW WE WORK',
+  heading = 'Our 8-Stage Delivery Process',
+  supportingCopy = 'Every project follows our exact eight-stage delivery lifecycle — keeping discovery, design, collaboration, quality checks, launch, and handover clear.',
+  surface = 'soft',
+  showLink = true,
+} = Astro.props;
+
+const bgClass = surface === 'white' ? 'bg-white' : 'bg-surface-soft/55';
+---
+
+<section class={`apvr-section border-b border-border-token ${bgClass}`}>
+  <div class="apvr-container flex flex-col gap-10">
+    <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <SectionHeading
+        eyebrow={eyebrow}
+        heading={heading}
+        supportingCopy={supportingCopy}
+      />
+
+      {showLink && (
+        <a
+          href="/process"
+          class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-primary-hover transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <span>View interactive process</span>
+          <HiOutlineArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      )}
+    </div>
+
+    <ol data-reveal-group class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      {DELIVERY_STAGES.map((stage) => (
+        <li class="card-surface flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
+          <div class="space-y-2.5">
+            <span class="tabular-figures font-[var(--font-heading)] text-2xl font-bold leading-none text-primary-hover">
+              {stage.number}
+            </span>
+            <h3 class="type-card-h3 text-navy">{stage.title}</h3>
+            <p class="text-sm leading-[1.6] text-body">{stage.description}</p>
+          </div>
+          <p class="border-t border-border-token pt-3 text-xs font-medium text-muted">
+            <span class="font-semibold text-navy">Output:</span> {stage.deliverable}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

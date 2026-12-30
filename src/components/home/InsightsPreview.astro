@@ -35,9 +35,9 @@ const shouldRender = visibleArticles.length > 0;
 
       <AnimatedContent
         client:visible={{ rootMargin: '120px' }}
-        distance={28}
-        duration={0.6}
-        stagger={0.08}
+        distance={32}
+        duration={0.7}
+        stagger={0.14}
       >
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visibleArticles.map((article, idx) => {

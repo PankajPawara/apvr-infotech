@@ -1,4 +1,4 @@
-﻿# APVR Infotech — AI & Developer Rules
+# APVR Infotech — AI & Developer Rules
 
 > **Updated:** 26 December 2026 (aligned with the Final Locked Homepage Design Handoff, Homepage Development Handoff, Final Website Development & Coding Specification, Homepage Final UI Execution Specification v3.0, and **all APVR Decisions `D1–D9` + `Q1–Q6` + Chunk 1 confirmations signed off**).  
 > **Status:** Active Development — **`feat/v2-redesign` (Chunk 1: Foundation, Tokens, Schemas & WhatsApp QR)**.
@@ -89,18 +89,18 @@ Pause and ask APVR for a decision whenever:
 
 ## 6. Locked Website Design Rules (26 Dec 2026 Handoff)
 
-### Color Tokens (Light-First Theme + Deep Navy Hero/Why APVR/Footer + Future Dark/Light Ready)
+### Color Tokens (Light-First Theme — Navy strictly on Homepage Hero & Footer)
 | Token | Value | Usage |
 |---|---|---|
-| Navy | `#0B1E3A` | **Hero**, headings, navigation, **Why APVR** bento, **Footer** |
+| Navy | `#0B1E3A` | **Homepage Hero**, headings, navigation (on light), **Footer** |
 | Blue | `#3C72FC` | Primary CTA, links, active states, restrained emphasis |
-| Pale Blue | `#EAF2FC` | Soft section backgrounds and selected surfaces |
+| Pale Blue | `#EAF2FC` | Soft section backgrounds, inner-page hero left surface, and selected surfaces |
 | White | `#FFFFFF` | Main background, cards, and form surfaces |
 | Body Text | `#344256` | Paragraphs and descriptions |
 | Muted Text | `#64748B` | Secondary labels and metadata |
 | Border | `#DCE4EF` | Dividers, card outlines, form borders (`1px solid`, prefer border before shadow) |
 
-> **Theme Architecture (Q1):** Keep the site light-first with Deep Navy (`#0B1E3A`) on **Hero**, **Why APVR**, and **Footer**, and author all surface/text/border values through semantic CSS variables (`:root` + future `[data-theme="dark"]` mapping) so a full Dark/Light mode toggle can be enabled cleanly later without refactoring components.
+> **Theme Architecture & Navy Surface Rule (Q1 + 29–30 Dec 2026 rule):** Keep the site light-first. **NO inner-page hero or in-between page section may use a dark navy background** — Deep Navy (`#0B1E3A` / `#07152B`) is allowed **strictly** on the **Homepage Hero** and the **Footer**. Author all surface/text/border values through semantic CSS variables (`:root` + future `[data-theme="dark"]` mapping) so a full Dark/Light mode toggle can be enabled cleanly later without refactoring components.
 
 ### Typography & Layout Tokens
 - **Font (Change Request CR-02 — Decision D2):** **`Poppins` (display/headings) + `Inter` (body, UI, navigation, forms, buttons, metadata)** self-hosted via `@fontsource`. Use sentence case; keep paragraphs ~55–75 characters per line where possible.
@@ -125,7 +125,7 @@ Pause and ask APVR for a decision whenever:
 - **Motion:** Restrained, optional, GPU-only; respect `prefers-reduced-motion`; never delay access to H1, CTAs, or content behind an animation.
 
 ### Locked 15-Section Homepage Sequence (with CR-05)
-`01 Header / Navigation` → `02 Hero (Deep Navy #0B1E3A)` → `03 Proof Strip (compact, conditional)` → `04 About Preview` → `05 Services / Capabilities (6 cards in 3 groups)` → `06 Business Problems We Solve (5 exact items)` → `07 Why APVR (dark navy bento, 6 principles)` → `08 Selected Work` → `09 Delivery Process (4 steps)` → `10 Technology Expertise (moving TechMarquee / LogoLoop — CR-05)` → `11 Testimonials (conditional)` → `12 Insights (draft /insights/[slug] locally)` → `13 FAQ (7 questions)` → `14 Final CTA (single primary CTA)` → `15 Footer (Deep Navy #0B1E3A + WhatsApp link/QR)`.
+`01 Header / Navigation` → `02 Hero (Deep Navy #0B1E3A)` → `03 Proof Strip (compact, conditional)` → `04 About Preview` → `05 Services / Capabilities (6 cards in 3 groups)` → `06 Business Problems We Solve (5 exact items)` → `07 Why APVR (light pale-blue strip, 6 principles)` → `08 Selected Work` → `09 Delivery Process (8 stages — CometDial, synced with /process)` → `10 Technology Expertise (moving TechMarquee / LogoLoop — CR-05)` → `11 Testimonials (conditional)` → `12 Insights (draft /insights/[slug] locally)` → `13 FAQ (7 questions)` → `14 Final CTA (single primary CTA)` → `15 Footer (Deep Navy #0B1E3A + WhatsApp link/QR)`.
 
 > Do not reorder sections. Proof Strip and Testimonials collapse completely when empty/unverified. WhatsApp button + local vector QR code live on `/contact` and `Footer` (never a second button in `FinalCTA`).
 
@@ -137,8 +137,8 @@ Pause and ask APVR for a decision whenever:
 - **Modular separation:** Keep content data (`src/content/` or `src/data/`), layouts, reusable UI primitives, section components, validation, and SEO utilities cleanly separated. Never build the homepage in one oversized component.
 - **Server-first rendering:** Prefer static/server-rendered components by default; hydrate client JS only for interactive UI (navigation menu/dropdown, FAQ accordion, contact form, filters).
 - **Sitemap Strategy (Decision D6):**
-  - **Core Locked Baseline (18 routes — build first):** `/`, `/about`, `/services`, `/services/data-engineering`, `/services/data-analytics-bi`, `/services/generative-ai`, `/services/ai-machine-learning`, `/services/website-development`, `/services/mobile-app-development`, `/services/custom-software-saas`, `/work`, `/work/[slug]`, `/insights`, `/insights/[slug]`, `/contact`, `/privacy-policy`, `/terms`, `/404`.
-  - **Expanded SEO/AEO/GEO Phase (`~56` routes total, flexible):** Expand with specialized sub-service pages, `/industries/*`, `/process`, `/technologies`, and `/readiness-checklist` as approved content is ready.
+  - **Core Locked Baseline (19 routes — build first):** `/`, `/about`, `/process`, `/services`, `/services/data-engineering`, `/services/data-analytics-bi`, `/services/generative-ai`, `/services/ai-machine-learning`, `/services/website-development`, `/services/mobile-app-development`, `/services/custom-software-saas`, `/work`, `/work/[slug]`, `/insights`, `/insights/[slug]`, `/contact`, `/privacy-policy`, `/terms`, `/404`.
+  - **Expanded SEO/AEO/GEO Phase (`~56` routes total, flexible):** Expand with specialized sub-service pages, `/industries/*`, `/technologies`, and `/readiness-checklist` as approved content is ready.
 - **No Figma Wait Override (Change Request CR-03 — Decision D4):** APVR authorized implementing directly from the consolidated written specifications without waiting for a revised Figma prototype. Document any visual ambiguity and confirm with APVR before coding.
 - **No duplicate/thin service pages:** Each service route needs unique approved copy and service-specific visuals.
 - **Contact Form & Email Rate Limiting:** Shared client+server `Zod` schema (server is authoritative), Cloudflare Turnstile server-side verification, **multi-layer rate limiting** (per-IP burst limit, per-email cooldown, and a **global daily email cap** `CONTACT_DAILY_EMAIL_CAP` backed by persistent atomic storage to prevent spam and protect paid Resend quotas), payload size cap, server-side email delivery (Resend), no secrets in client bundle, accessible loading/success/error states, duplicate-submit lock.
@@ -181,7 +181,7 @@ Pause and ask APVR for a decision whenever:
 - Never commit `node_modules`, build output, `.env`/secrets, or generated test reports.
 - **Never commit or push automatically.** After finishing a chunk or change, leave files uncommitted so APVR can inspect and test them first — **commit only after explicit user confirmation** (and never push to GitHub/remote without explicit approval).
 - Keep `package-lock.json` synchronized with dependency changes; do not overwrite unrelated user changes.
-- Use feature branches, PRs, and meaningful commit messages.
+- **Always work on `main` — do not create new branches or push to any other branch.** When explicitly approved to push, push directly to `main` using meaningful commit messages.
 - **Never perform without explicit APVR approval:** deploying to production, publishing production changes, changing DNS/hosting/production services, purchasing paid services, or irreversible operations.
 - Keep `README.md` updated when setup, scripts, dependencies, architecture, or workflows change.
 - Official docs: [Astro](https://docs.astro.build/) · [Next.js](https://nextjs.org/docs) · [React](https://react.dev/) · [Playwright](https://playwright.dev/docs/)

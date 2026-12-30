@@ -9,6 +9,7 @@ import {
   HiOutlineCpuChip,
   HiOutlineDevicePhoneMobile,
   HiOutlineGlobeAlt,
+  HiOutlinePaintBrush,
   HiOutlineSparkles,
   HiOutlineSquares2X2,
   HiOutlineXMark,
@@ -16,13 +17,14 @@ import {
 import { primaryNavigation, serviceDropdownGroups, siteConfig } from '../../data/site';
 
 const SERVICE_MENU_ICONS: Record<string, typeof HiOutlineCircleStack> = {
-  '/services#data-engineering': HiOutlineCircleStack,
-  '/services#data-analytics-bi': HiOutlineChartBarSquare,
-  '/services#generative-ai': HiOutlineSparkles,
-  '/services#ai-machine-learning': HiOutlineCpuChip,
-  '/services#website-development': HiOutlineGlobeAlt,
-  '/services#mobile-app-development': HiOutlineDevicePhoneMobile,
-  '/services#custom-software-saas': HiOutlineSquares2X2,
+  '/services/data-engineering': HiOutlineCircleStack,
+  '/services/data-analytics-bi': HiOutlineChartBarSquare,
+  '/services/generative-ai': HiOutlineSparkles,
+  '/services/ai-machine-learning': HiOutlineCpuChip,
+  '/services/website-development': HiOutlineGlobeAlt,
+  '/services/ui-ux-design': HiOutlinePaintBrush,
+  '/services/mobile-app-development': HiOutlineDevicePhoneMobile,
+  '/services/custom-software-saas': HiOutlineSquares2X2,
 };
 import {
   navigateToLandingSection,

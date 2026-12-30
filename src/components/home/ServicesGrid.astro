@@ -27,8 +27,7 @@ const allServices = homepageServiceGroups.flatMap((group) =>
       />
     </AnimatedContent>
 
-    <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.55}>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div data-reveal-group class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {allServices.map((card, idx) => (
           <article class="group flex h-full flex-col overflow-hidden border border-border-token bg-white transition-colors duration-200 hover:border-primary">
               <div
@@ -79,19 +78,22 @@ const allServices = homepageServiceGroups.flatMap((group) =>
                     />
                   </a>
 
-                  {card.secondaryHref && (
-                    <a
-                      href={card.secondaryHref}
-                      class="inline-flex min-h-[36px] items-center text-xs font-medium text-muted underline underline-offset-2 transition-colors hover:text-primary-accessible"
-                    >
-                      Mobile Apps
-                    </a>
+                  {card.secondaryLinks && card.secondaryLinks.length > 0 && (
+                    <div class="flex flex-wrap items-center gap-3">
+                      {card.secondaryLinks.map((subLink) => (
+                        <a
+                          href={subLink.href}
+                          class="inline-flex min-h-[36px] items-center text-xs font-medium text-muted underline underline-offset-2 transition-colors hover:text-primary-accessible"
+                        >
+                          {subLink.label}
+                        </a>
+                      ))}
+                    </div>
                   )}
                 </div>
               </div>
           </article>
         ))}
-      </div>
-    </AnimatedContent>
+    </div>
   </div>
 </section>

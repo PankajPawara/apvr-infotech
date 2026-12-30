@@ -59,7 +59,7 @@ describe('contactFormSchema', () => {
     expect(CONTACT_ERROR_MESSAGE).toBe(
       "We couldn't submit your enquiry. Please review the highlighted fields and try again."
     );
-    expect(serviceInterestOptions).toHaveLength(8);
+    expect(serviceInterestOptions).toHaveLength(9);
   });
 });
 
@@ -96,15 +96,15 @@ describe('locked site architecture data', () => {
     expect(siteConfig.contact.whatsappQr).toBe('/images/whatsapp-qr.svg');
   });
 
-  it('defines 3 Services dropdown groups covering all 7 service routes', () => {
+  it('defines 3 Services dropdown groups covering all 8 service routes', () => {
     expect(serviceDropdownGroups).toHaveLength(3);
     const totalLinks = serviceDropdownGroups.flatMap((g) => g.items);
-    expect(totalLinks).toHaveLength(7);
+    expect(totalLinks).toHaveLength(8);
   });
 
-  it('defines 6 homepage service cards across 3 groups and 7 detail pages', () => {
+  it('defines 6 homepage service cards across 3 groups and 8 detail pages', () => {
     expect(homepageServiceGroups).toHaveLength(3);
     expect(homepageServiceGroups.flatMap((g) => g.cards)).toHaveLength(6);
-    expect(serviceDetails).toHaveLength(7);
+    expect(serviceDetails).toHaveLength(8);
   });
 });

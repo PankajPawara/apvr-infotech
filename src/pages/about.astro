@@ -1,0 +1,425 @@
+---
+import {
+  HiOutlineArrowRight,
+  HiOutlineCheck,
+  HiOutlineCodeBracket,
+  HiOutlineEye,
+  HiOutlineFlag,
+  HiOutlineLockClosed,
+  HiOutlineMap,
+  HiOutlineScale,
+  HiOutlineShieldCheck,
+  HiOutlineSquares2X2,
+  HiOutlineUserCircle,
+  HiOutlineXMark,
+} from 'react-icons/hi2';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FinalCTA from '../components/home/FinalCTA.astro';
+import FAQ from '../components/home/FAQ';
+import InnerPageHero from '../components/shared/InnerPageHero.astro';
+import AnimatedContent from '../components/ui/AnimatedContent';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import { aboutPageData, type CoreValueItem, type StandardGroup } from '../data/about';
+import { aboutPreviewData } from '../data/home';
+import { siteConfig } from '../data/site';
+import {
+  buildAboutPageSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+];
+
+const valueIcons: Record<CoreValueItem['icon'], typeof HiOutlineMap> = {
+  compass: HiOutlineMap,
+  scale: HiOutlineScale,
+  user: HiOutlineUserCircle,
+  shield: HiOutlineShieldCheck,
+  layers: HiOutlineSquares2X2,
+};
+
+const standardIcons: Record<StandardGroup['icon'], typeof HiOutlineCodeBracket> = {
+  code: HiOutlineCodeBracket,
+  lock: HiOutlineLockClosed,
+  check: HiOutlineShieldCheck,
+};
+
+const jumpLinks = [
+  { label: 'Vision & Mission', href: '#vision-mission' },
+  { label: 'Our Goals', href: '#goals' },
+  { label: 'What Matters Most', href: '#values' },
+  { label: 'How We Work', href: '#how-we-work' },
+  { label: 'Standards', href: '#standards' },
+  { label: 'What Sets Us Apart', href: '#why-us' },
+] as const;
+
+const extraSchema = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildAboutPageSchema(aboutPageData.seoDescription),
+  buildFaqSchema(aboutPageData.faqs),
+];
+---
+
+<BaseLayout
+  title={aboutPageData.seoTitle}
+  description={aboutPageData.seoDescription}
+  canonicalPath="/about"
+  headerTone="light"
+  extraSchema={extraSchema}
+>
+  <!-- 01. Breadcrumb + Light Hero with `/` Diagonal Strips behind the Image -->
+  <InnerPageHero
+    breadcrumbs={breadcrumbs}
+    eyebrow={aboutPreviewData.eyebrow}
+    heading={aboutPreviewData.heading}
+    description={aboutPreviewData.body}
+    imageSrc="/images/editorial/about-partner.webp"
+    imageAlt="Engineers collaborating over code and project notes at a round table"
+    lightBg="#FFFFFF"
+    primaryCta={{ label: 'Discuss Your Project', href: '/contact' }}
+    secondaryCta={{ label: 'Explore Our Capabilities', href: '/services' }}
+  >
+    <nav slot="bottom" aria-label="On this page" class="border-t border-navy/12 pt-5">
+      <ul class="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-medium text-navy">
+        {jumpLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="inline-flex min-h-[36px] items-center rounded-lg border border-border-token bg-white/80 px-3 py-1.5 transition-colors hover:border-primary-hover hover:bg-white hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </InnerPageHero>
+
+  <!-- 02. Who We Are & Brand Platform -->
+  <section class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="flex flex-col gap-5 lg:col-span-5">
+          <SectionHeading
+            eyebrow={aboutPageData.companyOverview.eyebrow}
+            heading={aboutPageData.companyOverview.heading}
+          />
+
+          <div class="card-surface space-y-2 bg-surface-soft/65 p-5">
+            <p class="type-label text-primary-hover">Brand Platform</p>
+            <p class="font-[var(--font-heading)] text-lg font-bold tracking-[0.06em] text-navy">
+              {siteConfig.brandPlatform}
+            </p>
+            <p class="text-xs leading-relaxed text-body">
+              {siteConfig.tagline}
+            </p>
+          </div>
+        </div>
+
+        <div data-reveal-group class="space-y-4 lg:col-span-7">
+          {aboutPageData.companyOverview.paragraphs.map((paragraph) => (
+            <p class="max-w-[68ch] text-base leading-[1.7] text-body">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Vision & Mission -->
+  <section id="vision-mission" class="apvr-section border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container flex flex-col gap-10">
+      <AnimatedContent client:visible={{ rootMargin: '120px' }} distance={24} duration={0.6}>
+        <SectionHeading
+          eyebrow={aboutPageData.visionMission.eyebrow}
+          heading={aboutPageData.visionMission.heading}
+        />
+      </AnimatedContent>
+
+      <div data-reveal-group class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article class="card-surface flex h-full flex-col gap-4 border-t-[3px] border-t-primary-hover p-7 sm:p-8">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-border-token bg-surface-soft text-primary-hover">
+            <HiOutlineEye className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <p class="type-label text-primary-hover">{aboutPageData.visionMission.vision.label}</p>
+          <h3 class="type-card-h3 text-navy">{aboutPageData.visionMission.vision.title}</h3>
+          <p class="text-[0.9375rem] leading-[1.65] text-body">
+            {aboutPageData.visionMission.vision.body}
+          </p>
+        </article>
+
+        <article class="card-surface flex h-full flex-col gap-4 border-t-[3px] border-t-navy p-7 sm:p-8">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-border-token bg-surface-soft text-navy">
+            <HiOutlineFlag className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <p class="type-label text-primary-hover">{aboutPageData.visionMission.mission.label}</p>
+          <h3 class="type-card-h3 text-navy">{aboutPageData.visionMission.mission.title}</h3>
+          <p class="text-[0.9375rem] leading-[1.65] text-body">
+            {aboutPageData.visionMission.mission.body}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Strategic Goals -->
+  <section id="goals" class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container flex flex-col gap-10">
+      <SectionHeading
+        eyebrow={aboutPageData.goals.eyebrow}
+        heading={aboutPageData.goals.heading}
+        supportingCopy={aboutPageData.goals.supportingCopy}
+      />
+
+      <div data-reveal-group class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+        {aboutPageData.goals.items.map((goal) => (
+          <article class="card-surface flex h-full flex-col justify-between gap-4 p-6 sm:p-7">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <span class="tabular-figures font-[var(--font-heading)] text-2xl font-bold leading-none text-primary-hover">
+                  {goal.number}
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-[0.06em] text-muted">
+                  {goal.focus}
+                </span>
+              </div>
+              <h3 class="type-card-h3 text-navy">{goal.title}</h3>
+              <p class="text-sm leading-[1.65] text-body">{goal.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. What Matters Most (Core Values) -->
+  <section id="values" class="apvr-section border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container flex flex-col gap-10">
+      <SectionHeading
+        eyebrow={aboutPageData.values.eyebrow}
+        heading={aboutPageData.values.heading}
+        supportingCopy={aboutPageData.values.supportingCopy}
+      />
+
+      <div data-reveal-group class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {aboutPageData.values.items.map((val, idx) => {
+          const Icon = valueIcons[val.icon];
+          const isWideLast = idx === 4;
+          return (
+            <div
+              class={`card-surface flex h-full flex-col gap-3 p-6 ${
+                isWideLast ? 'sm:col-span-2 lg:col-span-2' : ''
+              }`}
+            >
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-border-token bg-surface-soft text-primary-hover">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 class="type-card-h3 text-navy">{val.title}</h3>
+              <p class="max-w-[60ch] text-sm leading-[1.65] text-body">{val.description}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. How We Work (Exact 8-Stage Delivery Lifecycle) -->
+  <section id="how-we-work" class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container flex flex-col gap-10">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <SectionHeading
+          eyebrow={aboutPageData.process.eyebrow}
+          heading={aboutPageData.process.heading}
+          supportingCopy={aboutPageData.process.supportingCopy}
+        />
+        <a
+          href="/process"
+          class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-primary-hover transition-colors hover:text-navy"
+        >
+          <span>View interactive process</span>
+          <HiOutlineArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+
+      <ol data-reveal-group class="flex flex-col divide-y divide-border-token border-y border-border-token">
+        {aboutPageData.process.stages.map((stage) => (
+          <li class="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:gap-8 lg:py-9">
+            <div class="space-y-2 lg:col-span-4">
+              <span class="tabular-figures font-[var(--font-heading)] text-2xl font-bold leading-none text-primary-hover">
+                {stage.step}
+              </span>
+              <h3 class="type-card-h3 text-navy lg:text-[1.375rem]">{stage.title}</h3>
+              <p class="text-sm leading-[1.6] text-body">{stage.summary}</p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="mb-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                What happens in this stage
+              </p>
+              <ul class="space-y-2">
+                {stage.activities.map((activity) => (
+                  <li class="flex items-start gap-2.5 text-sm leading-relaxed text-navy">
+                    <HiOutlineCheck className="mt-1 h-4 w-4 shrink-0 text-primary-hover" aria-hidden="true" />
+                    <span>{activity}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-3 rounded-[12px] border border-border-token bg-surface-subtle/75 p-5 lg:col-span-3">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                  Key Deliverable
+                </p>
+                <p class="mt-0.5 text-sm font-semibold text-navy">{stage.deliverable}</p>
+              </div>
+              <div class="border-t border-border-token pt-3">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                  Your Involvement
+                </p>
+                <p class="mt-0.5 text-xs leading-relaxed text-body">{stage.clientRole}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07. Our Standards (Architecture, Security, QA) -->
+  <section id="standards" class="apvr-section border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container flex flex-col gap-10">
+      <SectionHeading
+        eyebrow={aboutPageData.standards.eyebrow}
+        heading={aboutPageData.standards.heading}
+        supportingCopy={aboutPageData.standards.supportingCopy}
+      />
+
+      <div data-reveal-group class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {aboutPageData.standards.groups.map((group) => {
+          const Icon = standardIcons[group.icon];
+          return (
+            <article class="card-surface flex h-full flex-col gap-5 p-6 sm:p-7">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-token bg-surface-soft text-primary-hover">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 class="type-card-h3 text-navy">{group.category}</h3>
+              </div>
+
+              <ul class="space-y-3 border-t border-border-token pt-4">
+                {group.items.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm leading-[1.6] text-body">
+                    <HiOutlineCheck className="mt-1 h-4 w-4 shrink-0 text-primary-hover" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. What Sets APVR Apart (Light surface — navy reserved strictly for hero/first section and footer) -->
+  <section
+    id="why-us"
+    class="apvr-section border-b border-border-token bg-white"
+  >
+    <div class="apvr-container flex flex-col gap-10">
+      <SectionHeading
+        eyebrow={aboutPageData.differentiators.eyebrow}
+        heading={aboutPageData.differentiators.heading}
+        supportingCopy={aboutPageData.differentiators.supportingCopy}
+      />
+
+      <div data-reveal-group class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {aboutPageData.differentiators.items.map((item) => (
+          <article class="card-surface flex h-full flex-col justify-between gap-4 border-t-[3px] border-t-primary-hover bg-surface-subtle/60 p-6">
+            <div class="space-y-3">
+              <h3 class="type-card-h3 text-navy">{item.principle}</h3>
+              <p class="flex items-start gap-2.5 text-sm leading-[1.6] text-body">
+                <HiOutlineCheck className="mt-1 h-4 w-4 shrink-0 text-primary-hover" aria-hidden="true" />
+                <span>{item.apvrApproach}</span>
+              </p>
+            </div>
+
+            <div class="border-t border-border-token pt-3">
+              <p class="flex items-start gap-2 text-xs leading-relaxed text-muted">
+                <HiOutlineXMark className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                <span><strong class="font-semibold text-navy">Instead of:</strong> {item.typicalGap}</span>
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. Confirmed Technology Foundations -->
+  <section class="apvr-section border-b border-border-token bg-surface-soft/55">
+    <div class="apvr-container flex flex-col gap-8">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <SectionHeading
+          eyebrow="Technology Foundations"
+          heading="Six confirmed capability stacks"
+          supportingCopy="We select proven, maintainable tools aligned with your team, cloud boundaries, and operating needs."
+        />
+        <a
+          href="/services"
+          class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-hover transition-colors hover:text-navy"
+        >
+          <span>Explore all services</span>
+          <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div data-reveal-group class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {aboutPageData.techFoundations.map((group, idx) => (
+          <a
+            href={group.href}
+            class={`card-surface card-surface-interactive group flex h-full flex-col justify-between gap-3 p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+              idx === aboutPageData.techFoundations.length - 1 ? 'sm:col-span-2 lg:col-span-3' : ''
+            }`}
+          >
+            <div class="space-y-2">
+              <h3 class="type-card-h3 text-navy transition-colors group-hover:text-primary-hover">
+                {group.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-body">{group.items}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-hover">
+              <span>Explore capability</span>
+              <HiOutlineArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. About Page FAQ (matched with FAQPage JSON-LD) -->
+  <section class="apvr-section border-b border-border-token bg-white">
+    <div class="apvr-container">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow="About FAQ"
+            heading="Common questions about working with us"
+            supportingCopy="Straightforward answers on who we work with, ownership, and how we scope projects."
+          />
+        </div>
+        <div class="lg:col-span-7">
+          <FAQ client:idle={{ timeout: 300 }} items={aboutPageData.faqs} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCTA />
+</BaseLayout>
